@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Builder } from "../../kit/builder";
 import { paintedWood } from "../../kit/painted_wood";
 import { ROOM, TOP, DISH, SHELF, MICRO, PREP, STOVE, DOOR, WINDOW, RAIL, SPRINKLERS } from "./layout";
-import { mt, STEEL, STEEL_DARK, glow, tileMat, letterSign, signMat, microwave, sponge, steam, plate, pot, hangingPan, hangingLadle, chickenBoard, knife, type Microwave } from "./props";
+import { mt, STEEL, STEEL_DARK, glow, tileMat, letterSign, signMat, microwave, steam, plate, pot, hangingPan, hangingLadle, chickenBoard, knife, type Microwave } from "./props";
 
 const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 type V3 = [number, number, number];
@@ -54,11 +54,11 @@ export const buildKitchen = (): Kitchen => {
     A.box(DISH.x1 - DISH.x0, 0.16, 0.02, STEEL(), (DISH.x0 + DISH.x1) / 2, TOP + 0.08, ZB + 0.01, 0.006);             // splash upstand
     for (const bx of xs) { const d = DISH.basin.deep, yb = TOP - d;    // basin: four walls and a bottom (steel)
       A.box(bw, 0.01, bd, STEEL_DARK(), bx, yb, zc, 0); for (const s of [-1, 1]) { A.box(0.01, d, bd, STEEL(), bx + s * bw / 2, yb + d / 2, zc, 0); A.box(bw, d, 0.01, STEEL(), bx, yb + d / 2, zc + s * bd / 2, 0); } } }
-  // soapy water in the left basin (with bubbles) and dirty plates stacked in the right one
-  { const bx = DISH.basins[0], yW = TOP - 0.11; const water = new THREE.Mesh(new THREE.PlaneGeometry(DISH.basin.w - 0.012, DISH.basin.d - 0.012), new THREE.MeshStandardMaterial({ color: "#8fd0e6", roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.82 }));
+  // soapy water in both basins (with bubbles); dirty plates soaking in the right one
+  for (const bx of DISH.basins) { const yW = TOP - 0.11; const water = new THREE.Mesh(new THREE.PlaneGeometry(DISH.basin.w - 0.012, DISH.basin.d - 0.012), new THREE.MeshStandardMaterial({ color: "#8fd0e6", roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.82 }));
     water.rotation.x = -Math.PI / 2; water.position.set(bx, yW, zc); water.userData.noInk = true; g.add(water);
     for (let i = 0; i < 46; i++) A.ball(0.012 + 0.028 * R(), mt("#ffffff", 0.9), bx + (R() - 0.5) * (DISH.basin.w - 0.08), yW + 0.006, zc + (R() - 0.5) * (DISH.basin.d - 0.08), [1, 0.55, 1]);
-    const cols = ["#d8432f", "#2f86a0", "#f2b53a", "#3aa05a"]; for (let i = 0; i < 5; i++) plate(A, cols[i % 4], 0.12, [DISH.basins[1] + 0.02 * Math.sin(i * 2), TOP - DISH.basin.deep + 0.012 + i * 0.016, zc + 0.02 * Math.cos(i * 3)], [0.05 * (R() - 0.5), 0, 0.05 * (R() - 0.5)]); }
+    const cols = ["#d8432f", "#2f86a0", "#f2b53a", "#3aa05a"]; if (bx === DISH.basins[1]) for (let i = 0; i < 5; i++) plate(A, cols[i % 4], 0.12, [DISH.basins[1] + 0.02 * Math.sin(i * 2), TOP - DISH.basin.deep + 0.012 + i * 0.016, zc + 0.02 * Math.cos(i * 3)], [0.05 * (R() - 0.5), 0, 0.05 * (R() - 0.5)]); }
   // gooseneck tap between the basins, with red and blue handles; a drop falls from the spout every 1.6 s
   const tapX = (DISH.basins[0] + DISH.basins[1]) / 2, spout = new THREE.Vector3(tapX, TOP + 0.33, zc - 0.02);
   { const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(tapX, TOP, ZB + 0.1), new THREE.Vector3(tapX, TOP + 0.3, ZB + 0.1), new THREE.Vector3(tapX, TOP + 0.45, zc - 0.12), new THREE.Vector3(tapX, TOP + 0.4, zc - 0.03), spout]);
@@ -66,18 +66,19 @@ export const buildKitchen = (): Kitchen => {
     for (const [s, c] of [[-1, "#d8432f"], [1, "#2f6fd0"]] as const) { A.cyl(0.012, 0.06, STEEL(), tapX + s * 0.09, TOP + 0.06, ZB + 0.11, [0, 0, 0], 8); A.box(0.07, 0.016, 0.022, mt(c, 0.6), tapX + s * 0.09, TOP + 0.095, ZB + 0.11, 0.007); }
     const drop = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), new THREE.MeshStandardMaterial({ color: "#bfe8ff", roughness: 0.05, transparent: true, opacity: 0.85 })); drop.userData.noInk = true; g.add(drop);
     updaters.push((t) => { const u = (t % 1.6) / 1.6, fall = Math.max(0, (u - 0.7) / 0.3); drop.scale.setScalar(Math.min(1, u / 0.7) * 1 + 0.001); drop.position.set(spout.x, spout.y - 0.012 - 0.22 * fall * fall, spout.z); drop.visible = u < 0.98; }); }
-  // drying rack with colourful plates (left end) + green dish soap and the dishwasher's yellow sponge
+  // drying rack with colourful plates (left end); the sponges are story props (story.ts)
   { const x0 = DISH.x0 + 0.08, w = 0.42, y = TOP; for (const z of [zc - 0.14, zc + 0.14]) A.cyl(0.006, w, STEEL(), x0 + w / 2, y + 0.04, z, [0, 0, Math.PI / 2], 6);
     for (let i = 0; i <= 8; i++) for (const z of [zc - 0.14, zc + 0.14]) A.cyl(0.004, 0.12, STEEL(), x0 + i * w / 8, y + 0.08, z, [0, 0, 0], 6);
     const cols = ["#f2b53a", "#d8432f", "#2f86a0", "#3aa05a", "#e2687a", "#f2b53a"]; cols.forEach((c, i) => plate(A, c, 0.115, [x0 + 0.04 + i * 0.065, y + 0.125, zc], [0, 0, Math.PI / 2 - 0.12]));
-    A.cyl(0.035, 0.18, mt("#3ab45a", 0.7), DISH.x1 - 0.25, TOP + 0.09, zc - 0.15, [0, 0, 0], 16); A.cyl(0.012, 0.04, mt("#f4f1ea", 0.6), DISH.x1 - 0.25, TOP + 0.2, zc - 0.15, [0, 0, 0], 8);
-    const sp = sponge(false); sp.position.set(DISH.x1 - 0.36, TOP, zc + 0.12); sp.rotation.y = 0.4; g.add(sp); }
+  }
   // towel rail on the cabinet front with a striped towel (the Kitchenova towel takes its place in the last shot)
   { const y = TOP - 0.1, z = zf + 0.03; A.cyl(0.009, 0.6, STEEL(), DISH.x1 - 0.55, y, z, [0, 0, Math.PI / 2], 10); for (const s of [-1, 1]) A.cyl(0.008, 0.035, STEEL(), DISH.x1 - 0.55 + s * 0.28, y, z - 0.017, [Math.PI / 2, 0, 0], 8);
     const tw = signMat(256, 256, (c, W, H) => { c.fillStyle = "#f4efe4"; c.fillRect(0, 0, W, H); c.fillStyle = "#d8432f"; for (const y0 of [0.14, 0.22, 0.78, 0.86]) c.fillRect(0, y0 * H, W, 0.04 * H); }, 0.05);
     for (const [dz, dy] of [[0.012, 0], [-0.012, 0.0]]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), tw); pl.position.set(DISH.x1 - 0.55, y - 0.2 + dy, z + dz); pl.material.side = THREE.DoubleSide; pl.castShadow = true; g.add(pl); } }
-  // shelf over the sink on two brackets; the hero microwave on it; bowls, glasses and jars beside it
-  { const sy = SHELF.y, sz = ZB + SHELF.depth / 2; A.box(SHELF.x1 - SHELF.x0, 0.03, SHELF.depth, STEEL(), (SHELF.x0 + SHELF.x1) / 2, sy - 0.015, sz, 0.008);
+  // shelf over the sink on two brackets: bowls, the green dish soap, a stack of clean plates, glasses and jars
+  { const sy = SHELF.y, sz = ZB + SHELF.depth / 2;
+    A.cyl(0.04, 0.2, mt("#3ab45a", 0.7), -2.2, sy + 0.1, sz, [0, 0, 0], 16); A.cyl(0.013, 0.045, mt("#f4f1ea", 0.6), -2.2, sy + 0.222, sz, [0, 0, 0], 8);
+    for (let i = 0; i < 7; i++) A.cyl(0.11, 0.012, mt(i % 3 === 2 ? "#2f86a0" : "#f6f2ea", 0.7), -1.85, sy + 0.008 + i * 0.016, sz + 0.02, [0, 0, 0], 28, 0.13); A.box(SHELF.x1 - SHELF.x0, 0.03, SHELF.depth, STEEL(), (SHELF.x0 + SHELF.x1) / 2, sy - 0.015, sz, 0.008);
     for (const x of [SHELF.x0 + 0.15, SHELF.x1 - 0.15]) { A.box(0.02, 0.22, 0.02, STEEL_DARK(), x, sy - 0.14, ZB + 0.012, 0.004); A.box(0.02, 0.02, SHELF.depth - 0.05, STEEL_DARK(), x, sy - 0.05, sz - 0.02, 0.004); }
     for (let i = 0; i < 4; i++) A.cyl(0.11 - i * 0.012, 0.05, mt("#eef2f6", 0.9, 0.4), SHELF.x0 + 0.22, sy + 0.025 + i * 0.038, sz, [0, 0, 0], 24, 0.13 - i * 0.012);
     for (let i = 0; i < 3; i++) A.cyl(0.03, 0.1, new THREE.MeshStandardMaterial({ color: "#d6f0f4", roughness: 0.1, transparent: true, opacity: 0.6 }), SHELF.x1 - 0.45 + i * 0.075, sy + 0.05, sz + 0.06, [0, 0, 0], 14);
@@ -132,10 +133,9 @@ export const buildKitchen = (): Kitchen => {
     for (let i = 0; i < 16; i++) A.ball(0.04, mt("#e2352a", 0.7), PREP.x1 - 0.6 + (i % 5) * 0.09 + 0.01 * R(), 0.47 + 0.01 * R(), cz - 0.12 + Math.floor(i / 5) * 0.085);
     const cb = chickenBoard(); cb.position.set(cx - 0.25, TOP, cz - 0.05); cb.rotation.y = 0.12; g.add(cb);
     knife(A, [cx + 0.15, TOP, cz + 0.12], -0.4); knife(A, [cx - 0.55, TOP, cz + 0.18], 0.2);
-    // lemons in a steel bowl, salt and pepper, and the chef's old grey sponge at the front edge
+    // lemons in a steel bowl, salt and pepper (the chef's grey sponge is a story prop: story.ts)
     A.cyl(0.1, 0.06, STEEL(), cx + 0.45, TOP + 0.03, cz - 0.12, [0, 0, 0], 24, 0.13); for (let i = 0; i < 5; i++) A.ball(0.04, mt("#f6d23a", 0.6), cx + 0.45 + 0.06 * Math.cos(i * 1.3), TOP + 0.07 + 0.02 * (i % 2), cz - 0.12 + 0.06 * Math.sin(i * 1.3), [1.2, 0.95, 0.95]);
-    A.cyl(0.022, 0.08, mt("#f4f1ea", 0.6), cx + 0.72, TOP + 0.04, cz - 0.2, [0, 0, 0], 12); A.cyl(0.022, 0.08, mt("#2b2d33", 0.6), cx + 0.78, TOP + 0.04, cz - 0.2, [0, 0, 0], 12);
-    const old = sponge(true); old.position.set(cx + 0.38, TOP, cz + 0.2); old.rotation.y = -0.3; g.add(old); }
+    A.cyl(0.022, 0.08, mt("#f4f1ea", 0.6), cx + 0.75, TOP + 0.04, cz + 0.24, [0, 0, 0], 12); A.cyl(0.022, 0.08, mt("#2b2d33", 0.6), cx + 0.81, TOP + 0.04, cz + 0.24, [0, 0, 0], 12); }   // salt and pepper at the front right (the chef wipes the back edge)
   // pot rail over the island: two rods down from the ceiling, pans and ladles that swing a little (living)
   { A.cyl(0.015, RAIL.x1 - RAIL.x0, STEEL(), (RAIL.x0 + RAIL.x1) / 2, RAIL.y, RAIL.z, [0, 0, Math.PI / 2], 10);
     for (const x of [RAIL.x0 + 0.05, RAIL.x1 - 0.05]) A.cyl(0.01, YC - RAIL.y, STEEL_DARK(), x, (RAIL.y + YC) / 2, RAIL.z, [0, 0, 0], 8);

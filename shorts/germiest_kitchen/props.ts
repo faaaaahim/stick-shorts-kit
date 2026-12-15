@@ -56,36 +56,47 @@ export const letterSign = (lines: string[], o: { bg: string; fg: string; border?
 const msh = (geo: THREE.BufferGeometry, mat: THREE.Material, p: [number, number, number] = [0, 0, 0], r: [number, number, number] = [0, 0, 0]) => { const m = new THREE.Mesh(geo, mat); m.position.set(...p); m.rotation.set(...r); m.castShadow = true; m.receiveShadow = true; return m; };
 
 // ---------------- THE HERO: MICROWAVE ----------------
-export type Microwave = THREE.Group & { setDisplay: (s: string) => void; setOn: (k: number) => void; plate: THREE.Object3D };
-/** cream microwave standing on its base (origin = centre of the base, front towards +z): mesh window door on the left,
- *  control panel on the right (green display, keypad, red START). setOn(k): the oven light behind the mesh (0-1). */
+export type Microwave = THREE.Group & { setDisplay: (s: string) => void; setOn: (k: number) => void; setDoor: (k: number) => void; plate: THREE.Object3D; door: THREE.Group };
+/** cream microwave standing on its base (origin = centre of the base, front towards +z): a hinged mesh-window door on the left over a
+ *  real cavity, control panel on the right (green display, keypad, red START). setOn(k): the oven light (0-1); setDoor(k): 0 shut, 1 open (105°). */
 export const microwave = (W = 0.54, H = 0.32, D = 0.4): Microwave => {
-  const g = new THREE.Group() as Microwave, A = new Builder(), body = mt("#f2ece0", 0.55), trim = mt("#3a3d46", 0.5), PW = W * 0.27, DW = W - PW, fz = D / 2;
-  A.box(W, H, D, body, 0, H / 2, 0, 0.035);
-  A.box(DW - 0.02, H - 0.03, 0.02, body, -W / 2 + DW / 2, H / 2, fz + 0.006, 0.012);              // door
-  A.box(0.022, H * 0.62, 0.03, trim, -W / 2 + DW - 0.03, H / 2, fz + 0.03, 0.01);                // door handle
+  const g = new THREE.Group() as Microwave, A = new Builder(), body = mt("#f2ece0", 0.55), inner = mt("#e6dfcf", 0.35), trim = mt("#3a3d46", 0.5), PW = W * 0.27, DW = W - PW, fz = D / 2, t = 0.022;
+  // shell around the cavity: floor, roof, left wall, back wall, and the solid control column on the right
+  A.box(DW, t, D, body, -W / 2 + DW / 2, t / 2, 0, 0.01); A.box(DW, t, D, body, -W / 2 + DW / 2, H - t / 2, 0, 0.01);
+  A.box(t, H, D, body, -W / 2 + t / 2, H / 2, 0, 0.01); A.box(DW, H, t, body, -W / 2 + DW / 2, H / 2, -D / 2 + t / 2, 0.01);
+  A.box(PW, H, D, body, W / 2 - PW / 2, H / 2, 0, 0.012);
+  A.box(DW - 2 * t, 0.004, D - 2 * t, inner, -W / 2 + DW / 2, t + 0.002, 0, 0); A.box(DW - 2 * t, H - 2 * t, 0.004, inner, -W / 2 + DW / 2, H / 2, -D / 2 + t + 0.002, 0);
   A.box(PW - 0.02, H - 0.03, 0.012, mt("#e4ddcf", 0.5), W / 2 - PW / 2, H / 2, fz + 0.002, 0.006); // panel
   for (const x of [-W / 2 + 0.05, W / 2 - 0.05]) for (const z of [-D / 2 + 0.05, D / 2 - 0.05]) A.cyl(0.018, 0.012, trim, x, -0.006, z, [0, 0, 0], 10);   // feet (they sink 6 mm: no gap)
   for (let i = 0; i < 6; i++) A.box(0.004, H * 0.5, 0.05, trim, W / 2 - 0.004, H * 0.5, -D / 2 + 0.06 + i * 0.016, 0);   // side vents (where the smoke will come out)
   const kp = W / 2 - PW / 2; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) A.box(0.028, 0.02, 0.008, mt("#cfc6b6", 0.4), kp + (c - 1) * 0.036, H * 0.56 - r * 0.028, fz + 0.012, 0.004);
   A.box(0.1, 0.026, 0.01, mt("#e0412e", 0.5), kp, H * 0.12, fz + 0.012, 0.006);                 // START
   g.add(A.done());
-  // window: dark glass with the dotted metal mesh; emissive warm when the oven runs
-  const win = new THREE.MeshStandardMaterial({ color: "#20242c", roughness: 0.2, metalness: 0.2, emissive: new THREE.Color("#ffcf7a"), emissiveIntensity: 0 });
-  const meshT = canvasTex(256, 160, (c, Wc, Hc) => { c.fillStyle = "#fff"; c.fillRect(0, 0, Wc, Hc); c.fillStyle = "#333"; for (let y = 4; y < Hc; y += 8) for (let x = (y / 8) % 2 ? 8 : 4; x < Wc; x += 8) { c.beginPath(); c.arc(x, y, 2.4, 0, 7); c.fill(); } }, false);
-  win.emissiveMap = meshT; const ww = DW * 0.72, wh = H * 0.66;
-  g.add(msh(new THREE.PlaneGeometry(ww, wh), win, [-W / 2 + (DW - 0.05) / 2 + 0.005, H / 2, fz + 0.0175]));
+  // the door: its own group hinged on the left front edge
+  const door = new THREE.Group(); door.position.set(-W / 2, 0, fz + 0.006); g.add(door); g.door = door;
+  // the door is a FRAME around the window opening (x .01-.384, y .015-.305; opening = the window), so you see inside through the glass
+  const B = new Builder(), wx0 = (DW - 0.05) / 2 + 0.005 - (DW * 0.72) / 2, wx1 = wx0 + DW * 0.72, wy0 = H / 2 - (H * 0.66) / 2, wy1 = H / 2 + (H * 0.66) / 2, dx0 = 0.01, dx1 = DW - 0.01, dy0 = 0.015, dy1 = H - 0.015;
+  B.box(wx0 - dx0, dy1 - dy0, 0.02, body, (dx0 + wx0) / 2, H / 2, 0, 0.004); B.box(dx1 - wx1, dy1 - dy0, 0.02, body, (wx1 + dx1) / 2, H / 2, 0, 0.004);
+  B.box(wx1 - wx0, wy0 - dy0, 0.02, body, (wx0 + wx1) / 2, (dy0 + wy0) / 2, 0, 0.003); B.box(wx1 - wx0, dy1 - wy1, 0.02, body, (wx0 + wx1) / 2, (wy1 + dy1) / 2, 0, 0.003);
+  B.box(0.022, H * 0.62, 0.03, trim, DW - 0.03, H / 2, 0.024, 0.01); door.add(B.done());
+  // window: dark see-through glass behind a dotted metal mesh (alpha: the dots are solid, the glass between them lets the inside show)
+  const meshA = canvasTex(256, 160, (c, Wc, Hc) => { c.fillStyle = "rgb(70,70,70)"; c.fillRect(0, 0, Wc, Hc); c.fillStyle = "rgb(235,235,235)"; for (let y = 4; y < Hc; y += 8) for (let x = (y / 8) % 2 ? 8 : 4; x < Wc; x += 8) { c.beginPath(); c.arc(x, y, 2.1, 0, 7); c.fill(); } }, false);
+  const win = new THREE.MeshStandardMaterial({ color: "#15181e", roughness: 0.2, metalness: 0.1, transparent: true, alphaMap: meshA, emissive: new THREE.Color("#ffcf7a"), emissiveIntensity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const ww = DW * 0.72, wh = H * 0.66;
+  const wm = msh(new THREE.PlaneGeometry(ww, wh), win, [(DW - 0.05) / 2 + 0.005, H / 2, 0.0115]); wm.userData.noInk = true; wm.castShadow = false; door.add(wm);
   // display
   let txt = "12:00"; const dispT = canvasTex(256, 96, () => {}), redraw = () => { const c = dispT.image as HTMLCanvasElement, x = c.getContext("2d")!;
     x.fillStyle = "#0c1a12"; x.fillRect(0, 0, 256, 96); x.fillStyle = "#6dff9a"; x.font = '700 70px "Courier New", monospace'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 128, 52); dispT.needsUpdate = true; };
   redraw();
   g.add(msh(new THREE.PlaneGeometry(PW - 0.04, 0.042), new THREE.MeshStandardMaterial({ map: dispT, emissiveMap: dispT, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 1.2, roughness: 0.4 }), [kp, H * 0.8, fz + 0.0095]));
-  // inside: the glass turntable (seen through the window when lit, and in the inside shots)
+  // inside: the glass turntable on its little roller ring
   const plate = msh(new THREE.CylinderGeometry(W * 0.27, W * 0.27, 0.008, 32), new THREE.MeshStandardMaterial({ color: "#cfe6e8", roughness: 0.1, transparent: true, opacity: 0.7 }), [-PW / 2, 0.03, 0]);
+  plate.add(msh(new THREE.TorusGeometry(W * 0.24, 0.004, 6, 32), mt("#b9c2c6", 0.6), [0, 0.004, 0], [Math.PI / 2, 0, 0]));
   g.add(plate); g.plate = plate;
   const lamp = new THREE.PointLight("#ffcf7a", 0, 0.9, 2); lamp.position.set(-PW / 2, H * 0.8, 0); g.add(lamp);
   g.setDisplay = (s) => { if (s !== txt) { txt = s; redraw(); } };
-  g.setOn = (k) => { win.emissiveIntensity = 0.9 * k; lamp.intensity = 0.4 * k; };
+  g.setOn = (k) => { win.emissiveIntensity = 0.05 * k; lamp.intensity = 1.8 * k; };
+  g.setDoor = (k) => { door.rotation.y = -1.83 * k; };
   return g; };
 
 // ---------------- SPONGES ----------------
@@ -114,6 +125,30 @@ export const steam = (o: { at: [number, number, number]; rate?: number; rise?: n
     s.position.set(dx[i] * 0.05 * u + 0.04 * Math.sin(t * 1.7 + i), (o.rise ?? 0.6) * u, dx[i] * 0.03 * u); s.scale.setScalar(size);
     (s.material as THREE.SpriteMaterial).opacity = (o.opacity ?? 0.5) * Math.sin(Math.PI * u) * (u < 0.15 ? u / 0.15 : 1); }); };
   return { g, update }; };
+
+/** STEAM BURST: a cloud that pours out of an opening and rolls forward and up, a pure function of its age (frames).
+ *  set(age, origin, dir): puff i leaves the origin at age i·gap and drifts along dir (m per frame), rising and widening; hidden when age < 0. */
+export const burst = (o: { n?: number; gap?: number; life?: number; size?: number; rise?: number; opacity?: number; color?: string; seed?: number } = {}) => {
+  const n = o.n ?? 16, gap = o.gap ?? 1.4, life = o.life ?? 34, R = rnd(o.seed ?? 5), g = new THREE.Group(), jit: [number, number, number][] = [];
+  const sp = Array.from({ length: n }, () => { jit.push([(R() - 0.5) * 2, R(), (R() - 0.5) * 2]); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex(), color: o.color ?? "#ffffff", transparent: true, depthWrite: false, opacity: 0 }));
+    s.userData.noInk = true; g.add(s); return s; });
+  const set = (age: number, origin: [number, number, number], dir: [number, number, number]) => {
+    g.visible = age >= 0; sp.forEach((s, i) => { const a = age - i * gap, u = a / life; s.visible = u > 0 && u < 1; if (!s.visible) return;
+      const j = jit[i], d = a * (0.6 + 0.5 * j[1]); s.position.set(origin[0] + dir[0] * d + j[0] * 0.08 * u, origin[1] + dir[1] * d + (o.rise ?? 0.25) * u * u + 0.02 * j[1], origin[2] + dir[2] * d + j[2] * 0.06 * u);
+      s.scale.setScalar((o.size ?? 0.16) * (0.4 + 2.2 * Math.sqrt(u)) * (0.8 + 0.4 * j[1])); (s.material as THREE.SpriteMaterial).opacity = (o.opacity ?? 0.75) * (u < 0.12 ? u / 0.12 : 1) * (1 - u) ** 1.3; }); };
+  return { g, set }; };
+
+/** three dirty plates stacked (origin = bottom centre): sauce smears and crumbs on the top one */
+export const dirtyPlates = () => { const A = new Builder(), R = rnd(31);
+  for (let i = 0; i < 3; i++) plate(A, i === 1 ? "#2f86a0" : "#d8432f", 0.12, [0.006 * Math.sin(i * 2), 0.006 + i * 0.014, 0.006 * Math.cos(i * 3)], [0, 0, 0]);
+  for (let i = 0; i < 5; i++) A.ball(0.018 + 0.02 * R(), mt(i % 2 ? "#b8442a" : "#8a5a2a", 0.4), (R() - 0.5) * 0.12, 0.042, (R() - 0.5) * 0.12, [1, 0.12, 0.8]);
+  for (let i = 0; i < 8; i++) A.ball(0.005 + 0.004 * R(), mt("#c99a52"), (R() - 0.5) * 0.16, 0.046, (R() - 0.5) * 0.16, [1, 0.6, 1]);
+  return A.done(); };
+
+/** a wet print left by the sponge on a surface: a dark translucent rounded rectangle lying flat (origin = its centre) */
+export const wetPrint = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.078), new THREE.MeshStandardMaterial({ color: "#3a4a52", roughness: 0.15, transparent: true, opacity: 0.35, depthWrite: false,
+  alphaMap: canvasTex(64, 48, (c) => { c.fillStyle = "#000"; c.fillRect(0, 0, 64, 48); c.fillStyle = "#fff"; c.beginPath(); c.roundRect(4, 4, 56, 40, 12); c.fill(); }, false) }));
+  m.rotation.x = -Math.PI / 2; m.userData.noInk = true; m.receiveShadow = true; return m; };
 
 // ---------------- KITCHEN PIECES ----------------
 /** a plate standing or lying: thin cylinder with a coloured rim */

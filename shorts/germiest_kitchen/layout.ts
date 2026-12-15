@@ -15,10 +15,21 @@ export const TOP = 0.9;
 
 // ---------- marks (m) ----------
 /** dish station along the back wall, left: x span, depth from the back wall */
-export const DISH = { x0: -3.4, x1: -0.7, depth: 0.7, basins: [-2.55, -1.6] as number[], basin: { w: 0.62, d: 0.44, deep: 0.3 } };
-/** wall shelf over the sink and the hero MICROWAVE standing on it (centre of its base) */
+const DISH_DEPTH = 0.7;
+export const DISH = { x0: -3.4, x1: -0.7, depth: DISH_DEPTH, basins: [-2.55, -1.6] as number[], basin: { w: 0.62, d: 0.44, deep: 0.3 } };
+/** wall shelf over the sink */
 export const SHELF = { x0: -3.0, x1: -1.0, y: 1.42, depth: 0.44 };
-export const MICRO = { at: [-2.05, SHELF.y, ROOM.back + 0.24] as [number, number, number], w: 0.54, h: 0.32, d: 0.4 };
+/** the hero MICROWAVE (centre of its base): on the worktop at the right end of the dish station, 3 cm behind the front edge,
+ *  so a hand reaches its turntable (shoulder 1.09 m high, arm 0.56 m: the shelf at 1.42 m and 0.7 m deep was out of reach) */
+export const MICRO = { at: [-1.0, TOP, ROOM.back + DISH_DEPTH - 0.23] as [number, number, number], w: 0.54, h: 0.32, d: 0.4 };
+/** centre of the top of the turntable (world, m): where a sponge sits */
+export const MICRO_PLATE: [number, number, number] = [MICRO.at[0] - (MICRO.w * 0.27) / 2, MICRO.at[1] + 0.034, MICRO.at[2]];
+/** the door: hinge on the left front edge; the window centre when shut; the START button and keypad (world, m) */
+export const MICRO_HINGE: [number, number, number] = [MICRO.at[0] - MICRO.w / 2, MICRO.at[1], MICRO.at[2] + MICRO.d / 2 + 0.006];
+export const MICRO_HANDLE = (k: number): [number, number, number] => {   // the door handle, door open by k (0-1)
+  const r = MICRO.w * 0.73 - 0.03, a = 1.83 * k; return [MICRO_HINGE[0] + r * Math.cos(a), MICRO_HINGE[1] + MICRO.h / 2, MICRO_HINGE[2] + 0.024 + r * Math.sin(a)]; };
+export const MICRO_START: [number, number, number] = [MICRO.at[0] + MICRO.w / 2 - (MICRO.w * 0.27) / 2, MICRO.at[1] + MICRO.h * 0.12, MICRO.at[2] + MICRO.d / 2 + 0.017];
+export const MICRO_KEY = (row: number, col: number): [number, number, number] => [MICRO_START[0] + (col - 1) * 0.036, MICRO.at[1] + MICRO.h * 0.56 - row * 0.028, MICRO.at[2] + MICRO.d / 2 + 0.016];
 /** prep island (steel table) in the middle */
 export const PREP = { x0: -0.35, x1: 1.55, z0: -0.95, z1: -0.25 };
 /** stove against the back wall, right */
@@ -33,7 +44,7 @@ export const RAIL = { y: 2.25, x0: -0.15, x1: 1.35, z: -0.6 };
 export const SPRINKLERS: [number, number][] = [[-2.4, -1.4], [-0.6, -1.4], [1.2, -1.4], [2.9, -1.4], [-1.5, 0.6], [1.6, 0.6]];
 
 // ---------- the camera ----------
-export type Shot = { pos: [number, number, number]; target: [number, number, number]; fov: number; roll: number };
+export type Shot = { pos: [number, number, number]; target: [number, number, number]; fov: number; roll: number; /** screen up (default world up; a top-down shot needs another) */ up?: [number, number, number] };
 const lerp3 = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t] as [number, number, number];
 /** the set still (stop 3): an establishing view from the front right, at chest height, drifting slowly towards the dish station */
 export const setCam = (F: number, view = 0): Shot => {

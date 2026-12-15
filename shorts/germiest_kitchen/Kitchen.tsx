@@ -12,11 +12,24 @@ import { applySiteLight, type Lamp } from "../../kit/character/paint";
 import { mountWorld, type World } from "./world";
 import { setCam, WIDTH, HEIGHT, D_SCALE, type Shot } from "./layout";
 import { CAST_STILL, CAST_CAM, HAND_R, type Held } from "./acting";
-import { addToque } from "./cast";
-import { sponge, clipboard } from "./props";
+import { addToque, type CastMember } from "./cast";
+import type { Pose3 } from "../../kit/character/skeleton";
+import { sponge, clipboard, dirtyPlates, wetPrint, burst } from "./props";
+import { shotAt, CAST_STORY, microAt, yellowAt, greyState, PRINTS, ISLAND_PLATES, steamAt, type PropState } from "./story";
+import { WORDS } from "./words";
 
-type Mode = "set" | "set2" | "cast";
-const shotOf = (mode: Mode, F: number): Shot => (mode === "cast" ? { ...CAST_CAM, roll: 0 } : setCam(F, mode === "set2" ? 1 : 0));
+type Mode = "set" | "set2" | "cast" | "story";
+const shotOf = (mode: Mode, F: number): Shot => (mode === "story" ? shotAt(F).shot : mode === "cast" ? { ...CAST_CAM, roll: 0 } : setCam(F, mode === "set2" ? 1 : 0));
+
+/** the story's props: made once, moved every frame */
+const mountProps = (scene: THREE.Scene) => {
+  const yellow = sponge(false), grey = sponge(true), plates = dirtyPlates(), prints = PRINTS.map(() => wetPrint()), cloud = burst({ n: 26, gap: 1.2, life: 50, size: 0.27, rise: 0.32, opacity: 0.85 });
+  plates.position.set(...ISLAND_PLATES); [yellow, grey, plates, ...prints, cloud.g].forEach((o) => scene.add(o));
+  const put = (o: THREE.Object3D, s: PropState) => { o.visible = s.visible; o.position.set(...s.pos); o.rotation.set(0, s.spin, 0); o.scale.set(1, s.sq, 1); };
+  return { update: (F: number) => { put(yellow, yellowAt(F)); put(grey, greyState(F));
+    PRINTS.forEach((p, i) => { const m = prints[i]; m.visible = F >= p.from; m.position.set(...p.at); m.rotation.set(-Math.PI / 2, 0, p.rot); });
+    const st = steamAt(F); cloud.set(st.age, st.origin, st.dir); } };
+};
 
 /** the prop a hand holds, placed so the hand ball rests on it, turned with the body */
 const heldProp = (h: Held, handD: [number, number, number], turn: number, W: World) => {
@@ -28,9 +41,11 @@ const Inner: React.FC<{ mode: Mode }> = ({ mode }) => {
   const { camera, scene, gl, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const W = useMemo(() => mountWorld(scene, gl), [scene, gl]);
   const s = shotOf(mode, F);
-  cam.position.set(...s.pos); cam.up.set(0, 1, 0); cam.lookAt(new THREE.Vector3(...s.target)); cam.fov = s.fov; cam.near = 0.03; cam.far = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  cam.position.set(...s.pos); cam.up.set(...(s.up ?? [0, 1, 0])); cam.lookAt(new THREE.Vector3(...s.target)); cam.fov = s.fov; cam.near = 0.03; cam.far = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   const e = W.update(F, cam);
-  const cast = mode === "cast" ? CAST_STILL : [];
+  const P = useMemo(() => (mode === "story" ? mountProps(scene) : null), [scene, mode]);
+  if (P) { P.update(F); const m = microAt(F), mw = W.K.micro; mw.setDoor(m.door); mw.setOn(m.on); mw.setDisplay(m.display); mw.plate.rotation.y = m.plate; }
+  const cast: { pose: (f: number) => Pose3; member: CastMember; held?: Held | null }[] = mode === "cast" ? CAST_STILL : mode === "story" ? CAST_STORY : [];
   // camera and key light in the characters' space (D)
   const camD = W.chars.worldToLocal(cam.position.clone());
   const env: Env = { cam: [camD.x, camD.y, camD.z], light: e.key, shadow: "#2c2d3e", shadowStrength: 0.5, shadowLength: 1.1 };
@@ -47,11 +62,21 @@ const Inner: React.FC<{ mode: Mode }> = ({ mode }) => {
   return null;
 };
 
-export const KitchenScene: React.FC<{ mode?: Mode }> = ({ mode = "set" }) => (
+/** word-by-word captions: ONE white word with a black outline at 70 % of the height, a hard change on every word (sound_and_subtitles.md §5) */
+const Caption: React.FC = () => {
+  const F = useCurrentFrame(); let w: (typeof WORDS)[number] | undefined;
+  for (const x of WORDS) if (F >= x.f0 - 1) w = x; if (!w || F > w.f1 + 12) return null;
+  return (<AbsoluteFill style={{ pointerEvents: "none" }}>
+    <div style={{ position: "absolute", top: 1344, left: 0, right: 0, transform: "translateY(-50%)", textAlign: "center", fontFamily: "Arial Black, Arial, sans-serif", fontSize: 104, fontWeight: 900,
+      textTransform: "uppercase", color: "#ffffff", WebkitTextStroke: "14px #120c10", paintOrder: "stroke" }}>{w.t.replace(/[.,:?!"]/g, "")}</div></AbsoluteFill>);
+};
+
+export const KitchenScene: React.FC<{ mode?: Mode; captions?: boolean }> = ({ mode = "set", captions = true }) => (
   <AbsoluteFill style={{ backgroundColor: "#101522" }}>
     <ThreeCanvas width={WIDTH} height={HEIGHT} shadows gl={{ antialias: true, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 84, near: 0.03, far: 60 }}>
       <Inner mode={mode} />
     </ThreeCanvas>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(0,0,0,0) 64%, rgba(30,15,20,0.22) 100%)", pointerEvents: "none" }} />
+    {mode === "story" && captions && <Caption />}
   </AbsoluteFill>
 );
