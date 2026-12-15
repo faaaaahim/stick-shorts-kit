@@ -26,5 +26,8 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   // the characters' group: stands on the floor, 1 unit = 1 D
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); scene.add(chars);
   return { K, light, chars,
-    update: (F: number, cam: THREE.PerspectiveCamera) => { const t = F / 30; light.fit(cam, 9, ROOM.ceiling); scene.userData.camera = cam; K.update(t); } };
+    /** returns the key light direction in the characters' space (for their face shade) */
+    update: (F: number, cam: THREE.PerspectiveCamera) => { const t = F / 30; light.fit(cam, 9, ROOM.ceiling); scene.userData.camera = cam; K.update(t);
+      const qInv = chars.getWorldQuaternion(new THREE.Quaternion()).invert(), k = light.sunDir.clone().applyQuaternion(qInv);
+      return { key: [k.x, k.y, k.z] as [number, number, number] }; } };
 };

@@ -147,3 +147,11 @@ export const chickenBoard = () => { const A = new Builder(), wood = paintedWood(
 /** chef's knife lying flat (origin = centre of its bottom) */
 export const knife = (A: Builder, p: [number, number, number], ry = 0) => A.at(p, [0, ry, 0], 1, () => {
   A.box(0.2, 0.004, 0.045, STEEL(), 0.1, 0.002, 0, 0.002); A.box(0.12, 0.022, 0.026, mt("#1e1f24", 0.5), -0.06, 0.011, 0, 0.008); });
+
+/** CLIPBOARD held by its clip (origin = the top of the clip, where the hand ball rests): brown board, steel clip, a form with lines */
+export const clipboard = () => { const g = new THREE.Group(), A = new Builder(), W = 0.23, H = 0.32;
+  A.box(W, H, 0.008, mt("#a8703c", 0.3), 0, -H / 2 - 0.01, 0, 0.01); A.box(0.09, 0.035, 0.016, STEEL(), 0, -0.02, 0.006, 0.008); g.add(A.done());
+  const form = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.03, H - 0.06), signMat(256, 340, (c, Wc, Hc) => { c.fillStyle = "#fbf8f1"; c.fillRect(0, 0, Wc, Hc);
+    c.fillStyle = "#1f5fae"; c.font = '900 26px "Arial Black", Arial'; c.textAlign = "center"; c.fillText("INSPECTION", Wc / 2, 36);
+    c.strokeStyle = "#9aa7b8"; c.lineWidth = 3; for (let y = 70; y < Hc - 20; y += 30) { c.beginPath(); c.moveTo(24, y); c.lineTo(Wc - 24, y); c.stroke(); c.strokeRect(Wc - 52, y - 20, 16, 16); } }, 0.25));
+  form.position.set(0, -H / 2 - 0.02, 0.0045); g.add(form); return g; };
