@@ -7,6 +7,7 @@ import { DISHWASHER, CHEF, INSPECTOR } from "./cast";
 import { stance, HAND_R } from "./acting";
 import { TOP, MICRO, MICRO_PLATE, MICRO_HANDLE, MICRO_START, MICRO_KEY, D_SCALE, type Shot } from "./layout";
 import { cue, S, lineWords } from "./words";
+import { CITY_SHOTS } from "./city";
 
 // ---------------- tools: keyed tracks (smooth between keys; two equal keys = a hold) ----------------
 type Key<T> = [number, T];
@@ -99,9 +100,11 @@ export const SHOTS: ShotDef[] = [
       return { pos: mix3([-1.16, 1.09, -2.06], [-1.12, 1.08, -2.02], u), target: [-0.9, 0.9, -0.6], fov: 87.7, roll: 0 }; } },
   { id: "why", f0: B.s12, cam: drift([-1.36, 1.38, -0.6], [-1.38, 1.38, -0.7], [-1.5, 1.42, -1.3], [-1.5, 1.42, -1.3], 74) },
 ];
+// ---- block 3 (sentences 13-16): PLACE E, the sponge city (city.ts) ----
+SHOTS.push(...CITY_SHOTS);
 export function shotAt(F: number) {
   let i = 0; for (let k = 0; k < SHOTS.length; k++) if (F >= SHOTS[k].f0) i = k;
-  const s = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].f0 : B.s13;
+  const s = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].f0 : S(17);
   return { id: s.id, index: i, shot: s.cam(F, s.f0, end) };
 }
 

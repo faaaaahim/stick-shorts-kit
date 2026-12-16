@@ -17,6 +17,7 @@ import type { Pose3 } from "../../kit/character/skeleton";
 import { sponge, clipboard, dirtyPlates, wetPrint, burst, pen } from "./props";
 import { shotAt, CAST_STORY, microAt, yellowAt, greyState, PRINTS, ISLAND_PLATES, steamAt, swingAt, browFly, inspectorHeld, type PropState } from "./story";
 import { WORDS } from "./words";
+import { buildCity } from "./city";
 
 type Mode = "set" | "set2" | "cast" | "story";
 const shotOf = (mode: Mode, F: number): Shot => (mode === "story" ? shotAt(F).shot : mode === "cast" ? { ...CAST_CAM, roll: 0 } : setCam(F, mode === "set2" ? 1 : 0));
@@ -63,6 +64,9 @@ const Inner: React.FC<{ mode: Mode }> = ({ mode }) => {
   const s = shotOf(mode, F);
   cam.position.set(...s.pos); cam.up.set(...(s.up ?? [0, 1, 0])); cam.lookAt(new THREE.Vector3(...s.target)); cam.fov = s.fov; cam.near = 0.03; cam.far = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (mode === "story") W.K.setSwing(swingAt(F));
+  // PLACE E: the sponge city and its cross-section, built once far from the kitchen (shown only while the camera is there)
+  const City = useMemo(() => { if (mode !== "story") return null; const c = buildCity(); scene.add(c.g); return c; }, [scene, mode]);
+  City?.update(F, cam);
   const e = W.update(F, cam);
   const P = useMemo(() => (mode === "story" ? mountProps(scene, W.chars) : null), [scene, mode, W]);
   if (P) { P.update(F); const m = microAt(F), mw = W.K.micro; mw.setDoor(m.door); mw.setOn(m.on); mw.setDisplay(m.display); mw.plate.rotation.y = m.plate; }
