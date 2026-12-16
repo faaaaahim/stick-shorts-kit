@@ -5,7 +5,7 @@ import { local, type Pose3, type V3, type Face } from "../../kit/character/skele
 import { talk, blinkAt, ramp, mix, mix3, smooth, clamp, stepWalk, type StepPlan } from "../../kit/character/motion";
 import { DISHWASHER, CHEF, INSPECTOR } from "./cast";
 import { stance, HAND_R } from "./acting";
-import { TOP, MICRO, MICRO_PLATE, MICRO_HANDLE, MICRO_START, MICRO_KEY, D_SCALE, type Shot } from "./layout";
+import { TOP, MICRO, MICRO_PLATE, MICRO_HANDLE, MICRO_START, MICRO_KEY, D_SCALE, FRAMES, SPRINKLERS, ROOM, DISH, type Shot } from "./layout";
 import { cue, S, lineWords } from "./words";
 import { CITY_SHOTS } from "./city";
 
@@ -48,7 +48,7 @@ const OPEN1 = B.beeps + 6, STEAM1 = OPEN1 + 5;
 /** the chef's 10-minute cook: taps 1-0-0-0 (the last one on "ten"), START; the fire (block 4) ends it */
 const TAPS2: { f: number; key: V3; shows: string }[] = [
   { f: B.ten - 11, key: MICRO_KEY(0, 0), shows: "0:01" }, { f: B.ten - 8, key: MICRO_KEY(3, 1), shows: "0:10" }, { f: B.ten - 5, key: MICRO_KEY(3, 1), shows: "1:00" }, { f: B.ten - 2, key: MICRO_KEY(3, 1), shows: "10:00" }];
-const START2 = B.ten + 4, FIRE = S(17);
+const START2 = B.ten + 4, FIRE = cue("burst");   // the cook runs on through the fire until the sprinklers cut the power
 /** the grey sponge's flight from the chef's hand into the open microwave */
 const LAND = B.throws + 18;
 
@@ -102,9 +102,10 @@ export const SHOTS: ShotDef[] = [
 ];
 // ---- block 3 (sentences 13-16): PLACE E, the sponge city (city.ts) ----
 SHOTS.push(...CITY_SHOTS);
+
 export function shotAt(F: number) {
   let i = 0; for (let k = 0; k < SHOTS.length; k++) if (F >= SHOTS[k].f0) i = k;
-  const s = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].f0 : S(17);
+  const s = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].f0 : FRAMES;
   return { id: s.id, index: i, shot: s.cam(F, s.f0, end) };
 }
 
@@ -114,6 +115,7 @@ const RATE = 0.075;   // turntable, rad per frame
 export const plateAngle = (F: number) => ON.reduce((s, [a, b]) => s + RATE * clamp(F - a, 0, b - a), 0);
 const mmss = (s: number) => { const t = Math.max(0, Math.ceil(s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 export function microAt(F: number) {
+  if (F >= B4.s20) return microAt(0);   // the loop: the kitchen as it is at f0
   const door = trackN(F, [[0, 1], [5, 0], [B.then - 1, 0], [B.then, 1], [B.then + 7, 1], [B.then + 12, 0], [OPEN1, 0], [OPEN1 + 7, 1], [B.s10 - 1, 1], [B.s10, 0.6], [B.s10 + 5, 0]]);
   const on = ON.some(([a, b]) => F >= a && F < b) ? 1 : 0;
   let display = "1:00";
@@ -242,6 +244,7 @@ const I_DISGUST: Face = { ...IF, eyes: "line", mouth: "wavy", brows: { ang: -0.2
 const I_SHOCK: Face = { ...IF, eyes: "ring", mouth: "o", brows: { ang: 0.2, height: 0.08 } };
 const I_BORED: Face = { ...IF, eyes: "moon", lid: 0.55, mouth: "line", brows: { ang: -0.05, height: -0.02 } };
 export function inspectorPose(F: number): Pose3 {
+  if (F >= B4.s17) return inspector4(F);
   let face = I_STERN;
   if (F < B.s8) {   // the doorway, then the walk in (the clipboard in her left hand)
     const w = stepWalk(WALK, F), turn = -1.2, sw = 0.25 * w.forwardR;
@@ -280,6 +283,7 @@ const D_WORRY: Face = { ...FACE_D, eyes: "O", mouth: "wavy", brows: { ang: 0.22,
 const D_PUZZLED: Face = { ...FACE_D, eyes: "moon", lid: 0.35, mouth: "wavy", brows: { ang: -0.18, height: 0.02 } };
 const D_EXPLAIN: Face = { ...FACE_D, eyes: "O", mouth: "smile", brows: { ang: 0.16, height: 0.05 } };
 function dishwasher2(F: number): Pose3 {
+  if (F >= B4.s17) return dishwasher4(F);
   if (F < B.s10) {   // at the microwave: watches the door, the sniff, the panic; reaches out "no!" when the chef throws his dry sponge
     const at = ad(MW_AT), turn = -0.55, hips = local([at[0], 1.21, at[1]], turn, 0.1, 0, 0), rel = (r: V3) => local(hips, turn, ...r);
     const no = ramp(F, B.throws + 2, B.throws + 7);
@@ -302,6 +306,7 @@ const C_PANIC: Face = { ...FACE_C, eyes: "ring", mouth: "o", brows: { ang: 0.28,
 const C_FAKE: Face = { ...FACE_C, eyes: "arc", mouth: "teeth", brows: { ang: 0.12, height: 0.03 } };
 const C_WHISTLE: Face = { ...FACE_C, eyes: "moon", lid: 0.5, mouth: "o", mouthScale: 0.55, brows: { ang: 0.05, height: 0.02 } };
 function chef2(F: number): Pose3 {
+  if (F >= B4.s17) return chef4(F);
   if (F < B.s10) {   // behind the island: nervous at the inspector; panics, snatches the sponge from her hand (left), winds up and throws it
     const at = ad(CHEF_AT), turn = 0.12, hips = local([at[0], 1.21, at[1]], turn, 0.1, 0, 0), rel = (r: V3) => local(hips, turn, ...r);
     const herHand = inspectorPose(B.grabs).handR;   // where she holds the sponge out
@@ -332,6 +337,7 @@ const hop = (F: number, f0: number, f1: number, a: V3, b: V3, h = 0.12): { p: V3
 const PLATES_TOP: V3 = [ISLAND_PLATES[0], TOP + 0.046, ISLAND_PLATES[2]];
 /** the dishwasher's yellow sponge */
 export function yellowAt(F: number): PropState {
+  if (F >= B4.s20) return yellowLoop(F);
   if (F < B.youSee) { const o = onPlate(F, 0.07, 0); return { pos: o.p, spin: o.spin, sq: 1, visible: true }; }
   if (F < B.yet) {   // "You see": one sponge scrubs the plates, hops to the knife, hops onto the raw chicken board
     if (F < B.knives - 8) { const w = clamp((F - (B.plates - 12)) / 20); return { pos: add(PLATES_TOP, [0.025 * Math.sin(w * 12), 0, 0.02 * Math.cos(w * 12)]), spin: 0.3 + 0.4 * Math.sin(w * 6), sq: 1, visible: true }; }
@@ -348,6 +354,7 @@ export function yellowAt(F: number): PropState {
 }
 /** the chef's grey sponge */
 export function greyState(F: number): PropState {
+  if (F >= B4.s20) return greyState(0);
   const m = (v: V3): V3 => [v[0] * D_SCALE, v[1] * D_SCALE, v[2] * D_SCALE];
   if (F < B.sniffs - 2) return { pos: greyAt(F), spin: -0.3, sq: 1, visible: true };
   if (F < B.grabs) return { pos: underHand(m(inspectorPose(F).handR)), spin: -0.3, sq: 1, visible: true };   // she picks it up and sniffs it
@@ -367,6 +374,103 @@ export const steamAt = (F: number) => ({ age: F - STEAM1, origin: [MICRO_PLATE[0
 /** everyone in the story at frame F (pose function and style); the inspector enters in block 2 */
 export const CAST_STORY = [
   { id: "dishwasher", pose: dishwasherPose, member: DISHWASHER, on: (F: number) => true },
-  { id: "chef", pose: chefPose, member: CHEF, on: (F: number) => true },
-  { id: "inspector", pose: inspectorPose, member: INSPECTOR, on: (F: number) => F >= B.door - 2 },   // before that she is behind the shut door
+  { id: "chef", pose: chefPose, member: CHEF, on: (F: number) => true, toqueAt: (F: number) => toqueSag(F) },
+  { id: "inspector", pose: inspectorPose, member: INSPECTOR, on: (F: number) => F >= B.door - 2 && F < B4.s20, styleAt: (F: number) => (soakAt(F) > 0.5 ? INSPECTOR_WET : INSPECTOR.style) },   // before that she is behind the shut door
 ];
+
+// ================= BLOCK 4 (sentences 17-20): fire, sprinklers, FINED, the Kitchenova towel and the loop =================
+export const B4 = {
+  s17: S(17), smokes: cue("smokes"), glows: cue("glows"), bursts: cue("bursts"), flames: cue("flames"),
+  s18: S(18), sprinklers: cue("sprinklers"), burst: cue("burst"), soaked: cue("soaked"), bone: cue("bone"),
+  s19: S(19), writes: cue("writes"), word: cue("word"), fined: cue("fined"), s20: S(20), towel: cue("towel"), END: FRAMES,
+};
+/** the fire in the microwave: smoke from "smokes", the grey sponge glows on "glows", flames on "flames"; the sprinklers put it out */
+export const fireAt = (F: number) => {
+  const out = 1 - ramp(F, B4.burst + 4, B4.burst + 22), live = F < B4.s20 ? 1 : 0;
+  return { smokeAge: F < B4.s20 ? F - (B4.smokes - 5) : -1, glow: ramp(F, B4.glows - 1, B4.glows + 3) * out * live, flame: ramp(F, B4.flames - 2, B4.flames + 1) * out * live,
+    origin: [MICRO.at[0] - 0.05, TOP + MICRO.h + 0.01, MICRO.at[2] + MICRO.d / 2 - 0.04] as V3 };
+};
+/** the sprinklers: water from "burst" until the towel shot (pure function: each drop falls on its own clock) */
+export const rainAt = (F: number) => (F >= B4.burst - 1 && F < B4.s20 ? Math.min(1, (F - B4.burst + 1) / 4) : 0);
+export const RAIN_FROM = B4.burst - 1;
+/** the inspector is soaked: her hair goes flat and wet on "soaked"; the chef's toque sags on "bone" */
+export const soakAt = (F: number) => ramp(F, B4.soaked, B4.soaked + 2);
+export const toqueSag = (F: number) => (F >= B4.s20 ? 0 : ramp(F, B4.bone - 1, B4.bone + 5));
+export const INSPECTOR_WET = { ...INSPECTOR.style, hair: { color: "#1a1220", theta: 1.38, vol: 0, fall: { phi: 0.05, width: 1.9, length: 0.68 } },
+  ponytail: { ...INSPECTOR.style.ponytail!, length: 0.8, az: Math.PI - 0.2 } };
+/** FINED on her form: how many letters are written (the pen writes them between "writes" and "word") */
+export const finedLetters = (F: number) => (F < B4.writes ? 0 : Math.min(5, 1 + Math.floor((5 * (F - B4.writes)) / Math.max(1, B4.word + 6 - B4.writes))));
+
+/** marks for block 4 (m): the chef backs away from the microwave (and stops blocking it) */
+const CHEF4: [number, number] = [-0.72, -0.85];
+const C_SAD: Face = { ...FACE_C, eyes: "line", mouth: "wavy", brows: { ang: 0.3, height: 0.02 } };
+const I_WET: Face = { ...IF, eyes: "line", mouth: "wavy", brows: { ang: -0.28, height: -0.03 } };
+const I_ANGRY: Face = { ...IF, eyes: "line", mouth: "line", brows: { ang: -0.32, height: -0.03 } };
+function chef4(F: number): Pose3 {
+  if (F >= B4.s20) return chefPose(0);
+  const at = ad(CHEF4), turn = 0.15, hips = local([at[0], 1.21, at[1]], turn, 0.1, 0, 0), rel = (r: V3) => local(hips, turn, ...r);
+  const cheeks = ramp(F, B4.glows - 3, B4.glows), up = ramp(F, B4.flames - 3, B4.flames + 1) * (1 - ramp(F, B4.burst + 2, B4.burst + 10)), droop = ramp(F, B4.soaked - 4, B4.soaked + 4);
+  const rest = (s: number): V3 => [0.5 * s, 0.42, 0.25], cheek = (s: number): V3 => [0.33 * s, 1.55, 0.42], high = (s: number): V3 => [0.75 * s, 2.15, 0.3], slump = (s: number): V3 => [0.42 * s, 0.32, 0.18];
+  const hand = (s: number) => rel(mix3(mix3(mix3(rest(s), cheek(s), cheeks), high(s), up), slump(s), droop));
+  const face = pick(F, [[B4.s17, C_NERV], [B4.glows, C_PANIC], [B4.soaked, C_SAD]]);
+  return stance({ at, turn, weight: 1, open: 0.15, bend: [0, -0.04 - 0.08 * droop], head: { turn: turn + 0.25 * (1 - droop), tilt: -0.04 + 0.12 * droop }, handR: [0, 0, 0], handL: [0, 0, 0],
+    handRAt: hand(1), handLAt: hand(-1), elbowR: dl(turn, 1, -0.3, -0.25), elbowL: dl(turn, -1, -0.3, -0.2), face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(F, [1500, 1660])) } });
+}
+function inspector4(F: number): Pose3 {
+  const at = ad(INSP2), turn = -0.3, hips = local([at[0], 1.21, at[1]], turn, 0.1, 0, 0), rel = (r: V3) => local(hips, turn, ...r);
+  const wet = soakAt(F), board = rel(mix3([-0.2, 0.8, 0.45], [-0.12, 1.32, 0.52], ramp(F, B4.s19 - 6, B4.s19 - 1))), n = finedLetters(F), writing = F >= B4.writes - 2 && F < B4.word + 8 ? 1 : 0;
+  // the pen moves along the line of letters (8 cm left to right on the form, 17 cm under the clip) with a scribble on each letter
+  const x = -0.16 + 0.32 * clamp((F - B4.writes) / Math.max(1, B4.word + 6 - B4.writes)), wig = writing * 0.025 * Math.sin(F * 2.1);
+  const pen = add(board, local([0, 0, 0], turn, writing ? x + wig : -0.2, writing ? -0.36 + 0.02 * Math.sin(F * 1.7) : -0.32 - 0.25 * wet * (F < B4.s19 ? 1 : 0), 0.06));
+  const face = pick(F, [[B4.s17, I_SHOCK], [B4.soaked, I_WET], [B4.s19, I_ANGRY]]);
+  return stance({ at, turn, weight: -1, open: 0.05, bend: [0, -0.05 * wet * (F < B4.s19 ? 1 : 0)], head: { turn: turn + 0.1, tilt: 0.04 + 0.06 * wet }, handR: [0, 0, 0], handL: [0, 0, 0],
+    handRAt: pen, handLAt: board, elbowR: dl(turn, 1, -0.4, -0.2), elbowL: dl(turn, -1, -0.3, -0.2), face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(F, [1520])) } });
+}
+const D_TOLD: Face = { ...FACE_D, eyes: "moon", lid: 0.4, mouth: "smirk", brows: { ang: 0.12, height: 0.03 } };
+/** the loop: back at the microwave (block 1 mark), he puts the yellow sponge on the turntable and grips the door handle: the f0 pose */
+const LOOP_PLACE = B4.END - 26, LOOP_HANDLE = B4.END - 12;
+const LOOP_SPOT: V3 = onPlate(0, 0.07, 0).p;
+function dishwasher4(F: number): Pose3 {
+  if (F >= B4.s20) {
+    const p0 = dishwasherPose(0), turn = p0.turn, hips = p0.hips, rel = (r: V3) => local(hips, turn, ...r);
+    const placed = toD(add(LOOP_SPOT, [0, SPONGE_H + HAND_R, 0])), handR = trackV(F, [[B4.s20, rel([0.5, 0.62, 0.3])], [LOOP_PLACE - 10, rel([0.5, 0.62, 0.3])], [LOOP_PLACE - 4, add(placed, toD([0.02, 0.05, 0.06]))],
+      [LOOP_PLACE, placed], [LOOP_PLACE + 3, placed], [LOOP_HANDLE, toD(onHandle(1))]]);
+    return { ...p0, handR, face: D_PROUD };
+  }
+  const at = ad(DW2), turn = 0.1, hips = local([at[0], 1.21, at[1]], turn, 0.1, 0, 0), rel = (r: V3) => local(hips, turn, ...r);
+  const cover = ramp(F, B4.burst, B4.burst + 5) * (1 - ramp(F, B4.s19 - 2, B4.s19 + 4));
+  const face = pick(F, [[B4.s17, D_WORRY], [B4.flames, D_NO], [B4.burst + 2, D_SQUINT], [B4.s19, D_TOLD]]);
+  return stance({ at, turn, weight: 1, open: 0.05, head: { turn, tilt: 0.04 }, handR: [0, 0, 0], handL: [0, 0, 0],
+    handRAt: mix3(rel([0.08, 0.72, 0.44]), rel([0.3, 2.0, 0.2]), cover), handLAt: mix3(rel([-0.1, 0.72, 0.44]), rel([-0.3, 2.0, 0.2]), cover),
+    elbowR: dl(turn, 1, -0.4, -0.2), elbowL: dl(turn, -1, -0.4, -0.2), face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(F, [1490, 1650])) } });
+}
+/** the yellow sponge in the loop: in his hand (it hangs under the hand ball) until he puts it down on the turntable for f0 */
+function yellowLoop(F: number): PropState {
+  if (F >= LOOP_PLACE) return { pos: LOOP_SPOT, spin: 0, sq: F < LOOP_PLACE + 2 ? 0.85 : 1, visible: true };
+  const p = dishwasherPose(F), h: V3 = [p.handR[0] * D_SCALE, p.handR[1] * D_SCALE, p.handR[2] * D_SCALE];
+  return { pos: underHand(h), spin: p.turn, sq: 1, visible: true };
+}
+/** the Kitchenova towel on the rail of the sink cabinet (kitchen.ts): its centre, for the last shot */
+export const TOWEL_AT: V3 = [DISH.x1 - 0.55, TOP - 0.3, ROOM.back + DISH.depth + 0.045];
+
+/** block 4 shots (pushed after the city's) */
+const shake = (s: Shot, F: number, f: number, amp = 0.012): Shot => { const k = F >= f && F < f + 6 ? amp * (1 - (F - f) / 6) : 0;
+  return { ...s, pos: add(s.pos, [k * Math.sin(F * 3.1), k * Math.cos(F * 2.3), 0]), target: add(s.target, [k * Math.sin(F * 2.7), k * Math.cos(F * 3.3), 0]) }; };
+const boardCam = (F: number): Shot => {   // a macro of her form: in front of the clipboard, square to it
+  const p = inspectorPose(Math.max(F, B4.s19)), h: V3 = [p.handL[0] * D_SCALE, p.handL[1] * D_SCALE, p.handL[2] * D_SCALE], c = add(h, [0, -HAND_R - 0.18, 0]);
+  const nrm: V3 = [Math.sin(p.turn), 0, Math.cos(p.turn)], u = clamp((F - B4.s19) / (B4.s20 - B4.s19)), d = 0.46 - 0.06 * u + (F >= B4.fined ? -0.04 * ramp(F, B4.fined, B4.fined + 3) : 0);
+  return { pos: add(c, [nrm[0] * d - 0.03, 0.05, nrm[2] * d]), target: c, fov: 74, roll: 0 }; };
+const HOOK0: Shot = SHOTS[0].cam(0, 0, 25);
+export const BLOCK4_SHOTS: ShotDef[] = [
+  { id: "smoke", f0: B4.s17, cam: drift([-0.7, 1.22, -1.12], [-0.74, 1.2, -1.2], [-1.0, 1.06, -1.93], [-1.0, 1.05, -1.93], 74) },
+  { id: "panicGlow", f0: B4.glows + 6, cam: drift([0.45, 1.2, 0.3], [0.4, 1.19, 0.22], [-0.95, 1.08, -1.6], [-0.95, 1.08, -1.6], 87.7) },
+  { id: "flames", f0: B4.bursts - 2, cam: (F, a, b) => shake(hit(drift([-0.9, 1.15, -1.12], [-0.91, 1.14, -1.18], [-1.0, 1.0, -1.93], [-1.0, 1.0, -1.93], 74)(F, a, b), F, B4.flames - 1, 0.2), F, B4.flames) },
+  { id: "sprinkler", f0: B4.s18, cam: drift([-0.25, 1.05, -0.15], [-0.27, 1.03, -0.2], [-0.6, 2.8, -1.4], [-0.6, 2.75, -1.4], 87.7) },
+  { id: "soaked", f0: B4.burst + 12, cam: drift([0.3, 1.3, 0.38], [0.24, 1.29, 0.28], [-0.42, 1.24, -1.08], [-0.42, 1.22, -1.08], 74) },
+  { id: "fined", f0: B4.s19, cam: (F) => boardCam(F) },
+  { id: "towel", f0: B4.s20, cam: (F) => {   // the Kitchenova towel on its rail; on "towel" the camera rises and pushes to the microwave, landing on f0's framing
+      const u = ramp(F, B4.towel + 4, B4.END), e = u * u * u * (u * (6 * u - 15) + 10), t0 = add(TOWEL_AT, [0, 0.02, 0]), p0 = add(TOWEL_AT, [-0.2, 0.07, 0.34]);
+      const pos = mix3(add(p0, [0.0012 * (F - B4.s20) * (1 - u), 0, -0.0012 * (F - B4.s20) * (1 - u)]), HOOK0.pos, e);
+      return { pos, target: mix3(t0, HOOK0.target, e), fov: 87.7, roll: 0 }; } },
+];
+SHOTS.push(...BLOCK4_SHOTS);

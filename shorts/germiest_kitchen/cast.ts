@@ -57,11 +57,14 @@ const makeToque = (light: [number, number, number]) => {
   g.rotation.x = -0.12; toqueCache.set(k, g); return g.clone(); };
 
 /** puts the toque on a built character: the same head transform the kit uses (kit/character/build.ts: head group) */
-export const addToque = (g: THREE.Group, pose: Pose3, env: Env) => {
+export const addToque = (g: THREE.Group, pose: Pose3, env: Env, sag = 0) => {
   const jt = g.userData.joints as Joints; if (!jt) return;
   const cam = new THREE.Vector3(...env.cam), toCam = cam.clone().sub(jt.head), dist = toCam.length(); toCam.normalize();
   const BIAS = 0.42, kc = 1 - BIAS / dist, head = new THREE.Group();
   head.position.copy(jt.head).addScaledVector(toCam, BIAS); head.scale.setScalar(kc);
   head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), jt.headAxis).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), pose.head?.turn ?? pose.turn));
-  const t = makeToque(env.light); t.position.y += pose.head?.hatY ?? 0; t.rotation.x += pose.head?.hatTilt ?? 0; head.add(t);
+  const t = makeToque(env.light); t.position.y += pose.head?.hatY ?? 0; t.rotation.x += pose.head?.hatTilt ?? 0;
+  // sag (0..1): the wet toque collapses: squashed down onto the head, flopped forward and to one side
+  if (sag > 0) { const puff = new THREE.Group(); puff.add(t); puff.position.y = 0.22; t.position.y -= 0.22; puff.scale.set(1 + 0.25 * sag, 1 - 0.72 * sag, 1 + 0.15 * sag); puff.rotation.set(0.85 * sag, 0, -0.55 * sag); head.add(puff); }
+  else head.add(t);
   g.add(head); };

@@ -73,7 +73,14 @@ export const buildKitchen = (): Kitchen => {
   }
   // towel rail on the cabinet front with a striped towel (the Kitchenova towel takes its place in the last shot)
   { const y = TOP - 0.1, z = zf + 0.03; A.cyl(0.009, 0.6, STEEL(), DISH.x1 - 0.55, y, z, [0, 0, Math.PI / 2], 10); for (const s of [-1, 1]) A.cyl(0.008, 0.035, STEEL(), DISH.x1 - 0.55 + s * 0.28, y, z - 0.017, [Math.PI / 2, 0, 0], 8);
-    const tw = signMat(256, 256, (c, W, H) => { c.fillStyle = "#f4efe4"; c.fillRect(0, 0, W, H); c.fillStyle = "#d8432f"; for (const y0 of [0.14, 0.22, 0.78, 0.86]) c.fillRect(0, y0 * H, W, 0.04 * H); }, 0.05);
+    // the KITCHENOVA bamboo towel (sentence 20; it hangs here from f0 so the loop cut matches): natural bamboo weave with a kraft paper band.
+    // The band carries the brand name and the product name only: no claims (RULES.md 2). Placeholder look until the brand's own pack arrives.
+    const tw = signMat(360, 504, (c, W, H) => { c.fillStyle = "#ece2c8"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(170,150,105,0.35)"; for (let x = 0; x < W; x += 6) c.fillRect(x, 0, 2, H); for (let y = 0; y < H; y += 9) c.fillRect(0, y, W, 1.5);
+      c.fillStyle = "#7f9a5a"; for (const y0 of [0.06, 0.09, 0.91, 0.94]) c.fillRect(0, y0 * H, W, 0.012 * H);
+      const b0 = 0.36 * H, bh = 0.27 * H; c.fillStyle = "#b8884e"; c.fillRect(0, b0, W, bh); c.fillStyle = "rgba(90,60,30,0.25)"; c.fillRect(0, b0, W, 5); c.fillRect(0, b0 + bh - 5, W, 5);
+      c.fillStyle = "#1f4d36"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = '900 50px "Arial Black", Arial'; c.fillText("KITCHENOVA", W / 2, b0 + bh * 0.4, W * 0.9);
+      c.font = '700 30px Arial'; c.fillText("bamboo towel", W / 2, b0 + bh * 0.74); }, 0.05);
     for (const [dz, dy] of [[0.012, 0], [-0.012, 0.0]]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), tw); pl.position.set(DISH.x1 - 0.55, y - 0.2 + dy, z + dz); pl.material.side = THREE.DoubleSide; pl.castShadow = true; g.add(pl); } }
   // shelf over the sink on two brackets: bowls, the green dish soap, a stack of clean plates, glasses and jars
   { const sy = SHELF.y, sz = ZB + SHELF.depth / 2;
