@@ -77,7 +77,6 @@ export const SHOTS: ShotDef[] = [
   { id: "topDown", f0: B.youSee, cam: (F, a) => { const u = ramp(F, a, a + 22), d = (F - a) * 0.0006;   // the reveal pull-back on "You see", then a slow drift
       return { pos: [0.12 + d, mix(1.2, 1.58, u), -0.6], target: [0.12 + d, TOP, -0.6], fov: 84, roll: 0, up: [1, 0, 0] }; } },
   { id: "soak", f0: B.yet, cam: drift([-2.1, 1.22, -0.7], [-2.05, 1.21, -0.78], [-1.38, 0.95, -1.76], [-1.38, 0.95, -1.76], 87.7) },
-  { id: "place", f0: B.then, cam: drift([-1.35, 1.08, -0.75], [-1.31, 1.08, -0.83], [-0.95, 1.02, -1.78], [-0.95, 1.02, -1.78], 87.7) },
   { id: "keys", f0: TAP0 - 3, cam: drift([-1.04, 1.13, -1.47], [-1.01, 1.12, -1.5], [-0.8, 1.1, -1.72], [-0.8, 1.1, -1.72], 74) },
   { id: "beep", f0: B.s4, cam: (F, a, b) => hit(drift([-1.6, 1.12, -0.6], [-1.55, 1.12, -0.7], [-0.9, 1.15, -1.66], [-0.9, 1.15, -1.66], 87.7)(F, a, b), F, B.beeps - 1) },
   { id: "chefWipe", f0: B.s5, cam: drift([0.95, 1.3, -0.08], [0.99, 1.29, -0.16], [1.3, 1.12, -1.15], [1.3, 1.12, -1.15], 87.7) },
@@ -94,8 +93,7 @@ export const SHOTS: ShotDef[] = [
       const p = greyState(F).pos, c: V3 = add(p, [0.28, 0.2, 1.3]), k = ramp(F, LAND - 6, LAND + 6);
       return { pos: mix3(c, [-0.82, 1.15, -0.55], k), target: mix3(p, [-1.0, 1.02, -1.85], k), fov: 87.7, roll: 0 }; } },
   { id: "keys2", f0: B.s10, cam: drift([-1.12, 1.15, -1.4], [-1.09, 1.14, -1.44], [-0.8, 1.1, -1.72], [-0.8, 1.1, -1.72], 74) },
-  { id: "three", f0: B.smiles - 4, cam: drift([-0.48, 1.18, 0.45], [-0.5, 1.17, 0.33], [-0.78, 1.12, -1.4], [-0.78, 1.12, -1.4], 87.7) },
-  { id: "wait", f0: B.s11, cam: drift([-0.5, 1.17, 0.33], [-0.52, 1.16, 0.22], [-0.78, 1.12, -1.4], [-0.78, 1.12, -1.4], 87.7) },
+  { id: "three", f0: B.smiles - 4, cam: drift([-0.48, 1.18, 0.45], [-0.52, 1.16, 0.22], [-0.78, 1.12, -1.4], [-0.78, 1.12, -1.4], 87.7) },
   { id: "inside", f0: B.nothing - 2, cam: (F, a, b) => { const u = ramp(F, a + 20, b);   // a 20 f still hold (nothing happens), then a slow drift
       return { pos: mix3([-1.16, 1.09, -2.06], [-1.12, 1.08, -2.02], u), target: [-0.9, 0.9, -0.6], fov: 87.7, roll: 0 }; } },
   { id: "why", f0: B.s12, cam: drift([-1.36, 1.38, -0.6], [-1.38, 1.38, -0.7], [-1.5, 1.42, -1.3], [-1.5, 1.42, -1.3], 74) },
@@ -469,7 +467,6 @@ const boardCam = (F: number): Shot => {   // a macro of her form: in front of th
 const HOOK0: Shot = SHOTS[0].cam(0, 0, 25);
 export const BLOCK4_SHOTS: ShotDef[] = [
   { id: "smoke", f0: B4.s17, cam: drift([-0.7, 1.22, -1.12], [-0.74, 1.2, -1.2], [-1.0, 1.06, -1.93], [-1.0, 1.05, -1.93], 74) },
-  { id: "panicGlow", f0: B4.glows + 6, cam: drift([0.45, 1.2, 0.3], [0.4, 1.19, 0.22], [-0.95, 1.08, -1.6], [-0.95, 1.08, -1.6], 87.7) },
   { id: "flames", f0: B4.bursts - 2, cam: (F, a, b) => shake(hit(drift([-0.9, 1.15, -1.12], [-0.91, 1.14, -1.18], [-1.0, 1.0, -1.93], [-1.0, 1.0, -1.93], 74)(F, a, b), F, B4.flames - 1, 0.2), F, B4.flames) },
   { id: "sprinkler", f0: B4.s18, cam: drift([-0.25, 1.05, -0.15], [-0.27, 1.03, -0.2], [-0.6, 2.8, -1.4], [-0.6, 2.75, -1.4], 87.7) },
   { id: "soaked", f0: B4.burst + 12, cam: drift([0.3, 1.3, 0.38], [0.24, 1.29, 0.28], [-0.42, 1.24, -1.08], [-0.42, 1.22, -1.08], 74) },
