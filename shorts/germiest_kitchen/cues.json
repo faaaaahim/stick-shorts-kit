@@ -1,0 +1,511 @@
+[
+{
+"f": 0,
+"sfx": "mechanical__mechanical_latch_light",
+"db": -8
+},
+{
+"f": 4,
+"sfx": "tones__tone_ding_high",
+"db": -14,
+"rate": 1.6,
+"max": 0.12
+},
+{
+"f": 6,
+"sfx": "mint__fire_electric_hum_39",
+"db": -22,
+"max": 0.7
+},
+{
+"f": 25,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -16
+},
+{
+"f": 76,
+"sfx": "swishes_and_zips__swish_soft",
+"db": -15
+},
+{
+"f": 91,
+"sfx": "notifications__notification_failure_wobble",
+"db": -16
+},
+{
+"f": 107,
+"sfx": "whooshes__whoosh_slow_soft",
+"db": -14
+},
+{
+"f": 161,
+"sfx": "pops__pop_small_bubble",
+"db": -14
+},
+{
+"f": 203,
+"sfx": "mint__ceramic_dishes_handling_01",
+"db": -14,
+"max": 0.6
+},
+{
+"f": 219,
+"sfx": "mint__cutlery_01",
+"db": -14,
+"max": 0.6
+},
+{
+"f": 254,
+"sfx": "foley__foley_wood_touch",
+"db": -12
+},
+{
+"f": 299,
+"sfx": "mint__water_plop_01",
+"db": -11
+},
+{
+"f": 304,
+"sfx": "mint__water_swirl_36",
+"db": -17,
+"max": 1.2
+},
+{
+"f": 342,
+"sfx": "foley__foley_glass_touch",
+"db": -13
+},
+{
+"f": 349,
+"sfx": "mechanical__mechanical_latch_light",
+"db": -11
+},
+{
+"f": 357,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 360,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 363,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 367,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 368,
+"sfx": "mint__fire_electric_hum_39",
+"db": -21,
+"max": 0.85
+},
+{
+"f": 386,
+"sfx": "tones__tone_ding_mid",
+"db": -12,
+"rate": 1.3,
+"max": 0.16
+},
+{
+"f": 391,
+"sfx": "tones__tone_ding_mid",
+"db": -12,
+"rate": 1.3,
+"max": 0.16
+},
+{
+"f": 394,
+"sfx": "mechanical__mechanical_latch_light",
+"db": -12,
+"rate": 1.1
+},
+{
+"f": 396,
+"sfx": "tones__tone_ding_mid",
+"db": -12,
+"rate": 1.3,
+"max": 0.16
+},
+{
+"f": 400,
+"sfx": "mint__air_hiss_01",
+"db": -13,
+"max": 1.6
+},
+{
+"f": 466,
+"sfx": "swishes_and_zips__swish_soft",
+"db": -17
+},
+{
+"f": 484,
+"sfx": "foley__foley_fabric_slide",
+"db": -14,
+"seed": 0,
+"rate": 0.95
+},
+{
+"f": 496,
+"sfx": "foley__foley_fabric_slide",
+"db": -14,
+"seed": 1,
+"rate": 1.05
+},
+{
+"f": 508,
+"sfx": "foley__foley_fabric_slide",
+"db": -14,
+"seed": 2,
+"rate": 0.95
+},
+{
+"f": 520,
+"sfx": "foley__foley_fabric_slide",
+"db": -14,
+"seed": 3,
+"rate": 1.05
+},
+{
+"f": 532,
+"sfx": "foley__foley_fabric_slide",
+"db": -14,
+"seed": 4,
+"rate": 0.95
+},
+{
+"f": 576,
+"sfx": "notifications__notification_failure_pluck",
+"db": -16
+},
+{
+"f": 604,
+"sfx": "whooshes__whoosh_fast_hard",
+"db": -12
+},
+{
+"f": 611,
+"sfx": "mint__door_open_01",
+"db": -11
+},
+{
+"f": 620,
+"sfx": "impacts__impact_light_firm",
+"db": -14
+},
+{
+"f": 651,
+"sfx": "mint__footsteps_heels_36",
+"db": -18,
+"max": 0.3,
+"seed": 0
+},
+{
+"f": 661,
+"sfx": "mint__footsteps_heels_36",
+"db": -18,
+"max": 0.3,
+"seed": 1
+},
+{
+"f": 671,
+"sfx": "mint__footsteps_heels_36",
+"db": -18,
+"max": 0.3,
+"seed": 2
+},
+{
+"f": 676,
+"sfx": "swishes_and_zips__zip_in_soft",
+"db": -17
+},
+{
+"f": 689,
+"sfx": "mint__door_close_01",
+"db": -15
+},
+{
+"f": 714,
+"sfx": "bounce_spin_zoom__move_zoom_in",
+"db": -15
+},
+{
+"f": 730,
+"sfx": "mint__cartoon_slide_whistle_01",
+"db": -11
+},
+{
+"f": 752,
+"sfx": "pops__pop_medium_out",
+"db": -13
+},
+{
+"f": 778,
+"sfx": "mint__cartoon_run_01",
+"db": -14,
+"max": 0.8
+},
+{
+"f": 793,
+"sfx": "foley__foley_plastic_touch",
+"db": -12
+},
+{
+"f": 837,
+"sfx": "whooshes__whoosh_fast_medium",
+"db": -11
+},
+{
+"f": 857,
+"sfx": "impacts__impact_light_firm",
+"db": -11
+},
+{
+"f": 870,
+"sfx": "mechanical__mechanical_latch_heavy",
+"db": -10
+},
+{
+"f": 878,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 881,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 884,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 887,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 893,
+"sfx": "tones__tone_ding_high",
+"db": -15,
+"rate": 1.6,
+"max": 0.09
+},
+{
+"f": 894,
+"sfx": "mint__fire_electric_hum_39",
+"db": -22,
+"max": 5.6
+},
+{
+"f": 911,
+"sfx": "shimmers__shimmer_short_soft",
+"db": -13
+},
+{
+"f": 946,
+"sfx": "time__time_clock",
+"db": -15
+},
+{
+"f": 1000,
+"sfx": "mint__fishing_reel_winding_01",
+"db": -20,
+"max": 1.0,
+"rate": 0.8
+},
+{
+"f": 1031,
+"sfx": "risers_and_fallers__riser_1s_soft",
+"db": -15
+},
+{
+"f": 1065,
+"sfx": "reverse_whooshes__reverse_whoosh_medium_soft",
+"db": -15
+},
+{
+"f": 1123,
+"sfx": "mint__water_drip_03",
+"db": -13
+},
+{
+"f": 1150,
+"sfx": "mint__sand_pour_01",
+"db": -17,
+"max": 0.9
+},
+{
+"f": 1194,
+"sfx": "mint__cartoon_tiptoe_01",
+"db": -14
+},
+{
+"f": 1225,
+"sfx": "mint__service_bell_01",
+"db": -11
+},
+{
+"f": 1255,
+"sfx": "pops__pop_medium_bubble",
+"db": -10
+},
+{
+"f": 1259,
+"sfx": "pops__pop_small_bubble",
+"db": -12
+},
+{
+"f": 1263,
+"sfx": "pops__pop_small_bubble",
+"db": -12,
+"rate": 1.2
+},
+{
+"f": 1300,
+"sfx": "mint__cauldron_bubbling_01",
+"db": -14,
+"max": 2.6
+},
+{
+"f": 1334,
+"sfx": "mint__water_bubble_36",
+"db": -13,
+"max": 1.4
+},
+{
+"f": 1352,
+"sfx": "mint__air_hiss_01",
+"db": -14,
+"max": 1.3
+},
+{
+"f": 1370,
+"sfx": "pops__pop_small_out",
+"db": -12
+},
+{
+"f": 1393,
+"sfx": "risers_and_fallers__faller_1s_soft",
+"db": -15
+},
+{
+"f": 1434,
+"sfx": "mint__fire_electric_hum_39",
+"db": -15,
+"max": 1.3
+},
+{
+"f": 1450,
+"sfx": "risers_and_fallers__riser_1s_strong",
+"db": -15
+},
+{
+"f": 1472,
+"sfx": "mint__fire_electric_fuse_08",
+"db": -17,
+"max": 1.3
+},
+{
+"f": 1491,
+"sfx": "appear_and_vanish__appear_poof",
+"db": -11
+},
+{
+"f": 1508,
+"sfx": "digital__digital_power_up",
+"db": -14
+},
+{
+"f": 1530,
+"sfx": "mint__fire_electric_whoosh_flame_36",
+"db": -9,
+"max": 1.6
+},
+{
+"f": 1531,
+"sfx": "booms_and_bass__boom_hit_medium",
+"db": -11
+},
+{
+"f": 1545,
+"sfx": "mint__gentle_fire_crackling_01",
+"db": -13,
+"max": 1.05
+},
+{
+"f": 1566,
+"sfx": "mechanical__mechanical_switch_heavy",
+"db": -11
+},
+{
+"f": 1576,
+"sfx": "mint__flood_water_rush_01",
+"db": -11,
+"max": 1.2
+},
+{
+"f": 1578,
+"sfx": "mint__ambience_rain_03",
+"db": -14,
+"max": 3.55
+},
+{
+"f": 1612,
+"sfx": "mint__cartoon_splat_01",
+"db": -11
+},
+{
+"f": 1638,
+"sfx": "swishes_and_zips__swish_medium",
+"db": -15
+},
+{
+"f": 1647,
+"sfx": "writing_and_drawing__writing_pen_write",
+"db": -11
+},
+{
+"f": 1679,
+"sfx": "impacts__impact_heavy_firm",
+"db": -9
+},
+{
+"f": 1686,
+"sfx": "shimmers__shimmer_long_soft",
+"db": -15
+},
+{
+"f": 1735,
+"sfx": "whooshes__whoosh_slow_soft",
+"db": -15
+},
+{
+"f": 1782,
+"sfx": "foley__foley_plastic_touch",
+"db": -14
+}
+]
