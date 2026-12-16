@@ -1,12 +1,13 @@
 // Germiest kitchen · WORD TIMES: every beat, cut and caption looks up its word here, so when the voice changes everything moves with it.
-// Now: ESTIMATED times (estimate_words.py → words_est.json). Once voice_en.mp3 exists:
-//   python audio/voice_prep.py take_en.wav --out voice_en.wav --lang en --words-out shorts/germiest_kitchen/words_en.json
-// and change the import below to "./words_en.json" (same format: [{ w, a, b }] in seconds).
-import SRC from "./words_est.json";
+// Now: the REAL voice (ElevenLabs "Marcus", take 1 → voice_prep.py → align_words.py → words_en.json; voice_takes/ keeps both raw takes).
+//   python audio/voice_prep.py voice_takes/take1.mp3 --out voice_en.wav --lang en --text voice_en.txt --prompt "Kitchenova, microwave, inspector, sprinklers." --words-out voice_takes/words_take1.json
+//   python align_words.py voice_takes/words_take1.json --text voice_en.txt --out words_en.json     (format: [{ w, a, b }] in seconds)
+// (a short --prompt: with the default, the script's first 60 words, whisper skips the first 16 s of the take)
+import SRC from "./words_en.json";
 import type { Word } from "../../kit/character/motion";
 import { FPS } from "./layout";
 
-export const ESTIMATED = true;
+export const ESTIMATED = false;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 /** every word of the voice, in frames (f0 = first frame of the word, f1 = its last) */
 export const WORDS: (Word & { raw: string; i: number })[] = (SRC as { w: string; a: number; b: number }[]).map((x, i) => ({ t: x.w.replace(/^"|"$/g, ""), raw: x.w, i, f0: Math.round(x.a * FPS), f1: Math.round(x.b * FPS) }));

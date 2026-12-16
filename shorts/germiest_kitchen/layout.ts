@@ -4,7 +4,7 @@
 
 export const FPS = 30, WIDTH = 1080, HEIGHT = 1920;
 /** estimated length (62 s at 3.65 words/s); replaced by the real voice length once words_en.json exists */
-export const FRAMES = 1870;
+export const FRAMES = 1808; // = the prepared voice (60.27 s), so the last word runs straight into the first: the loop
 export const D_SCALE = 0.5;
 export const m2D = (m: number) => m / D_SCALE;
 
