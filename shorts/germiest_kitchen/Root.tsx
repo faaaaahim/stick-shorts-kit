@@ -3,6 +3,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { KitchenScene } from "./Kitchen";
 import { FPS, WIDTH, HEIGHT, FRAMES } from "./layout";
+import { COVERS } from "./cover";
 
 export const Root: React.FC = () => (
   <>
@@ -14,5 +15,7 @@ export const Root: React.FC = () => (
     {/* step 5+: the short (captions on) and the same frames without captions (for checkers/flaw_scan.py) */}
     <Composition id="Germiest" component={KitchenScene} durationInFrames={FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ mode: "story" as const, captions: true }} />
     <Composition id="GermiestNoCaptions" component={KitchenScene} durationInFrames={FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ mode: "story" as const, captions: false }} />
+    {/* delivery: the cover image (a story frame from its own camera, no captions) */}
+    {COVERS.map((c) => <Composition key={c.id} id={c.id} component={KitchenScene} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ mode: "story" as const, captions: false, cover: c.cover }} />)}
   </>
 );

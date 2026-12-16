@@ -91,11 +91,11 @@ const heldProp = (h: Held, handD: [number, number, number], turn: number, W: Wor
   const o = h.kind === "sponge" ? sponge(false) : clipboard(), p = W.chars.localToWorld(new THREE.Vector3(...handD));
   o.position.set(p.x, p.y - HAND_R - (h.kind === "sponge" ? 0.045 : 0), p.z); o.rotation.y = turn; return o; };
 
-const Inner: React.FC<{ mode: Mode }> = ({ mode }) => {
-  const F = useCurrentFrame();
+const Inner: React.FC<{ mode: Mode; cover?: Cover }> = ({ mode, cover }) => {
+  const now = useCurrentFrame(), F = cover ? cover.f : now;
   const { camera, scene, gl, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const W = useMemo(() => mountWorld(scene, gl), [scene, gl]);
-  const s = shotOf(mode, F);
+  const s = cover ? cover.shot : shotOf(mode, F);
   cam.position.set(...s.pos); cam.up.set(...(s.up ?? [0, 1, 0])); cam.lookAt(new THREE.Vector3(...s.target)); cam.fov = s.fov; cam.near = 0.03; cam.far = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (mode === "story") W.K.setSwing(swingAt(F));
   // PLACE E: the sponge city and its cross-section, built once far from the kitchen (shown only while the camera is there)
@@ -131,12 +131,14 @@ const Caption: React.FC = () => {
       textTransform: "uppercase", color: "#ffffff", WebkitTextStroke: "14px #120c10", paintOrder: "stroke" }}>{w.t.replace(/[.,:?!"]/g, "")}</div></AbsoluteFill>);
 };
 
-export const KitchenScene: React.FC<{ mode?: Mode; captions?: boolean }> = ({ mode = "set", captions = true }) => (
+/** a cover still: one story frame seen from its own camera (no captions) */
+export type Cover = { f: number; shot: Shot };
+export const KitchenScene: React.FC<{ mode?: Mode; captions?: boolean; cover?: Cover }> = ({ mode = "set", captions = true, cover }) => (
   <AbsoluteFill style={{ backgroundColor: "#101522" }}>
     <ThreeCanvas width={WIDTH} height={HEIGHT} shadows gl={{ antialias: true, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 84, near: 0.03, far: 60 }}>
-      <Inner mode={mode} />
+      <Inner mode={mode} cover={cover} />
     </ThreeCanvas>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 75% at 50% 48%, rgba(0,0,0,0) 64%, rgba(30,15,20,0.22) 100%)", pointerEvents: "none" }} />
-    {mode === "story" && captions && <Caption />}
+    {mode === "story" && captions && !cover && <Caption />}
   </AbsoluteFill>
 );
