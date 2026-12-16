@@ -60,7 +60,7 @@ export type Microwave = THREE.Group & { setDisplay: (s: string) => void; setOn: 
 /** cream microwave standing on its base (origin = centre of the base, front towards +z): a hinged mesh-window door on the left over a
  *  real cavity, control panel on the right (green display, keypad, red START). setOn(k): the oven light (0-1); setDoor(k): 0 shut, 1 open (105°). */
 export const microwave = (W = 0.54, H = 0.32, D = 0.4): Microwave => {
-  const g = new THREE.Group() as Microwave, A = new Builder(), body = mt("#f2ece0", 0.55), inner = mt("#e6dfcf", 0.35), trim = mt("#3a3d46", 0.5), PW = W * 0.27, DW = W - PW, fz = D / 2, t = 0.022;
+  const g = new THREE.Group() as Microwave, A = new Builder(), body = mt("#f2ece0", 0.55), inner = mt("#b8ae9c", 0.35), trim = mt("#3a3d46", 0.5), PW = W * 0.27, DW = W - PW, fz = D / 2, t = 0.022;
   // shell around the cavity: floor, roof, left wall, back wall, and the solid control column on the right
   A.box(DW, t, D, body, -W / 2 + DW / 2, t / 2, 0, 0.01); A.box(DW, t, D, body, -W / 2 + DW / 2, H - t / 2, 0, 0.01);
   A.box(t, H, D, body, -W / 2 + t / 2, H / 2, 0, 0.01); A.box(DW, H, t, body, -W / 2 + DW / 2, H / 2, -D / 2 + t / 2, 0.01);
@@ -95,7 +95,7 @@ export const microwave = (W = 0.54, H = 0.32, D = 0.4): Microwave => {
   g.add(plate); g.plate = plate;
   const lamp = new THREE.PointLight("#ffcf7a", 0, 0.9, 2); lamp.position.set(-PW / 2, H * 0.8, 0); g.add(lamp);
   g.setDisplay = (s) => { if (s !== txt) { txt = s; redraw(); } };
-  g.setOn = (k) => { win.emissiveIntensity = 0.05 * k; lamp.intensity = 1.8 * k; };
+  g.setOn = (k) => { win.emissiveIntensity = 0.05 * k; lamp.intensity = 1.3 * k; };
   g.setDoor = (k) => { door.rotation.y = -1.83 * k; };
   return g; };
 
@@ -182,6 +182,11 @@ export const chickenBoard = () => { const A = new Builder(), wood = paintedWood(
 /** chef's knife lying flat (origin = centre of its bottom) */
 export const knife = (A: Builder, p: [number, number, number], ry = 0) => A.at(p, [0, ry, 0], 1, () => {
   A.box(0.2, 0.004, 0.045, STEEL(), 0.1, 0.002, 0, 0.002); A.box(0.12, 0.022, 0.026, mt("#1e1f24", 0.5), -0.06, 0.011, 0, 0.008); });
+
+/** a ballpoint PEN held in a fist (origin = the hand-ball centre): it sticks out below the hand, tip forward-down */
+export const pen = () => { const g = new THREE.Group(), A = new Builder();
+  A.at([0, -0.05, 0.02], [0.5, 0, 0], 1, () => { A.cyl(0.0065, 0.14, mt("#1f5fae", 0.5), 0, 0, 0, [0, 0, 0], 10); A.cyl(0.007, 0.03, mt("#f4f1ea", 0.5), 0, 0.075, 0, [0, 0, 0], 10); A.cyl(0.003, 0.012, mt("#2b2d33"), 0, -0.076, 0, [0, 0, 0], 8); });
+  g.add(A.done()); return g; };
 
 /** CLIPBOARD held by its clip (origin = the top of the clip, where the hand ball rests): brown board, steel clip, a form with lines */
 export const clipboard = () => { const g = new THREE.Group(), A = new Builder(), W = 0.23, H = 0.32;

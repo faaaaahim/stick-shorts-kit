@@ -10,11 +10,11 @@ import { mt, STEEL, STEEL_DARK, glow, tileMat, letterSign, signMat, microwave, s
 const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 type V3 = [number, number, number];
 
-export type Kitchen = { g: THREE.Group; micro: Microwave; lamps: THREE.PointLight[]; update: (t: number) => void; anchors: Record<string, THREE.Vector3> };
+export type Kitchen = { g: THREE.Group; micro: Microwave; lamps: THREE.PointLight[]; update: (t: number) => void; anchors: Record<string, THREE.Vector3>; /** the swinging door's angle (rad, + = into the kitchen) */ setSwing: (a: number) => void };
 
 export const buildKitchen = (): Kitchen => {
   const g = new THREE.Group(), A = new Builder(), R = rnd(17), { left: XL, right: XR, back: ZB, front: ZF, ceiling: YC, tileTop: YT } = ROOM;
-  const updaters: ((t: number) => void)[] = [];
+  const updaters: ((t: number) => void)[] = []; let swing = 0;
 
   // ---------------- shell: quarry-tile floor, subway tiles to YT, mint paint above, ceiling tiles ----------------
   const floorM = tileMat({ base: "#ece3d0", alt: "#557894", grout: "#c9c0b0", tw: 0.3, th: 0.3, metres: 1.2, variation: 0.06, rough: 0.55, seed: 2 });
@@ -169,11 +169,11 @@ export const buildKitchen = (): Kitchen => {
     for (const z of [DOOR.z0 - 0.03, DOOR.z1 + 0.03]) A.box(0.12, DOOR.h + 0.06, 0.06, fr, XR - 0.04, (DOOR.h + 0.06) / 2, z, 0.01);
     A.box(0.12, 0.06, w + 0.12, fr, XR - 0.04, DOOR.h + 0.03, zc3, 0.01);
     const leaf = new Builder(), lw = w - 0.02; leaf.box(0.045, DOOR.h - 0.02, lw, mt("#2f6fb0", 0.55), 0, (DOOR.h - 0.02) / 2 + 0.01, 0, 0.012);
-    leaf.box(0.05, 0.3, lw - 0.04, STEEL(), 0, 0.17, 0, 0.008); leaf.box(0.05, 0.03, 0.22, STEEL(), 0, 1.05, -lw / 2 + 0.16, 0.01);
+    leaf.box(0.05, 0.3, lw - 0.04, STEEL(), 0, 0.17, 0, 0.008); leaf.box(0.05, 0.03, 0.22, STEEL(), 0, 1.05, lw / 2 - 0.16, 0.01);
     leaf.put(new THREE.TorusGeometry(0.15, 0.025, 10, 32), STEEL(), [-0.025, 1.55, 0], [0, Math.PI / 2, 0]);
     leaf.cyl(0.15, 0.01, glow("#ffd08a", 1.1), -0.005, 1.55, 0, [0, 0, Math.PI / 2], 32);
-    const L = leaf.done(); const piv = new THREE.Group(); piv.position.set(XR - 0.04, 0, DOOR.z1 - 0.005); L.position.set(0, 0, -lw / 2); piv.add(L); g.add(piv);
-    updaters.push((t) => { piv.rotation.y = 0.012 * Math.sin(t * 0.7); });   // the leaf settles a hair on its springs (it never freezes dead)
+    const L = leaf.done(); const piv = new THREE.Group(); piv.position.set(XR - 0.04, 0, DOOR.z0 + 0.005); L.position.set(0, 0, lw / 2); piv.add(L); g.add(piv);   // hinged on the back side: open, it lies along the back and leaves the doorway in view
+    updaters.push((t) => { piv.rotation.y = -swing + 0.012 * Math.sin(t * 0.7); });   // the story swings it (setSwing); it settles a hair on its springs (it never freezes dead)
     const staff = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.17), letterSign(["STAFF ONLY"], { bg: "#1f2a33", fg: "#ffd23a", w: 512, h: 180, px: 76, round: 12, e: 0.5 }));
     staff.position.set(-0.026, 1.25, 0); staff.rotation.y = -Math.PI / 2; L.add(staff);
     const exit = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.06), [mt("#e8e8e4"), mt("#e8e8e4"), mt("#e8e8e4"), mt("#e8e8e4"),
@@ -204,8 +204,16 @@ export const buildKitchen = (): Kitchen => {
     A.cyl(0.04, 0.12, mt("#1f5a46", 0.6), x, y + 0.06, z, [0, 0, 0], 12, 0.03); A.put(new THREE.CylinderGeometry(0.06, 0.22, 0.16, 24, 1, true), mt("#1f5a46", 0.6), [x, y - 0.06, z]);
     A.ball(0.06, glow("#fff2d0", 3), x, y - 0.12, z); const pl = new THREE.PointLight("#ffd9a0", 2.2, 6, 1.6); pl.position.set(x, y - 0.2, z); g.add(pl); lamps.push(pl); }
 
+  // ---------------- the DINING ROOM behind the swinging door (seen only through the doorway): warm walls, a wood floor, a table with a checked cloth, a sconce ----------------
+  { const x0 = XR, x1 = XR + 1.8, z0 = DOOR.z0 - 1.2, z1 = DOOR.z1 + 1.2, h = 2.6, wall = mt("#e7b073", 0.2), wood = paintedWood({ base: "#9a6238", metres: 1.2, width: 0.12, len: 0, nails: false, grain: 1 });
+    plane(wood, x1 - x0, z1 - z0, [(x0 + x1) / 2, 0.001, (z0 + z1) / 2], [-Math.PI / 2, 0, 0]); plane(mt("#f4e6cc", 0.3), x1 - x0, z1 - z0, [(x0 + x1) / 2, h, (z0 + z1) / 2], [Math.PI / 2, 0, 0]);
+    plane(wall, z1 - z0, h, [x1, h / 2, (z0 + z1) / 2], [0, -Math.PI / 2, 0]); plane(wall, x1 - x0, h, [(x0 + x1) / 2, h / 2, z0], [0, 0, 0]); plane(wall, x1 - x0, h, [(x0 + x1) / 2, h / 2, z1], [0, Math.PI, 0]);
+    A.box(0.05, 0.5, 0.7, mt("#6a3f24", 0.4), x1 - 0.03, 1.5, (z0 + z1) / 2, 0.01); A.box(0.02, 0.4, 0.6, mt("#3f7f6a", 0.3), x1 - 0.06, 1.5, (z0 + z1) / 2, 0.005);   // a framed green painting
+    A.box(0.7, 0.04, 0.7, mt("#d8432f", 0.3), x0 + 1.0, 0.74, DOOR.z0 - 0.2, 0.01); A.cyl(0.04, 0.72, mt("#3a2a20"), x0 + 1.0, 0.36, DOOR.z0 - 0.2, [0, 0, 0], 10);   // a red-cloth table
+    A.box(0.04, 0.02, 0.04, glow("#ffd9a0", 1.6), x1 - 0.03, 2.0, DOOR.z1 + 0.2, 0.005);
+    const lamp = new THREE.PointLight("#ffcf8a", 1.2, 3.2, 1.6); lamp.position.set(x0 + 1.0, 2.1, (z0 + z1) / 2); g.add(lamp); }
   g.add(A.done(), S.done(false));
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = true; });
   const anchors = { spout: spout.clone(), microFront: new THREE.Vector3(MICRO.at[0], MICRO.at[1] + MICRO.h / 2, MICRO.at[2] + MICRO.d / 2) };
-  return { g, micro, lamps, anchors, update: (t) => updaters.forEach((u) => u(t)) };
+  return { g, micro, lamps, anchors, update: (t) => updaters.forEach((u) => u(t)), setSwing: (a) => { swing = a; } };
 };
