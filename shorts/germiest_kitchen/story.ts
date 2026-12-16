@@ -131,7 +131,10 @@ export function microAt(F: number) {
 const onPlate = (F: number, r: number, a0: number): { p: V3; spin: number } => { const a = plateAngle(F) + a0;
   return { p: [MICRO_PLATE[0] + r * Math.sin(a), MICRO_PLATE[1], MICRO_PLATE[2] + r * Math.cos(a)], spin: a }; };
 /** the door handle with the hand ball wrapped on its front (door open by k) */
-const onHandle = (k: number): V3 => { const h = MICRO_HANDLE(k), a = 1.83 * k, o = 0.016 + HAND_R; return [h[0] - Math.sin(a) * o, h[1], h[2] + Math.cos(a) * o]; };
+/** the hand on the door: on the handle's front while the door is nearly shut; as it opens the hand wraps round the door's free edge,
+ *  so with the door wide open (turned away from whoever stands at the keypad) it holds the door from behind, within reach */
+const onHandle = (k: number): V3 => { const h = MICRO_HANDLE(k), a = 1.83 * k, th = Math.PI * smooth(clamp((k - 0.3) / 0.5)), R = 0.018 + HAND_R + 0.006 * (th / Math.PI);
+  const dx = R * Math.sin(th), dz = R * Math.cos(th); return [h[0] + dx * Math.cos(a) - dz * Math.sin(a), h[1], h[2] + dx * Math.sin(a) + dz * Math.cos(a)]; };
 const onKey = (key: V3, hover = 0): V3 => [key[0], key[1], key[2] + HAND_R + 0.001 + hover];
 
 // ---------------- the dishwasher ----------------
@@ -155,7 +158,7 @@ export function dishwasherPose(F: number): Pose3 {
   const hip: V3 = [-0.52, 0.42, -0.02], restR: V3 = [0.5, 0.4, 0.12], chest: V3 = [0.28, 0.78, 0.36];
   let handR = rel(restR), handL = rel(hip), lean: [number, number] = [0, 0], face = D_PROUD;
   if (F < B.youSee) {   // hook: the door slams shut, START, the hand back to rest
-    const kR = trackV(F, [[0, onHandle(1)], [5, onHandle(0)], [9, onHandle(0)], [13, onKey(MICRO_START, 0.02)], [15, onKey(MICRO_START)], [18, onKey(MICRO_START)], [22, onKey(MICRO_START, 0.03)]]);
+    const kR = F <= 5 ? onHandle(microAt(F).door) : trackV(F, [[5, onHandle(0)], [9, onHandle(0)], [13, onKey(MICRO_START, 0.02)], [15, onKey(MICRO_START)], [18, onKey(MICRO_START)], [22, onKey(MICRO_START, 0.03)]]);
     handR = mix3(toD(kR), rel(restR), ramp(F, 22, 32));
   } else if (atSink) {   // soak: down into basin 2, hold under the water, up, squeeze between both hands (the sponge goes to the right hand)
     const water: V3 = toD([-1.45, 0.77 + SPONGE_H + HAND_R, -1.86]);
@@ -166,12 +169,14 @@ export function dishwasherPose(F: number): Pose3 {
     face = pick(F, [[B.yet, D_FOCUS], [B.soaks + 17, { ...D_FOCUS, mouth: "teeth" }], [B.then - 4, D_FOCUS]]);
   } else {   // at the microwave: put the sponge on the turntable, shut the door, tap 1:00 + START, wait, open, steam
     const placed = add(PLATE_PLACE, [0, SPONGE_H + HAND_R, 0]);
-    const kR = trackV(F, [[B.then, add(placed, [0.02, 0.05, 0.06])], [PLACE_F, placed], [PLACE_F + 2, placed], [PLACE_F + 5, onHandle(1)], [B.then + 7, onHandle(1)], [B.then + 12, onHandle(0)],
+    const kR = trackV(F, [[B.then, add(placed, [0.02, 0.05, 0.06])], [PLACE_F, placed], [PLACE_F + 2, placed], [B.then + 7, onHandle(1)], [B.then + 12, onHandle(0)],
       ...TAPS.flatMap((t): Key<V3>[] => [[t.f - 3, onKey(t.key, 0.018)], [t.f, onKey(t.key)], [t.f + 1, onKey(t.key)]]),
       [START1 - 3, onKey(MICRO_START, 0.02)], [START1, onKey(MICRO_START)], [START1 + 2, onKey(MICRO_START)], [START1 + 6, onKey(MICRO_START, 0.04)],
       [OPEN1 - 4, onKey(MICRO_START, 0.04)], [OPEN1, onHandle(0)], [OPEN1 + 3, onHandle(0.36)], [OPEN1 + 6, onHandle(0.36)]]);   // he flings it and lets go: the door swings on to fully open
     const back = ramp(F, START1 + 6, START1 + 16) * (1 - ramp(F, OPEN1 - 8, OPEN1 - 4)), away = ramp(F, OPEN1 + 10, OPEN1 + 20);
-    handR = mix3(mix3(toD(kR), rel(restR), back), rel([0.55, 0.62, 0.3]), away);   // after the door: the hand up, as if waving the steam away
+    const ride = (F >= B.then + 7 && F <= B.then + 12) || (F >= OPEN1 && F <= OPEN1 + 3);   // the hand rides the handle on its arc
+    const kR2 = ride ? onHandle(microAt(F).door) : kR;
+    handR = mix3(mix3(toD(kR2), rel(restR), back), rel([0.55, 0.62, 0.3]), away);   // after the door: the hand up, as if waving the steam away
     if (F < B.s4) lean = [-0.03, -0.1 * (1 - ramp(F, B.then + 12, B.then + 20))];
     face = pick(F, [[B.then, D_FOCUS], [START1 + 3, D_PROUD], [B.beeps, D_EAGER], [B.cloud, D_SQUINT], [B.rolls + 8, D_HAPPY]]);
   }
@@ -227,7 +232,7 @@ export function chefPose(F: number): Pose3 {
 // ================= BLOCK 2 (sentences 7-12): the inspector, the sniff, the throw, ten minutes, nothing happens, "why?" =================
 /** marks (m): the inspector stands in the dining-room doorway, walks in, stops at the island's right end; later (S10+) she has moved
  *  behind the island's left end to watch the microwave. The chef cooks at the microwave; the dishwasher steps aside. */
-export const INSP_DOOR: [number, number] = [3.85, -0.9], INSP_AT: [number, number] = [1.76, -0.62], INSP2: [number, number] = [-0.1, -1.25];
+export const INSP_DOOR: [number, number] = [3.85, -0.9], INSP_AT: [number, number] = [1.8, -0.62], INSP2: [number, number] = [-0.1, -1.25];
 export const DW2: [number, number] = [-1.5, -1.3], CHEF2: [number, number] = [-0.7, -1.42];
 const ad = (m: [number, number]): [number, number] => [m[0] / D_SCALE, m[1] / D_SCALE];
 const WALK: StepPlan = { f0: B.walks - 4, origin: ad(INSP_DOOR), heading: -Math.PI / 2, L: 0.8, width: 0.17, steps: 4, height: 1.21, drop: 0.1 };
@@ -322,7 +327,8 @@ function chef2(F: number): Pose3 {
   const kR = trackV(F, [[B.s10, onHandle(0.6)], [B.s10 + 5, onHandle(0)], ...TAPS2.flatMap((t): Key<V3>[] => [[t.f - 2, onKey(t.key, 0.018)], [t.f, onKey(t.key)], [t.f + 1, onKey(t.key)]]),
     [START2 - 3, onKey(MICRO_START, 0.02)], [START2, onKey(MICRO_START)], [START2 + 2, onKey(MICRO_START)], [START2 + 6, onKey(MICRO_START, 0.04)]]);
   const back = ramp(F, START2 + 6, START2 + 16), behind = ramp(F, B.s11 - 6, B.s11 + 4);
-  const handR = mix3(mix3(toD(kR), rel([0.5, 0.42, 0.25]), back), rel([0.3, 0.35, -0.48]), behind), handL = mix3(rel([-0.25, 0.55, 0.45]), rel([-0.3, 0.35, -0.48]), behind);
+  const kR2 = F <= B.s10 + 5 ? onHandle(microAt(F).door) : kR;   // the hand rides the handle while the door closes
+  const handR = mix3(mix3(toD(kR2), rel([0.5, 0.42, 0.25]), back), rel([0.3, 0.35, -0.48]), behind), handL = mix3(rel([-0.25, 0.55, 0.45]), rel([-0.3, 0.35, -0.48]), behind);
   const face = pick(F, [[B.s10, C_NERV], [B.smiles, C_FAKE], [B.s11, C_WHISTLE]]);
   return stance({ at, turn, weight: 1, open: 0.15, bend: [0, -0.04], head: { turn: turn + 0.6 * ramp(F, B.smiles - 2, B.smiles + 4), tilt: B.s11 <= F ? 0.08 : -0.04 }, handR: [0, 0, 0], handL: [0, 0, 0],
     handRAt: handR, handLAt: handL, elbowR: dl(turn, 1, -0.3, -0.25), elbowL: dl(turn, -1, -0.3, -0.2), face: { ...face, blink: Math.max(face.blink ?? 0, blinkAt(F, [1030])) } });
@@ -474,3 +480,12 @@ export const BLOCK4_SHOTS: ShotDef[] = [
       return { pos, target: mix3(t0, HOOK0.target, e), fov: 87.7, roll: 0 }; } },
 ];
 SHOTS.push(...BLOCK4_SHOTS);
+
+/** for checks.ts: the frames where a hand must touch something (a key, the door handle, a sponge) */
+export const CHECK = {
+  dishTaps: [...TAPS.map((t) => ({ f: t.f, key: t.key })), { f: START1, key: MICRO_START }],
+  chefTaps: [...TAPS2.map((t) => ({ f: t.f, key: t.key })), { f: START2, key: MICRO_START }],
+  dishHandle: [{ f0: 0, f1: 5 }, { f0: B.then + 7, f1: B.then + 12 }, { f0: OPEN1, f1: OPEN1 + 3 }, { f0: LOOP_HANDLE, f1: B4.END - 1 }],
+  chefHandle: [{ f0: B.s10, f1: B.s10 + 5 }],
+  walk: [WALK.f0, B.s8 - 1] as [number, number],
+};

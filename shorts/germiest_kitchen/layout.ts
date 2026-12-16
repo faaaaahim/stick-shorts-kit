@@ -27,7 +27,8 @@ export const MICRO_PLATE: [number, number, number] = [MICRO.at[0] - (MICRO.w * 0
 /** the door: hinge on the left front edge; the window centre when shut; the START button and keypad (world, m) */
 export const MICRO_HINGE: [number, number, number] = [MICRO.at[0] - MICRO.w / 2, MICRO.at[1], MICRO.at[2] + MICRO.d / 2 + 0.006];
 export const MICRO_HANDLE = (k: number): [number, number, number] => {   // the door handle, door open by k (0-1)
-  const r = MICRO.w * 0.73 - 0.03, a = 1.83 * k; return [MICRO_HINGE[0] + r * Math.cos(a), MICRO_HINGE[1] + MICRO.h / 2, MICRO_HINGE[2] + 0.024 + r * Math.sin(a)]; };
+  // the handle sits at (r, 0.024) in the door's own frame; the door turns by -1.83 k about y, so both offsets turn with it
+  const r = MICRO.w * 0.73 - 0.03, f = 0.024, a = 1.83 * k; return [MICRO_HINGE[0] + r * Math.cos(a) - f * Math.sin(a), MICRO_HINGE[1] + MICRO.h / 2, MICRO_HINGE[2] + r * Math.sin(a) + f * Math.cos(a)]; };
 export const MICRO_START: [number, number, number] = [MICRO.at[0] + MICRO.w / 2 - (MICRO.w * 0.27) / 2, MICRO.at[1] + MICRO.h * 0.12, MICRO.at[2] + MICRO.d / 2 + 0.017];
 export const MICRO_KEY = (row: number, col: number): [number, number, number] => [MICRO_START[0] + (col - 1) * 0.036, MICRO.at[1] + MICRO.h * 0.56 - row * 0.028, MICRO.at[2] + MICRO.d / 2 + 0.016];
 /** prep island (steel table) in the middle */
