@@ -235,13 +235,13 @@ export function drawFace(face: Face, dx: number, dy: number, comp: number, skin:
     if (m === "noEye") continue;
     x.save(); x.translate(ex, ey); x.scale(comp, 1);
     if (m === "patch") { x.beginPath(); x.ellipse(0, 0.005, 0.1, 0.09, 0, 0, Math.PI * 2); x.fill(); x.restore(); continue; }
-    const ab = 1 - blink;
+    const bl = face.wink === side ? 1 : blink, ab = face.wink === side ? 1 : 1 - blink;
     if (m === "slashV") { slashEye(x, face, side); x.restore(); continue; }
     if (face.brows && m !== "slash") { // no brow over the slash: brow + lid + scar read as a double cross
       x.save(); x.translate(0, -0.118 - face.brows.height); x.rotate(side * face.brows.ang);
       penStroke(x, -0.085, 0.004, 0, -0.014, 0.085, 0.004, 0.027); x.restore();
     }
-    const kind = m === "slash" ? "slash" : blink > 0.92 ? "line" : face.eyes;
+    const kind = m === "slash" ? "slash" : bl > 0.92 ? (face.wink === side ? "arc" : "line") : face.eyes;
     if (kind === "slash") {
       // closed eye of the slash: lid curved downwards and the long scar, thin and slightly tilted, pushed outwards (a line + a line read as a cross)
       penStroke(x, -0.092, -0.012, 0, 0.034, 0.092, -0.004, 0.03);

@@ -16,6 +16,7 @@ export interface Face {
   eyes: Eyes;
   lid?: number;        // 0..1, height of the "moon" eye's half moon
   blink?: number;      // 0..1, blink (squashes the eye down to a line)
+  wink?: 1 | -1;       // that eye alone is shut (a happy arc); −1 = left of the image with the face to camera
   mouth: Mouth;
   mouthScale?: number; // mouth width scale (in-between drawing of a change)
   mouthTilt?: number;  // rad

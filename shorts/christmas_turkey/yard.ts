@@ -8,7 +8,7 @@ import { Builder } from "../../kit/builder";
 import { catenary } from "../../kit/rope";
 import { paintedWood } from "../../kit/painted_wood";
 import { mt, STEEL, STEEL_DARK, glow, letterSign, signMat, steam } from "../germiest_kitchen/props";
-import { GROUND, HOUSE, DOOR, PORCH_LAMP, WIN_TREE, WIN_KITCHEN, SHED, FRIDGE, FRYER, OIL_Y, TABLE, FENCE, SNOWMAN } from "./layout";
+import { FRIDGE_SHELF, GROUND, HOUSE, DOOR, PORCH_LAMP, WIN_TREE, WIN_KITCHEN, SHED, FRIDGE, FRYER, OIL_Y, TABLE, FENCE, SNOWMAN } from "./layout";
 
 const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 type V3 = [number, number, number];
@@ -27,9 +27,22 @@ const SNOW_BLUE = () => mt("#dfe8f6", 0.1);
 // ---------------- the garage FRIDGE (origin = centre of its base, front towards +z) ----------------
 const buildFridge = (): Fridge => {
   const g = new THREE.Group() as Fridge, A = new Builder(), { w, h, d, freezer } = FRIDGE, body = mt("#9fd8d2", 0.55), chrome = mt("#e8edf2", 0.95, 0.8);
-  A.box(w, h - 0.06, d - 0.04, body, 0, h / 2 + 0.03, -0.02, 0.09);
+  // a hollow cabinet: back, sides, top, bottom, the freezer floor, a glass shelf; white inside
+  const T = 0.05, inner = mt("#eef4f3", 0.4), zb = -d / 2, zf = d / 2 - 0.04, H0 = 0.06, yF0 = h - freezer;
+  A.box(w, h - H0, T, body, 0, H0 + (h - H0) / 2, zb + T / 2, 0.02);
+  for (const s of [-1, 1]) A.box(T, h - H0, d - 0.04, body, s * (w / 2 - T / 2), H0 + (h - H0) / 2, -0.02, 0.03);
+  A.box(w, T, d - 0.04, body, 0, h - T / 2, -0.02, 0.03); A.box(w, T, d - 0.04, body, 0, H0 + T / 2, -0.02, 0.02);
+  A.box(w - 2 * T, h - H0 - 2 * T, 0.01, inner, 0, H0 + (h - H0) / 2, zb + T + 0.006, 0.0);
+  for (const s of [-1, 1]) A.box(0.01, h - H0 - 2 * T, d - 0.1, inner, s * (w / 2 - T - 0.006), H0 + (h - H0) / 2, -0.04, 0);
+  A.box(w - 2 * T, 0.04, d - 0.06, body, 0, yF0, -0.03, 0.01);                                 // the freezer floor
+  A.box(w - 2 * T - 0.02, 0.012, d - 0.14, mt("#d8eef0", 0.9), 0, FRIDGE_SHELF, -0.06, 0.003); // glass shelf
+  A.box(w - 2 * T - 0.04, 0.16, 0.2, mt("#dfeee9", 0.6), 0, H0 + T + 0.09, -0.1, 0.03);            // a crisper drawer
+  for (let i = 0; i < 4; i++) A.box(0.06, 0.12, 0.06, mt(["#e8423a", "#f2c230", "#3f9b4e", "#f4f1e8"][i], 0.5), -0.26 + i * 0.07, yF0 + 0.08, -0.2, 0.01);   // tubs in the freezer's back corner
   A.box(w - 0.06, 0.06, d - 0.1, mt("#3a3f48"), 0, 0.03, -0.02, 0.01);                       // kick plate
   g.add(A.done());
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.06), glow("#f2fbff", 2)); lamp.position.set(0, yF0 - 0.045, -0.15); lamp.userData.noInk = true; g.add(lamp);
+  const inLight = new THREE.PointLight("#e8f6ff", 0, 2.2, 1.4); inLight.position.set(0, yF0 - 0.12, 0.0); g.add(inLight);
+  const coldLight = new THREE.PointLight("#bfe6ff", 0, 1.4, 1.6); coldLight.position.set(0, h - 0.15, 0.0); g.add(coldLight);
   // two doors hinged on the left edge (freezer on top): each a group turning about y at the hinge
   const mkDoor = (y0: number, y1: number, handleY: number) => { const D = new THREE.Group(), B = new Builder(), hh = y1 - y0;
     B.box(w - 0.02, hh - 0.02, 0.06, body, w / 2, hh / 2, 0.03, 0.05);
@@ -47,7 +60,9 @@ const buildFridge = (): Fridge => {
       c.fillStyle = "#8b5a2b"; c.fillRect(W / 2 - 16, H - 90, 32, 40); c.fillStyle = "#f2c230"; c.beginPath(); c.arc(W / 2, 40, 18, 0, 7); c.fill();
       for (const [x, y, k] of [[110, 140, "#e8423a"], [150, 190, "#3a6fd8"], [95, 210, "#f2c230"], [170, 120, "#e8423a"]] as [number, number, string][]) { c.fillStyle = k; c.beginPath(); c.arc(x, y, 9, 0, 7); c.fill(); } }, 0.25));
     pic.position.set(w * 0.42, 1.0, 0.065); pic.rotation.z = 0.06; lower.add(pic); }
-  g.setDoors = (kF: number, kZ: number) => { lower.rotation.y = -1.9 * kF; upper.rotation.y = -1.9 * kZ; };
+  g.setDoors = (kF: number, kZ: number) => { lower.rotation.y = -1.9 * kF; upper.rotation.y = -1.9 * kZ;
+    const on = Math.min(1, kF * 4); inLight.intensity = 1.6 * on; (lamp.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.2 + 1.8 * on; coldLight.intensity = 1.0 * Math.min(1, kZ * 4); };
+  g.setDoors(0, 0);
   g.position.set(...FRIDGE.at); return g;
 };
 
@@ -73,11 +88,9 @@ const buildFryer = (): Fryer => {
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.11), letterSign(["PROPANE"], { bg: "#f3f3ee", fg: "#c7362f", border: "#c7362f", w: 256, h: 128, e: 0.3 }));
   lab.position.set(tx - 0.06, 0.27, tz + 0.156); lab.rotation.y = -0.35; g.add(lab);
   const hose = catenary([tx, 0.6, tz], [0.34, H - 0.16, 0], 0.18, 14); A.put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hose), 24, 0.012, 6), black);
-  // the turkey lifter: a steel hook on a T rod, hanging on the tank's collar for now
-  A.cyl(0.008, 0.62, STEEL(), tx - 0.2, 0.32, tz + 0.12, [0, 0, 0.32], 6); A.cyl(0.008, 0.16, STEEL(), tx - 0.1, 0.62, tz + 0.12, [0, 0, Math.PI / 2], 6);
   g.add(A.done());
   // hot OIL inside the pot (golden, a little glow), and the burner's blue flame ring (animated)
-  const oil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.96, 40), new THREE.MeshStandardMaterial({ color: "#e0a83a", emissive: new THREE.Color("#b06a10"), emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.1 }));
+  const oil = new THREE.Mesh(new THREE.CircleGeometry(r * 0.96, 40), new THREE.MeshStandardMaterial({ color: "#e0a83a", emissive: new THREE.Color("#b06a10"), emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.5, depthWrite: false }));
   oil.rotation.x = -Math.PI / 2; oil.position.y = OIL_Y; oil.userData.noInk = true; g.add(oil); g.oil = oil;
   const flames: THREE.Mesh[] = [], fm = new THREE.MeshBasicMaterial({ color: "#5fb4ff", transparent: true, opacity: 0.85, depthWrite: false });
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, f = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.07, 6), fm); f.position.set(Math.cos(a) * 0.11, H - 0.1, Math.sin(a) * 0.11); f.userData.noInk = true; flames.push(f); g.add(f); }
