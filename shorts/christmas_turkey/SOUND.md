@@ -18,6 +18,6 @@ Rebuild the mix (library folder = both packs, one subfolder per category, SFXMin
       --ambience my_sfx/mint/blizzard-wind-01.mp3 --ambience-lu 30 --out mix_en.wav
     ffmpeg -y -i turkey_final_silent.mp4 -i mix_en.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart turkey_final.mp4
 
-Result: -14.0 LUFS, true peak -1.9 dBTP, music 18.8 LU under the voice, no gap over 4 s, hit on frame 0.
+Result: -14.0 LUFS, true peak -1.9 dBTP (WAV; -1.6 dB peak after AAC in the mp4), music 18.8 LU under the voice, no gap over 4 s, hit on frame 0.
 
 Cover: `TurkeyNoCaptions` frame 1530 (the fireball), title added with `python cover_title.py f1530.png turkey_cover.png`.
