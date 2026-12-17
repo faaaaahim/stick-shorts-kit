@@ -1,10 +1,10 @@
 # The Stickman Who Could See 5 Seconds Into the Future
 
-**Stops 1 and 2 (idea + script). Waiting for approval.**
+**Stops 1 and 2 (idea + script). Waiting for approval.** Resumed 2026-12-17 and made a pirate ship (sentence 2 and 6), same word count.
 
 ## Idea
-A stickman cabin boy on a sloop in a night storm "predicts" every thunderclap. He isn't psychic. He sees the
-lightning flash, counts, and knows the bang is coming. The captain mocks him ("Little Prophet"). The count shrinks
+A stickman cabin boy on a pirate ship in a night storm "predicts" every thunderclap. He isn't psychic. He sees the
+lightning flash, counts, and knows the bang is coming. The pirate captain mocks him ("Little Prophet"). The count shrinks
 from 5 to 3 to 2, so the boy runs the copper storm chain up the mast and drops its end into the sea. The captain climbs
 up after him to show off. Nothing happens. Then the flash and the bang come together: the bolt runs down the chain into
 the sea, and the captain's beard and hat take the hit.
