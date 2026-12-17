@@ -79,7 +79,7 @@ export const FLASHES: (Flash & { bolt?: boolean })[] = [
 export const MARK = {
   boy: [0.55, 0.95] as [number, number], grab: [-0.02, -0.22] as [number, number],
   crewA0: [1.85, -0.55] as [number, number], crewB0: [2.02, 0.42] as [number, number],
-  crewA1: [1.15, -1.55] as [number, number], crewB1: [2.0, 1.6] as [number, number],
+  crewA1: [1.15, -1.55] as [number, number], crewB1: [2.0, 1.6] as [number, number], crewB2: [2.3, 0.35] as [number, number],
   cap: [-1.9, -0.55] as [number, number], cap2: [-0.72, 1.25] as [number, number],
 };
 /** the boy and the captain climb on opposite sides of the mast: the boy to starboard (the chain's side), the captain to port */
@@ -373,7 +373,7 @@ export const hatFlight = (F: number) => { if (F < HAT_OFF) return null; const t 
 // ---------------- the CREW ----------------
 const crewPose = (who: "A" | "B") => (F: number): Pose3 => {
   const M = who === "A" ? CREW_A : CREW_B, FC2 = M.face, early = F < B.s2 || F >= B.and - 1;
-  const mark = early ? (who === "A" ? MARK.crewA0 : MARK.crewB0) : who === "A" ? MARK.crewA1 : MARK.crewB1;
+  const mark = early ? (who === "A" ? MARK.crewA0 : MARK.crewB0) : who === "A" ? MARK.crewA1 : F >= B.s20 ? MARK.crewB2 : MARK.crewB1;   // B steps behind the "together" camera
   const at = D2(mark), t = early ? towards(mark, MARK.boy) : who === "A" ? towards(mark, [mark[0] + 0.2, -3]) + (F >= B.s5 ? 1.0 : 0) : towards(mark, [1.4, 2.6]) + (F >= B.s5 ? 0.6 : 0);
   const hips = local([at[0], 1.21, at[1]], t, 0.1, 0, 0), rel = (r: V3) => local(hips, t, ...r), breath = 0.012 * Math.sin(F / (who === "A" ? 21 : 25) + (who === "A" ? 2 : 3));
   let handR = rel([0.45, 0.42, 0.12]), handL = rel([-0.45, 0.42, 0.12]), face: Face = FC2, lean: [number, number] = [0, 0], dy = breath, faceY = 0, tilt = 0.04;

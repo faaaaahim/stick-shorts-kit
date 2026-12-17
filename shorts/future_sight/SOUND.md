@@ -20,9 +20,9 @@ Rebuild (library folder = both packs, one subfolder per category, SFXMint in `mi
 
     ffmpeg -i 3676.wav -filter_complex "atrim=0:63,asetpts=N/SR/TB,aresample=48000,volume='if(between(t,31.9,35.4),0.45,1)':eval=frame,volume='if(between(t,47.9,48.4),0,1)':eval=frame,afade=t=out:st=61.5:d=1.2" bed.wav
     python ../../audio/sound.py --voice voice_en.wav --cues cues.json --sfx-lib my_sfx --music bed.wav --music-lu 15 \
-      --ambience amb.wav --ambience-lu 27 --out mix.wav
+      --ambience amb.wav --ambience-lu 27 --ceiling -2 --out mix.wav
     ffmpeg -y -i future_sight_silent.mp4 -i mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart future_sight_final.mp4
 
-Result: -14.0 LUFS, true peak -1.8 dBTP, music 19.8 LU under the voice, no gap over 4 s, hit on frame 0.
+Result: -14.0 LUFS, true peak -2.7 dBTP in the WAV (-1.6 dB after AAC in the mp4), music 19.8 LU under the voice, no gap over 4 s, hit on frame 0.
 
 Cover: `FutureSightNoCaptions` frame 1831 (the boy, lightning behind him), title added with `python cover_title.py f1831.png future_sight_cover.png`.
