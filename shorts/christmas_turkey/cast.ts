@@ -12,7 +12,7 @@ const BASE = { stripeA: "#E54826", stripeB: "#F9F0E7", bandana: "#E13525", dots:
 export type Wear = "beanie" | "santa" | "bun";
 export interface CastMember { id: string; style: Style3; face: Face; wear: Wear }
 
-/** the HERO ("Grandpa Fridge"): forest-green Christmas jumper with a white zig-zag band, a blue beanie with a white pompom */
+/** the HERO ("Grandpa Fridge"): forest-green Christmas jumper with a white zig-zag band, a blue beanie (darker blue cuff, so it reads blue from below too) with a white pompom */
 export const HERO: CastMember = {
   id: "hero", wear: "beanie",
   style: { ...BASE, width: 0.96, hat: null, hair: { color: "#5a3424", theta: 0.55, spikes: 9, amp: 0.08, vol: 0.02 },
@@ -53,7 +53,7 @@ const BEANIE: P2[] = [[0, 0.62], [0.2, 0.6], [0.36, 0.52], [0.45, 0.38], [0.49, 
 const CUFF: P2[] = [[0.47, 0.27], [0.53, 0.25], [0.54, 0.1], [0.5, 0.05], [0, 0.05]];
 const makeBeanie = (light: [number, number, number], burnt = 0) => {
   const g = new THREE.Group(), knit = (r: number, y: number, phi: number): P2 => [r * (1 + 0.025 * Math.cos(phi * 14)), y];
-  g.add(solid(lathe(BEANIE, 48, knit), lathe(inflate(BEANIE, 0.03), 48, knit), "#2F6FD0", light), solid(lathe(CUFF, 48), lathe(inflate(CUFF, 0.03), 48), "#F6F1E6", light));
+  g.add(solid(lathe(BEANIE, 48, knit), lathe(inflate(BEANIE, 0.03), 48, knit), "#2F6FD0", light), solid(lathe(CUFF, 48), lathe(inflate(CUFF, 0.03), 48), "#1E4FA6", light));
   const pom = ballG(0.15, "#F6F1E6", light); pom.position.y = 0.7; g.add(pom); g.rotation.x = -0.1; return g; };
 
 /** the Santa hat: a cone that flops to the side, a white fur band and pompom; `burnt` 0-1 turns it grey and frayed, the pompom gone */
