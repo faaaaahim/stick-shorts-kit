@@ -49,7 +49,7 @@ export const setCam = (F: number, view = 0): Shot => {
 
 // ---------- the story's marks (metres, x/z on the snow) ----------
 /** in front of the open fridge (both brothers use it); the brother's mark in the shed doorway; beside the fryer; the table */
-export const MARK = { fridge: [3.45, -4.97] as [number, number], shedDoor: [4.35, -3.25] as [number, number], fryer: [0.5, -0.6] as [number, number],
+export const MARK = { fridge: [3.45, -4.93] as [number, number], shedDoor: [4.35, -3.25] as [number, number], fryer: [0.48, -0.575] as [number, number],
   hero: [-1.5, 0.32] as [number, number], grandma: [-3.05, 0.36] as [number, number] };
 /** the door handles of the fridge (world, m) with the door open by k (0 shut, 1 = 1.9 rad); `top` = the freezer door */
 export const FRIDGE_HANDLE = (k: number, top = false): V3 => {

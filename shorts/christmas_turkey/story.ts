@@ -70,6 +70,10 @@ export function t1At(F: number): TurkeyState {
 /** the brother's turn while he shows off the frozen turkey (S6-S7: from the fridge round to the camera) */
 const BRO_FRIDGE_TURN = (F: number) => mix(2.45, 0.6, ramp(F, B.freezer + 4, B.white + 2));
 const PULL0 = B.grabs + 4, PULL1 = B.grabs + 22;
+/** his steps while he turns round with the turkey: the right foot (support) first, then the left; each lifts and lands (D) */
+export const BRO_STEPS: { side: "R" | "L"; f0: number; f1: number }[] = [{ side: "R", f0: B.freezer + 5, f1: B.freezer + 12 }, { side: "L", f0: B.freezer + 13, f1: B.freezer + 20 }];
+const broSteps = (F: number) => { const g0 = 2.45, g1 = 0.6, st = (k: number) => { const s = BRO_STEPS[k], q = clamp((F - s.f0) / (s.f1 - s.f0)); return { g: mix(g0, g1, smooth(q)), lift: 0.14 * Math.sin(Math.PI * q) }; };
+  const r = st(0), l = st(1); return { R: r.g, L: l.g, liftR: r.lift, liftL: l.lift }; };
 /** T2: the brother's frozen turkey (freezer → his arms → the hook → the pot → the sky → the snowman) */
 export function t2At(F: number): TurkeyState {
   const frost = 1 - ramp(F, B.ice, B.blink + 10), burnt = 0.85 * ramp(F, B.s17, LAUNCH);
@@ -128,24 +132,27 @@ const drift = (p0: V3, p1: V3, t0: V3, t1: V3, fov: number) => (F: number, a: nu
   const u = clamp((F - a) / Math.max(1, b - a)); return { pos: mix3(p0, p1, u), target: mix3(t0, t1, u), fov, roll: 0 }; };
 const hit = (s: Shot, F: number, f: number, k = 0.15): Shot => ({ ...s, pos: mix3(s.pos, s.target, k * ramp(F, f, f + 3)) });
 /** inside the fridge, behind the turkey, looking out at whoever opens it (the first and the last shot: the loop) */
-const FRIDGE_CAM = drift([3.53, 0.84, -5.74], [3.53, 0.84, -5.71], [3.38, 1.38, -3.6], [3.38, 1.38, -3.6], 96);
+const FC0: V3 = [3.53, 0.84, -5.74], FC1: V3 = [3.49, 0.87, -5.62], FT0: V3 = [3.38, 1.38, -3.6], FT1: V3 = [3.3, 1.34, -3.6];
+/** the last shot runs into the first at the same speed (the loop): it ends where f0 starts */
+const fridgeCam = (last: boolean) => (F: number, a: number, b: number): Shot => { const n = S(2), k = last ? (F - (FRAMES - 1)) / n : (F - a) / n;
+  return { pos: mix3(FC0, FC1, k), target: mix3(FT0, FT1, k), fov: 96, roll: 0 }; };
 
 export const SHOTS: ShotDef[] = [
-  { id: "fridgeIn", f0: 0, cam: FRIDGE_CAM },
+  { id: "fridgeIn", f0: 0, cam: fridgeCam(false) },
   { id: "fryerLow", f0: B.s2, cam: (F, a, b) => hit(drift([-0.05, 0.72, 0.55], [0.02, 0.74, 0.42], [0.75, 1.05, -0.85], [0.75, 1.05, -0.85], 84)(F, a, b), F, B.giant) },
   { id: "poke", f0: B.s3, cam: drift([4.12, 1.42, -4.68], [4.05, 1.4, -4.78], [3.3, 0.95, -5.3], [3.3, 0.95, -5.3], 80) },
   { id: "shout", f0: B.s4, cam: drift([1.75, 1.38, -2.1], [1.62, 1.36, -1.92], [0.45, 1.32, -0.6], [0.45, 1.32, -0.6], 74) },
   { id: "wide", f0: B.s5, cam: drift([-3.6, 2.4, 3.9], [-3.1, 1.9, 3.4], [-0.6, 0.85, -1.4], [-0.6, 0.85, -1.4], 82) },
   { id: "freezer", f0: B.s6, cam: (F, a, b) => { const u = ramp(F, B.s7 - 8, b);   // pushes in on him for "Real chefs don't wait"
-      return { pos: mix3([4.2, 1.5, -4.5], [3.92, 1.45, -4.2], u), target: mix3([3.4, 1.25, -5.2], [3.45, 1.4, -4.95], u), fov: 80, roll: 0 }; } },
+      const d = (F - a) * 0.0012; return { pos: add(mix3([4.2, 1.5, -4.5], [3.92, 1.45, -4.2], u), [-d, 0, d * 0.4]), target: mix3([3.4, 1.25, -5.2], [3.45, 1.4, -4.95], u), fov: 80, roll: 0 }; } },
   { id: "dial", f0: B.s8, cam: drift([0.83, 1.09, -0.5], [0.8, 1.07, -0.56], [0.75, 1.035, -0.71], [0.75, 1.035, -0.71], 58) },
   { id: "lower", f0: B.s9, cam: drift([1.75, 1.35, 0.35], [1.68, 1.3, 0.22], [0.75, 1.05, -0.85], [0.75, 1.0, -0.85], 80) },
   { id: "wink", f0: B.s10, cam: (F) => { const w = ramp(F, B.grandpa2 - 6, B.grandpa2 + 3);   // on the brother, a whip pan to the hero on "Grandpa Fridge"
       return { pos: mix3([-0.2, 1.4, 1.55], [-0.3, 1.38, 1.45], ramp(F, B.s10, B.s11)), target: mix3([0.55, 1.3, -0.6], [-1.5, 1.3, 0.3], w), fov: 76, roll: 0 }; } },
   { id: "climb", f0: B.s11, cam: drift([1.35, 1.5, -0.3], [1.25, 1.42, -0.42], [0.9, 0.82, -0.9], [0.9, 0.85, -0.9], 76) },
   { id: "why", f0: B.s12, cam: drift([-1.15, 1.5, 1.45], [-1.2, 1.5, 1.35], [-1.5, 1.42, 0.3], [-1.5, 1.42, 0.3], 62) },
-  { id: "macro", f0: B.s13, cam: (F, a, b) => { const u = ramp(F, B.s14 - 4, B.thousand + 20);   // over the rim into the oil, then back to see the steam swell
-      return { pos: mix3([1.08, 1.16, -0.66], [1.32, 1.36, -0.3], u), target: mix3([0.9, 0.74, -0.9], [0.9, 1.06, -0.9], u), fov: 70, roll: 0 }; } },
+  { id: "macro", f0: B.s13, cam: (F, a, b) => { const u = 0.25 * ramp(F, a, B.s14 - 4) + 0.75 * ramp(F, B.s14 - 4, B.thousand + 20);   // over the rim into the oil, then back to see the steam swell
+      const dd = Math.max(0, F - B.thousand - 20) * 0.0012; return { pos: add(mix3([1.02, 1.12, -0.7], [1.32, 1.36, -0.3], u), [dd, dd * 0.5, dd]), target: mix3([0.9, 0.74, -0.9], [0.9, 1.06, -0.9], u), fov: 70, roll: 0 }; } },
   { id: "overflow", f0: B.s15, cam: drift([0.7, 0.95, 0.4], [0.73, 0.93, 0.25], [0.9, 0.8, -0.9], [0.9, 0.82, -0.9], 78) },
   { id: "fireRace", f0: B.s16, cam: drift([1.5, 0.42, -0.2], [1.42, 0.45, -0.28], [0.88, 0.5, -0.92], [0.88, 0.62, -0.92], 82) },
   { id: "fireball", f0: B.s17, cam: (F) => { const k = ramp(F, LAUNCH, LAUNCH + 20), t = flight(Math.min(F, B.s18));
@@ -153,7 +160,7 @@ export const SHOTS: ShotDef[] = [
   { id: "snowman", f0: B.s18, cam: (F) => { const t = flight(Math.min(F, LAND)), k = ramp(F, LAND - 22, LAND - 4);
       return { pos: mix3([6.75, 1.05, 1.35], [6.95, 1.1, 0.95], ramp(F, LAND - 22, B.s19)), target: mix3(t, [8.55, 1.2, -1.5], k), fov: mix(82, 64, k), roll: 0 }; } },
   { id: "eyebrows", f0: B.s19, cam: drift([0.1, 1.5, 0.75], [0.15, 1.5, 0.6], [0.5, 1.42, -0.6], [0.5, 1.42, -0.6], 62) },
-  { id: "next", f0: B.s20, cam: FRIDGE_CAM },
+  { id: "next", f0: B.s20, cam: fridgeCam(true) },
 ];
 export function shotAt(F: number) {
   let i = 0; for (let k = 0; k < SHOTS.length; k++) if (F >= SHOTS[k].f0) i = k;
@@ -218,13 +225,13 @@ const R_WORRY: Face = { ...FB, eyes: "O", mouth: "wavy", brows: { ang: 0.25, hei
 const R_SHOCK: Face = { ...FB, eyes: "ring", mouth: "o", brows: { ang: 0.3, height: 0.1 } };
 const R_DAZED: Face = { ...FB, eyes: "blank", mouth: "wavy", brows: null };
 const R_SHY: Face = { ...FB, eyes: "arc", mouth: "smile", mouthTilt: 0.15, brows: { ang: 0.25, height: 0.04 } };
-const laughBob = (F: number, a: number, b: number) => (F >= a && F < b ? [0, 1, 0.4][Math.floor((F - a) / 5) % 3] : 0);
+const laughBob = (F: number, a: number, b: number) => (F >= a && F < b ? [0, 0.6, 0.25][Math.floor((F - a) / 5) % 3] : 0);
 /** where the brother is: the shed doorway (S1), the fryer, the fridge (S6-S7 and next Christmas) */
 export const brotherMark = (F: number): [number, number] => (F < B.s2 ? MARK.shedDoor : (F >= B.s6 && F < B.s8) || F >= B.s20 ? MARK.fridge : MARK.fryer);
 export function brotherPose(F: number): Pose3 {
   const atM = brotherMark(F), at = D2(atM), breath = 0.012 * Math.sin(F / 17 + 1);
   let turn = 0, face = FB, lean: [number, number] = [0, 0], dy = breath, tilt = -0.05, headTurn: number | null = null;
-  let handR: V3, handL: V3;
+  let handR: V3, handL: V3, feet: { R: number; L: number; liftR?: number; liftL?: number } | undefined;
   const hipsOf = (t: number) => local([at[0], 1.21, at[1]], t, 0.1, 0, 0), relT = (t: number) => (r: V3) => local(hipsOf(t), t, ...r);
   if (F < B.s2) {   // in the shed doorway, arms folded; he laughs on "laughed"
     turn = towards(atM, MARK.fridge) + 0.5; const rel = relT(turn), bob = laughBob(F, B.laughed - 2, B.s2);
@@ -232,7 +239,7 @@ export function brotherPose(F: number): Pose3 {
     if (F >= B.laughed - 2) { handR = rel([0.4, 0.75, 0.35]); handL = rel([-0.25, 0.45, 0.45]); face = R_LAUGH; dy += 0.03 * bob; lean = [0, -0.05 * bob]; tilt = 0.12; }
     else face = R_SMUG;
   } else if (F < B.s6 || (F >= B.s8 && F < B.s20)) {   // at the fryer (the pot on his left)
-    turn = 1.2; const rel = relT(turn), toMe: [number, number] = [atM[0] - POT_AXIS[0], atM[1] - POT_AXIS[1]], n = Math.hypot(...toMe);
+    turn = F < B.s6 ? 0.75 : 1.2; const rel = relT(turn), toMe: [number, number] = [atM[0] - POT_AXIS[0], atM[1] - POT_AXIS[1]], n = Math.hypot(...toMe);
     const wall = (y: number): V3 => toD([POT_AXIS[0] + (toMe[0] / n) * (FRYER.potR + 0.012 + HAND_R), y, POT_AXIS[1] + (toMe[1] / n) * (FRYER.potR + 0.012 + HAND_R)]);
     handR = rel([0.5, 0.42, 0.15]); handL = rel([-0.5, 0.42, 0.05]); face = R_PROUD;
     if (F < B.s4) {   // S2: pats the pot twice, spreads the other arm on "giant", fingers wiggle on "hot oil"
@@ -241,7 +248,7 @@ export function brotherPose(F: number): Pose3 {
       if (F >= B.hot) handR = add(handR, [0.06 * Math.sin(F * 1.3), 0.04 * Math.sin(F * 1.7), 0]);
       face = pick(F, [[B.s2, R_SMUG], [B.giant - 2, R_PROUD]]);
     } else if (F < B.s5) {   // S4: "Grandpa Fridge!": turns to the shed, hands cupped round his mouth, shouting
-      turn = mix(1.2, towards(atM, MARK.fridge) - 0.35, ramp(F, B.s4, B.s4 + 8)); const r2 = relT(turn), c = ramp(F, B.s4 + 2, B.calls);
+      const r2 = rel, c = ramp(F, B.s4 + 2, B.calls); headTurn = headTo(F, at, turn, 1.3);
       handR = mix3(r2([0.5, 0.42, 0.15]), r2([0.33, 1.42, 0.5]), c); handL = mix3(r2([-0.5, 0.42, 0.05]), r2([-0.33, 1.42, 0.5]), c);
       const s = talk(F, lineWords("Grandpa Fridge")); face = s.talking ? { ...R_LAUGH, eyes: "line", mouth: "talk", talk: s.mouth } : F > B.grandpa + 20 ? R_LAUGH : R_SMUG;
       lean = [0, 0]; tilt = 0.1; if (F > B.grandpa + 20) dy += 0.03 * laughBob(F, B.grandpa + 20, B.s5);
@@ -266,7 +273,7 @@ export function brotherPose(F: number): Pose3 {
       face = { ...R_DAZED, blink: blinkAt(F, [B.gone, B.gone + 22]) }; handR = rel([0.5, 0.35, 0.1]); handL = rel([-0.5, 0.35, 0.1]); lean = [0.03 * Math.sin(F * 0.15), 0]; tilt = 0.08;
     }
   } else if (F < B.s8) {   // S6-S7: at the fridge: reaches into the freezer, pulls the frozen turkey, turns round with it, "Real chefs don't wait"
-    turn = BRO_FRIDGE_TURN(F); const rel = relT(turn), t = t2At(F), c = add(t.pos, [0, TURKEY.h / 2, 0]);
+    turn = BRO_FRIDGE_TURN(F); const rel = relT(turn), t = t2At(F), c = add(t.pos, [0, TURKEY.h / 2, 0]); feet = broSteps(F);
     const side = (s: number): V3 => { const r = local([0, 0, 0], t.rotY + Math.PI / 2, s * (TURKEY.w / 2 + HAND_R - 0.01), 0, 0); return toD(add(c, r)); };
     const grip = (F: number) => F >= PULL0 - 2;
     handR = grip(F) ? side(1) : trackV(F, [[B.s6, rel([0.45, 0.55, 0.05])], [B.grabs - 6, rel([0.35, 0.95, 0.4])], [PULL0 - 2, side(1)]]);
@@ -285,7 +292,7 @@ export function brotherPose(F: number): Pose3 {
   }
   if (!face.blink) face = { ...face, blink: blinkAt(F, [60, 300, 520, 800, 1000, 1180, 1350, 1800]) };
   if (F >= B.s20) dy += -0.28 * (1 - ramp(F, B.guess - 10, B.guess + 4)) - 0.08;
-  return stance({ at, turn, weight: 1, open: 0.15, lean, dy, bend: [0, -0.04], head: { turn: headTurn ?? headTo(F, at, turn, 1.0), tilt }, handR: [0, 0, 0], handL: [0, 0, 0], handRAt: handR, handLAt: handL,
+  return stance({ at, turn, weight: 1, open: 0.15, lean, dy, feet, bend: [0, -0.04], head: { turn: headTurn ?? headTo(F, at, turn, 1.3), tilt }, handR: [0, 0, 0], handL: [0, 0, 0], handRAt: handR, handLAt: handL,
     elbowR: dl(turn, 1, -0.3, -0.25), elbowL: dl(turn, -1, -0.3, -0.2), face });
 }
 /** the brother's look: frazzled after the fireball, the hat singed; brows back by next Christmas */

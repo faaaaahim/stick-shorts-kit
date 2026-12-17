@@ -110,8 +110,8 @@ export const steamDemo = () => { const g = new THREE.Group();
   drop.scale.setScalar(0.012); g.add(drop);
   const bub = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.MeshStandardMaterial({ color: "#e4f0ff", roughness: 0.2, transparent: true, opacity: 0.78, depthWrite: false, emissive: new THREE.Color("#a8c8ff"), emissiveIntensity: 0.3 }));
   bub.userData.noInk = true; g.add(bub);
-  const tag = (txt: string, bg: string) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.06), signMat(512, 192, (c, W, H) => { c.fillStyle = bg; c.beginPath(); c.roundRect(6, 6, W - 12, H - 12, 40); c.fill();
-    c.strokeStyle = "#1c1c22"; c.lineWidth = 12; c.stroke(); c.fillStyle = "#ffffff"; c.font = "900 104px Arial Black, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, W / 2, H / 2 + 4); }, 0.6)); m.userData.noInk = true; return m; };
+  const tag = (txt: string, bg: string) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.06), signMat(640, 192, (c, W, H) => { c.fillStyle = bg; c.beginPath(); c.roundRect(6, 6, W - 12, H - 12, 40); c.fill();
+    c.strokeStyle = "#1c1c22"; c.lineWidth = 12; c.stroke(); c.fillStyle = "#ffffff"; let px = 104; c.font = `900 ${px}px Arial Black, Arial`; while (c.measureText(txt).width > W - 70 && px > 30) { px -= 4; c.font = `900 ${px}px Arial Black, Arial`; } c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, W / 2, H / 2 + 4); }, 0.6)); m.userData.noInk = true; return m; };
   const t1 = tag("WATER", "#2f7fd8"), t2 = tag("STEAM ×1700", "#d8352b"); t1.scale.set(0.8, 0.8, 1); t2.scale.set(1.25, 1.25, 1); g.add(t1, t2);
   /** k: 0 the drop alone, 1 full steam volume; cam: face the labels to it (world) */
   const set = (k: number, show: boolean, camW: THREE.Vector3) => { g.visible = show; if (!show) return;
