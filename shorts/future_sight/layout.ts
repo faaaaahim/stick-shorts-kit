@@ -32,7 +32,7 @@ export const LANTERNS: V3[] = [[-2.6, 1.75, 2.05], [1.4, 1.75, -2.15], [3.35, 1.
 
 // ---------- the storm: lightning flashes as a pure function of the frame ----------
 /** a flash = { f: frame of the strike, dir: the bolt's direction on the horizon (deg, 0 = bow, 90 = starboard), far: 0 = overhead … 1 = horizon } */
-export type Flash = { f: number; az: number; far: number };
+export type Flash = { f: number; az: number; far: number; bolt?: boolean };
 /** brightness of the sky and the flash light at frame F (0-1): a sharp double flicker, then a fast decay */
 export const flashAt = (F: number, flashes: Flash[]) => {
   let k = 0; for (const s of flashes) { const d = F - s.f; if (d < 0 || d > 14) continue;

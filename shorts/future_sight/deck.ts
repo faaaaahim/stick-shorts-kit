@@ -114,9 +114,10 @@ export const dressDeck = (deck: THREE.Object3D) => {
   return { cabin: C, wheel, chain, lamps: [C.lan], lights: C.lights }; };
 
 /** a lightning bolt: a jagged white core and a blue glow, in unit height (y 0..1, top at 1); scale and place it far away */
-export const lightningBolt = (seed = 1) => {
+export const lightningBolt = (seed = 1, groundEnd = false) => {
   let s = seed * 9301 + 49297; const R = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const main: THREE.Vector3[] = []; let x = 0; for (let i = 0; i <= 14; i++) { const y = 1 - i / 14; main.push(new THREE.Vector3(x, y, 0)); x += (R() - 0.5) * 0.16; }
+  if (groundEnd) { const ex = main[14].x; for (const p of main) p.x -= ex * (1 - p.y); } // shear so the bottom tip lands on the origin
   const g = new THREE.Group(), core = new THREE.MeshBasicMaterial({ color: "#f4f8ff", toneMapped: false, fog: false }), glowM = new THREE.MeshBasicMaterial({ color: "#7aa6ff", transparent: true, opacity: 0.35, toneMapped: false, fog: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const tube = (p: THREE.Vector3[], r: number, m: THREE.Material) => { const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, false, "catmullrom", 0), p.length * 4, r, 5), m); t.userData.noInk = true; t.frustumCulled = false; return t; };
   g.add(tube(main, 0.006, core), tube(main, 0.025, glowM));

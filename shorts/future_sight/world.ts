@@ -102,7 +102,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
       sky.U.uT.value = t; sky.U.uF.value = fk; sky.U.uFD.value.copy(fd);
       flashL.intensity = 4 * fk; flashL.position.copy(cam.position).addScaledVector(fd, 100); flashL.target.position.copy(cam.position); flashL.target.updateMatrixWorld();
       sky.s.position.copy(cam.position);
-      if (cur && F - cur.f <= 5 && fk > 0.3) { const D = 140 + 420 * cur.far, H = D * 0.42; bolt.visible = true; bolt.scale.set(H, H, H);
+      if (cur && cur.bolt !== false && F - cur.f <= 5 && fk > 0.3) { const D = 140 + 420 * cur.far, H = D * 0.42; bolt.visible = true; bolt.scale.set(H, H, H);
         bolt.position.set(cam.position.x + Math.cos(az) * D, -H * 0.06, cam.position.z + Math.sin(az) * D); bolt.lookAt(cam.position.x, bolt.position.y, cam.position.z); }
       else bolt.visible = false;
       sea.foam = [hullFoam()];
