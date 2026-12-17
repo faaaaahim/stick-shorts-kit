@@ -158,7 +158,7 @@ export const SHOTS: ShotDef[] = [
   { id: "fireball", f0: B.s17, cam: (F) => { const k = ramp(F, LAUNCH, LAUNCH + 20), t = flight(Math.min(F, B.s18));
       return { pos: mix3([-1.3, 1.0, 2.9], [-1.5, 0.95, 3.1], ramp(F, B.s17, B.s18)), target: mix3([0.7, 1.2, -1.2], t, k), fov: 84, roll: 0 }; } },
   { id: "snowman", f0: B.s18, cam: (F) => { const t = flight(Math.min(F, LAND)), k = ramp(F, LAND - 22, LAND - 4);
-      return { pos: mix3([6.75, 1.05, 1.35], [6.95, 1.1, 0.95], ramp(F, LAND - 22, B.s19)), target: mix3(t, [8.55, 1.2, -1.5], k), fov: mix(82, 64, k), roll: 0 }; } },
+      return { pos: mix3([7.45, 1.45, 1.35], [7.35, 1.2, 0.95], ramp(F, LAND - 22, B.s19)), target: mix3(t, [8.55, 1.2, -1.5], k), fov: mix(82, 64, k), roll: 0 }; } },
   { id: "eyebrows", f0: B.s19, cam: drift([0.1, 1.5, 0.75], [0.15, 1.5, 0.6], [0.5, 1.42, -0.6], [0.5, 1.42, -0.6], 62) },
   { id: "next", f0: B.s20, cam: fridgeCam(true) },
 ];
