@@ -80,7 +80,7 @@ const buildFryer = (): Fryer => {
   A.cyl(r * 0.97, 0.01, STEEL_DARK(), 0, H + 0.005, 0, [0, 0, 0], 40);
   A.put(new THREE.TorusGeometry(r, 0.012, 8, 40), STEEL(), [0, H + ph, 0], [Math.PI / 2, 0, 0]);
   for (const s of [-1, 1]) A.put(new THREE.TorusGeometry(0.045, 0.01, 6, 14, Math.PI), STEEL(), [s * (r + 0.02), H + ph - 0.08, 0], [0, s > 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI / 2]);
-  A.cyl(0.006, 0.3, STEEL(), -r * 0.6, H + ph - 0.05, r * 0.72, [0.12, 0, 0], 6); A.cyl(0.038, 0.014, mt("#f4f1e8", 0.6), -r * 0.6, H + ph + 0.12, r * 0.79, [Math.PI / 2 + 0.12, 0, 0], 20);
+  A.cyl(0.006, 0.3, STEEL(), -r * 0.6, H + ph - 0.05, r * 0.72, [0.12, 0, 0], 6); A.cyl(0.038, 0.014, mt("#f4f1e8", 0.6), -r * 0.6, H + ph + 0.12, r * 0.79, [Math.PI / 2 - 0.12, 0, 0], 20);
   // the propane tank: white, rounded, with its collar, valve and a black hose to the regulator
   const T = FRYER.tank, tx = T[0] - FRYER.at[0], tz = T[2] - FRYER.at[2], white = mt("#f3f3ee", 0.6);
   A.cyl(0.155, 0.42, white, tx, 0.25, tz, [0, 0, 0], 24); A.ball(0.155, white, tx, 0.46, tz, [1, 0.45, 1]); A.ball(0.155, white, tx, 0.04, tz, [1, 0.35, 1]);

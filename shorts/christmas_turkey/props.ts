@@ -49,7 +49,7 @@ export const dial = () => { const g = new THREE.Group(), R = 0.036;
     c.fillStyle = "#1c1c22"; c.strokeStyle = "#1c1c22"; c.font = "900 54px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
     for (let v = 0; v <= 250; v += 10) { const a = ang(v), L = v % 50 ? 18 : 34; c.lineWidth = v % 50 ? 5 : 9; c.beginPath(); c.moveTo(cx + Math.cos(a) * 214, cy + Math.sin(a) * 214); c.lineTo(cx + Math.cos(a) * (214 - L), cy + Math.sin(a) * (214 - L)); c.stroke();
       if (v % 50 === 0) c.fillText(String(v), cx + Math.cos(a) * 150, cy + Math.sin(a) * 150); }
-    c.font = "900 50px Arial"; c.fillText("°C", cx, cy + 105); c.font = "900 34px Arial"; c.fillStyle = "#d42a1e"; c.fillText("FRY", cx + Math.cos(ang(180)) * 120 + 6, cy + Math.sin(ang(180)) * 120 + 30); }, 0.35));
+    c.font = "900 50px Arial"; c.fillText("°C", cx, cy + 105); c.font = "900 24px Arial"; c.fillStyle = "#ffffff"; c.save(); c.translate(cx + Math.cos(ang(191)) * 190, cy + Math.sin(ang(191)) * 190); c.rotate(ang(191) + Math.PI / 2); c.fillText("FRY", 0, 1); c.restore(); }, 0.35));
   face.userData.noInk = true; g.add(face);
   const needle = new THREE.Group(), nm = new THREE.MeshBasicMaterial({ color: "#d42a1e" });
   const n = new THREE.Mesh(new THREE.BoxGeometry(0.003, R * 0.8, 0.0015), nm); n.position.y = R * 0.38; n.userData.noInk = true; needle.add(n);
