@@ -1,0 +1,651 @@
+[
+{
+"f": 2,
+"sfx": "cinematic_hits__cinematic_thunder_big",
+"db": -7
+},
+{
+"f": 2,
+"sfx": "booms_and_bass__boom_hit_medium",
+"db": -12
+},
+{
+"f": 80,
+"sfx": "mint__crowd_laughter_22",
+"db": -17,
+"max": 1.6
+},
+{
+"f": 108,
+"sfx": "mint__crowd_cheer_43",
+"db": -20,
+"max": 1.4
+},
+{
+"f": 124,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -20
+},
+{
+"f": 227,
+"sfx": "whooshes__whoosh_medium_soft",
+"db": -22
+},
+{
+"f": 274,
+"sfx": "mint__fire_electric_zap_36",
+"db": -24,
+"max": 0.4
+},
+{
+"f": 300,
+"sfx": "pops__pop_small_in",
+"db": -16
+},
+{
+"f": 306,
+"sfx": "pops__pop_small_in",
+"db": -16
+},
+{
+"f": 308,
+"sfx": "pops__pop_small_in",
+"db": -16
+},
+{
+"f": 314,
+"sfx": "pops__pop_small_in",
+"db": -16
+},
+{
+"f": 318,
+"sfx": "pops__pop_small_in",
+"db": -16
+},
+{
+"f": 335,
+"sfx": "cinematic_hits__cinematic_thunder_massive",
+"db": -4
+},
+{
+"f": 337,
+"sfx": "booms_and_bass__boom_drop_strong",
+"db": -9
+},
+{
+"f": 378,
+"sfx": "mint__horror_creak_17",
+"db": -11,
+"max": 2.6
+},
+{
+"f": 392,
+"sfx": "impacts__impact_heavy_soft",
+"db": -12
+},
+{
+"f": 402,
+"sfx": "impacts__impact_medium_soft",
+"db": -15
+},
+{
+"f": 413,
+"sfx": "mint__war_drum_01",
+"db": -16,
+"max": 1.2
+},
+{
+"f": 424,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -20
+},
+{
+"f": 452,
+"sfx": "mint__laugh_01",
+"db": -10,
+"rate": 0.9
+},
+{
+"f": 486,
+"sfx": "impacts__impact_light_firm",
+"db": -9
+},
+{
+"f": 492,
+"sfx": "impacts__impact_light_firm",
+"db": -11
+},
+{
+"f": 504,
+"sfx": "mint__crowd_laughter_22",
+"db": -20,
+"max": 1.5
+},
+{
+"f": 560,
+"sfx": "mint__fire_electric_zap_36",
+"db": -20,
+"max": 0.5
+},
+{
+"f": 600,
+"sfx": "pops__pop_small_in",
+"db": -15
+},
+{
+"f": 607,
+"sfx": "pops__pop_small_in",
+"db": -15
+},
+{
+"f": 614,
+"sfx": "pops__pop_medium_in",
+"db": -12
+},
+{
+"f": 618,
+"sfx": "cinematic_hits__cinematic_thunder_big",
+"db": -11,
+"max": 2.5
+},
+{
+"f": 630,
+"sfx": "mint__fire_electric_zap_36",
+"db": -18,
+"max": 0.4
+},
+{
+"f": 631,
+"sfx": "pops__pop_small_in",
+"db": -14
+},
+{
+"f": 633,
+"sfx": "pops__pop_medium_in",
+"db": -11
+},
+{
+"f": 640,
+"sfx": "cinematic_hits__cinematic_thunder_big",
+"db": -6
+},
+{
+"f": 655,
+"sfx": "mint__chainmail_01",
+"db": -9
+},
+{
+"f": 672,
+"sfx": "mint__chainmail_01",
+"db": -12,
+"rate": 1.1
+},
+{
+"f": 694,
+"sfx": "foley__foley_wood_touch",
+"db": -14,
+"rate": 1.0
+},
+{
+"f": 699,
+"sfx": "mint__chainmail_01",
+"db": -20,
+"rate": 1.2,
+"max": 0.5
+},
+{
+"f": 708,
+"sfx": "foley__foley_wood_touch",
+"db": -14,
+"rate": 1.05
+},
+{
+"f": 713,
+"sfx": "mint__chainmail_01",
+"db": -20,
+"rate": 1.2,
+"max": 0.5
+},
+{
+"f": 722,
+"sfx": "foley__foley_wood_touch",
+"db": -14,
+"rate": 1.1
+},
+{
+"f": 727,
+"sfx": "mint__chainmail_01",
+"db": -20,
+"rate": 1.2,
+"max": 0.5
+},
+{
+"f": 733,
+"sfx": "cinematic_hits__cinematic_metal_big",
+"db": -14,
+"max": 1.2
+},
+{
+"f": 735,
+"sfx": "mint__keys_jingling_01",
+"db": -16,
+"max": 0.8
+},
+{
+"f": 736,
+"sfx": "foley__foley_wood_touch",
+"db": -14,
+"rate": 1.0
+},
+{
+"f": 741,
+"sfx": "mint__chainmail_01",
+"db": -20,
+"rate": 1.2,
+"max": 0.5
+},
+{
+"f": 750,
+"sfx": "foley__foley_wood_touch",
+"db": -14,
+"rate": 1.05
+},
+{
+"f": 755,
+"sfx": "mint__chainmail_01",
+"db": -20,
+"rate": 1.2,
+"max": 0.5
+},
+{
+"f": 762,
+"sfx": "mint__chainmail_01",
+"db": -12,
+"rate": 0.9
+},
+{
+"f": 770,
+"sfx": "whooshes__whoosh_fast_medium",
+"db": -18
+},
+{
+"f": 778,
+"sfx": "everyday_props__props_splash",
+"db": -6
+},
+{
+"f": 780,
+"sfx": "mint__water_plop_01",
+"db": -10,
+"rate": 0.7
+},
+{
+"f": 836,
+"sfx": "foley__foley_wood_touch",
+"db": -15,
+"rate": 0.9
+},
+{
+"f": 850,
+"sfx": "foley__foley_wood_touch",
+"db": -15,
+"rate": 0.9
+},
+{
+"f": 862,
+"sfx": "swishes_and_zips__swish_hard",
+"db": -12
+},
+{
+"f": 866,
+"sfx": "foley__foley_wood_touch",
+"db": -15,
+"rate": 0.9
+},
+{
+"f": 866,
+"sfx": "cinematic_hits__cinematic_metal_big",
+"db": -22,
+"rate": 1.4,
+"max": 0.8
+},
+{
+"f": 895,
+"sfx": "mint__laugh_01",
+"db": -9,
+"rate": 0.8
+},
+{
+"f": 903,
+"sfx": "mint__fire_electric_zap_36",
+"db": -24,
+"max": 0.4
+},
+{
+"f": 912,
+"sfx": "cinematic_hits__cinematic_thunder_big",
+"db": -17
+},
+{
+"f": 962,
+"sfx": "mint__door_creak_01",
+"db": -15,
+"rate": 0.7
+},
+{
+"f": 994,
+"sfx": "mint__crowd_groan_01",
+"db": -18,
+"rate": 0.8,
+"max": 1.6
+},
+{
+"f": 1028,
+"sfx": "mint__door_creak_01",
+"db": -17,
+"rate": 0.6
+},
+{
+"f": 1048,
+"sfx": "whooshes__whoosh_slow_soft",
+"db": -20
+},
+{
+"f": 1100,
+"sfx": "whooshes__whoosh_medium_medium",
+"db": -16
+},
+{
+"f": 1102,
+"sfx": "risers_and_fallers__faller_1s_soft",
+"db": -22
+},
+{
+"f": 1121,
+"sfx": "mint__fire_electric_zap_36",
+"db": -16,
+"max": 0.6
+},
+{
+"f": 1147,
+"sfx": "mint__war_drum_01",
+"db": -8,
+"max": 1.6
+},
+{
+"f": 1189,
+"sfx": "whooshes__whoosh_fast_hard",
+"db": -14
+},
+{
+"f": 1226,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -14
+},
+{
+"f": 1253,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1262,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1271,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1280,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1282,
+"sfx": "mint__war_drum_01",
+"db": -18,
+"max": 0.8
+},
+{
+"f": 1289,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1298,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1307,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1310,
+"sfx": "tones__tone_step_2",
+"db": -18
+},
+{
+"f": 1316,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1325,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1333,
+"sfx": "tones__tone_step_2",
+"db": -18
+},
+{
+"f": 1334,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1343,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.85
+},
+{
+"f": 1352,
+"sfx": "foley__foley_wood_touch",
+"db": -16,
+"rate": 0.75
+},
+{
+"f": 1359,
+"sfx": "tones__tone_step_2",
+"db": -18
+},
+{
+"f": 1385,
+"sfx": "risers_and_fallers__riser_1s_soft",
+"db": -18
+},
+{
+"f": 1399,
+"sfx": "tones__tone_ding_mid",
+"db": -14
+},
+{
+"f": 1427,
+"sfx": "booms_and_bass__bass_rumble_medium",
+"db": -12
+},
+{
+"f": 1438,
+"sfx": "whooshes__whoosh_medium_hard",
+"db": -16
+},
+{
+"f": 1452,
+"sfx": "cinematic_hits__cinematic_thunder_massive",
+"db": -1
+},
+{
+"f": 1452,
+"sfx": "booms_and_bass__boom_hit_strong",
+"db": -6
+},
+{
+"f": 1452,
+"sfx": "mint__fire_electric_zap_36",
+"db": -9,
+"max": 1.2
+},
+{
+"f": 1469,
+"sfx": "booms_and_bass__bass_rumble_long",
+"db": -12
+},
+{
+"f": 1516,
+"sfx": "mint__fire_electric_zap_36",
+"db": -8,
+"max": 1.0
+},
+{
+"f": 1516,
+"sfx": "cinematic_hits__cinematic_thunder_big",
+"db": -5
+},
+{
+"f": 1518,
+"sfx": "booms_and_bass__boom_hit_medium",
+"db": -10
+},
+{
+"f": 1537,
+"sfx": "mint__fire_electric_fuse_08",
+"db": -11,
+"max": 1.4
+},
+{
+"f": 1541,
+"sfx": "mint__fire_electric_hum_39",
+"db": -14,
+"max": 1.2
+},
+{
+"f": 1570,
+"sfx": "mint__air_hiss_01",
+"db": -6
+},
+{
+"f": 1572,
+"sfx": "mint__water_swirl_36",
+"db": -12,
+"max": 1.5
+},
+{
+"f": 1603,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -18
+},
+{
+"f": 1622,
+"sfx": "mint__fire_electric_zap_36",
+"db": -14,
+"rate": 1.3,
+"max": 0.5
+},
+{
+"f": 1635,
+"sfx": "mint__cartoon_boing_01",
+"db": -11,
+"rate": 1.15
+},
+{
+"f": 1652,
+"sfx": "mint__cartoon_boing_01",
+"db": -8,
+"rate": 0.85
+},
+{
+"f": 1654,
+"sfx": "whooshes__whoosh_fast_medium",
+"db": -15
+},
+{
+"f": 1677,
+"sfx": "mint__air_hiss_01",
+"db": -16,
+"rate": 1.2,
+"max": 1.2
+},
+{
+"f": 1696,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -20
+},
+{
+"f": 1726,
+"sfx": "mint__fire_electric_zap_36",
+"db": -24,
+"max": 0.3
+},
+{
+"f": 1732,
+"sfx": "pops__pop_small_in",
+"db": -15
+},
+{
+"f": 1748,
+"sfx": "pops__pop_small_in",
+"db": -15
+},
+{
+"f": 1774,
+"sfx": "pops__pop_small_in",
+"db": -14
+},
+{
+"f": 1780,
+"sfx": "pops__pop_small_in",
+"db": -14
+},
+{
+"f": 1794,
+"sfx": "pops__pop_small_in",
+"db": -13
+},
+{
+"f": 1813,
+"sfx": "whooshes__whoosh_fast_soft",
+"db": -20
+},
+{
+"f": 1830,
+"sfx": "mint__fire_electric_zap_36",
+"db": -22,
+"max": 0.3
+},
+{
+"f": 1832,
+"sfx": "cinematic_hits__cinematic_thunder_massive",
+"db": -3
+},
+{
+"f": 1834,
+"sfx": "booms_and_bass__boom_drop_strong",
+"db": -9
+}
+]
