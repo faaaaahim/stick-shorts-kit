@@ -21,8 +21,8 @@ UF/IFAS VM099 (chick ≈ 2/3 of egg weight); 21-day incubation and ~25 h laying 
 
 ## G list (counted with wc -w and a script)
 All required items pass:
-- 234 words (~64 s at 3.65 words/s), 20 sentences, longest 18 words.
-- Hook 14 words; "You see," at 6 %; first turn ("But") at word 31; mocker at 21 %; false alarm ("nothing happens") at 50 %.
+- 235 words (~64 s at 3.65 words/s), 20 sentences, longest 18 words.
+- Hook 15 words, opens with "What if a chicken" (the user's choice; the kit's "He + past-tense verb" rule is set aside); "You see," at 6 %; first turn ("But") at word 31; mocker at 21 %; false alarm ("nothing happens") at 50 %.
 - Viewer's question (7 words) at 55 %; mechanism block at 58 % (56 words, 4 sentences).
 - 6 sentences open with a connector; 2 similes ("like a ball of wool", "like popcorn"); 1 character line (4 words).
 - Plant and payoff: "Balloon", the soup pot, "breakfast runs away". Last sentence at 94 %, repeats "egg" and "breakfast" from the hook.
