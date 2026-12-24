@@ -20,19 +20,21 @@ export const STALL = { x0: -1.15, x1: 1.15, z0: -1.05, z1: -0.35, top: 0.86, roo
 /** the giant KETTLE on its stove (right of the counter); it tips forward (+z) about the front of its base */
 export const KETTLE = { at: [0.55, STALL.top + 0.12, -0.72] as V3, r: 0.23, h: 0.5 };
 /** the PAPER TOWER (left of the counter): rolls stacked up to the kettle's top */
-export const TOWER = { at: [-0.62, STALL.top, -0.72] as V3, r: 0.065, h: 0.17, rows: 5 };
+export const TOWER = { at: [-0.62, STALL.top, -0.72] as V3, r: 0.065, h: 0.17, rows: 4 };
 /** the glass tray in the middle of the counter */
 export const TRAY = { at: [-0.05, STALL.top, -0.6] as V3 };
-/** the Kitchenova roll's holder on the stall's front right pole, by the kettle (the last shot) */
-export const ROLL = { at: [1.02, 1.32, -0.3] as V3, r: 0.07, h: 0.3 };
+/** the Kitchenova roll's hook on the stall's front right pole, by the kettle (the last shot): the roll hangs below it */
+export const ROLL = { at: [1.08, 1.5, -0.33] as V3 };
 /** the stall's BULB (front left) where Grandpa hangs to dry at night */
 export const BULB = { at: [-0.95, 1.95, -0.32] as V3 };
+/** the CLOTHESLINE height along the stall's front (between the front poles, z = STALL.z1 + 0.02) */
+export const LINE_Y = 1.86;
 /** the tin BIN left of the stall (it swells into a paper mountain) */
 export const BIN = { at: [-1.62, 0, -0.25] as V3, r: 0.24, h: 0.62 };
 /** marks: the boy behind the counter, the owner at the left end, the wave's path along the platform */
 export const MARK = { boy: [0.35, -1.38] as [number, number], owner: [-1.55, -0.85] as [number, number] };
 /** canopy pillars (cast iron) along the platform; the roof height */
-export const CANOPY = { z: [-1.95, 3.6], xs: [-15, -9, -3.2, 3.2, 9, 15], roof: 3.6 };
+export const CANOPY = { z: [6.0, 8.0], xs: [-15, -9, -3.2, 3.2, 9, 15], roof: 3.6 };
 
 /** the camera */
 export type Shot = { pos: V3; target: V3; fov: number; roll: number; up?: V3 };
@@ -41,5 +43,6 @@ const lerp3 = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t
 export const setCam = (F: number, view = 0): Shot => {
   const k = Math.min(1, Math.max(0, F / 299));
   if (view === 1) return { pos: lerp3([1.6, 1.3, 2.9], [1.5, 1.3, 2.8], k), target: lerp3([-0.3, 1.1, -1.0], [-0.3, 1.1, -1.0], k), fov: 66, roll: 0 };
+  if (view === 2) return { pos: lerp3([3.4, 1.9, 6.5], [3.3, 1.9, 6.4], k), target: lerp3([-0.8, 1.3, -2.5], [-0.8, 1.3, -2.5], k), fov: 74, roll: 0 };
   return { pos: lerp3([1.9, 1.25, 3.6], [1.8, 1.25, 3.5], k), target: lerp3([-0.2, 1.15, -1.4], [-0.2, 1.15, -1.4], k), fov: 72, roll: 0 };
 };
