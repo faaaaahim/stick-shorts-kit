@@ -5,6 +5,7 @@ is the Kitchenova line, and it loops into the first sentence. User's brief: a re
 bamboo kitchen towel, made to reach people organically (goal: 100k views).
 
 ## Idea
+The video opens on the spill: a giant kettle of chai tips over on a station platform. Then it rewinds.
 A chai boy at a packed railway station wipes every glass with his grandpa's old cotton vest. He washes it every night and
 hangs it on the lamp to dry. The stall owner thinks that's embarrassing: he stacks paper towels as tall as the kettle, calls
 paper "the future", and nicknames the vest "Grandpa". One morning the express pulls in, the giant kettle tips, and a wave of
@@ -25,19 +26,21 @@ Next morning the owner hangs a Kitchenova bamboo towel roll by the kettle, and t
 ## G list (counted with wc -w and a script)
 All required items pass:
 - 235 words (about 63 s), 21 sentences, longest 17 words.
-- Hook: 14 words. "He beat a tower of a thousand paper towels with his grandpa's old vest." The object and the action are visible
-  in the first second, and it's a paradox (an old vest beats a thousand towels).
+- Hook: 15 words. "He spilled a whole kettle of chai, and his grandpa's old vest drank every drop." The user asked for the spill
+  as the hook: frame 0 is the giant kettle already tipping and a wave of chai flying at the camera (a flash-forward to the climax),
+  and the boy dives in with the vest. It's a paradox (one old vest drinks a whole kettle).
 - "You see," at 6 %; first turn ("But") at word 30; mocker at 13-23 %; false alarm ("nothing goes wrong") at 39 %.
 - Viewer's question (7 words) at 58 %; mechanism block at 61 % (53 words, 4 sentences).
 - 7 sentences open with a connector; 1 simile ("woven like a fishing net"); 2 short character lines (owner).
 - Plant and payoff: "Grandpa" (the vest) and the paper tower. A figure: a thousand / five hundred. No dates; no people's names.
-- The last sentence starts at 93 % (16 words) and ends on an image (the towel hanging on the stall), cut off so that it joins the hook:
-  "...and remembers how / He beat a tower of a thousand paper towels...".
+- The last sentence starts at 94 % (15 words) and ends on an image, cut off so that it joins the hook:
+  "...hangs Kitchenova's new reusable bamboo towels by the kettle, just before / He spilled a whole kettle of chai...".
 
 ## Kitchenova line = the loop (the brand rule from the germiest short)
-"Next morning, the owner hangs Kitchenova's new reusable bamboo towels by the kettle and remembers how" (sentence 21).
-Picture: the Kitchenova roll and its pack hang by the kettle where the paper tower stood; the camera pushes in and lands on the f0
-framing (the boy, the vest, the paper tower), so the cut back to the start is seamless. The brand appears as a pack and a sign
+"Next morning, the owner hangs Kitchenova's new reusable bamboo towels by the kettle, just before" (sentence 21).
+Picture: the Kitchenova roll hangs by the kettle where the paper tower stood; a passenger bumps the boy, the kettle starts to tip,
+and the last frame is the f0 framing (kettle tipping, chai flying at the camera), so the cut back to the start is seamless and the
+spill plays again, this time with the Kitchenova roll ready next to it. The brand appears as a pack and a sign
 in the world, never as text over the picture.
 The line makes no claims about the towel (no "stronger", "antibacterial" or "replaces N rolls"). The mechanism is said about
 paper and cotton, not about bamboo. Add a towel claim only if Kitchenova can back it up.
