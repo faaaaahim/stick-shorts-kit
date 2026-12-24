@@ -1,0 +1,646 @@
+[
+{
+"f": 0,
+"db": -10,
+"file": "s/pour.wav",
+"max": 2.4
+},
+{
+"f": 0,
+"db": -11,
+"file": "s/clank.wav"
+},
+{
+"f": 0,
+"db": -20,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 5,
+"db": -12,
+"file": "s/splash.wav"
+},
+{
+"f": 30,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 0.9
+},
+{
+"f": 62,
+"db": -17,
+"sfx": "whooshes__whoosh_medium_soft"
+},
+{
+"f": 78,
+"db": -13,
+"file": "s/splash.wav",
+"rate": 1.15,
+"max": 1.0
+},
+{
+"f": 80,
+"db": -16,
+"sfx": "mint__mud_squelch_01"
+},
+{
+"f": 92,
+"db": -17,
+"sfx": "mint__mud_squelch_01",
+"rate": 0.85
+},
+{
+"f": 116,
+"db": -15,
+"sfx": "everyday_props__props_drip"
+},
+{
+"f": 131,
+"db": -21,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 134,
+"db": -20,
+"file": "s/farhorn.wav",
+"max": 1.4
+},
+{
+"f": 152,
+"db": -21,
+"file": "s/pour2.wav",
+"max": 1.2
+},
+{
+"f": 176,
+"db": -22,
+"file": "s/pour2.wav",
+"max": 1.0,
+"rate": 1.08
+},
+{
+"f": 241,
+"db": -15,
+"sfx": "foley__foley_fabric_touch"
+},
+{
+"f": 270,
+"db": -20,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 276,
+"db": -17,
+"sfx": "foley__foley_fabric_slide"
+},
+{
+"f": 289,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.0
+},
+{
+"f": 294,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.03
+},
+{
+"f": 299,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.06
+},
+{
+"f": 305,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.09
+},
+{
+"f": 310,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.12
+},
+{
+"f": 315,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.15
+},
+{
+"f": 320,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.18
+},
+{
+"f": 322,
+"db": -18,
+"sfx": "tones__tone_ding_mid"
+},
+{
+"f": 325,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.21
+},
+{
+"f": 331,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.24
+},
+{
+"f": 336,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 1.27
+},
+{
+"f": 353,
+"db": -21,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 388,
+"db": -17,
+"sfx": "pops__pop_small_in"
+},
+{
+"f": 412,
+"db": -20,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 449,
+"db": -16,
+"sfx": "mint__cartoon_boing_01",
+"rate": 0.95
+},
+{
+"f": 469,
+"db": -21,
+"sfx": "whooshes__whoosh_medium_soft"
+},
+{
+"f": 494,
+"db": -17,
+"file": "s/splash2.wav",
+"rate": 1.2,
+"max": 1.0
+},
+{
+"f": 504,
+"db": -18,
+"sfx": "foley__foley_fabric_slide"
+},
+{
+"f": 514,
+"db": -18,
+"sfx": "foley__foley_fabric_slide",
+"rate": 1.1
+},
+{
+"f": 526,
+"db": -16,
+"sfx": "foley__foley_fabric_touch"
+},
+{
+"f": 542,
+"db": -18,
+"sfx": "pops__pop_small_bubble"
+},
+{
+"f": 576,
+"db": -14,
+"file": "s/rip.wav"
+},
+{
+"f": 591,
+"db": -17,
+"sfx": "mint__paper_fabric_crumple_36",
+"max": 0.8
+},
+{
+"f": 596,
+"db": -22,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 601,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 0.8
+},
+{
+"f": 601,
+"db": -14,
+"file": "s/rip.wav"
+},
+{
+"f": 616,
+"db": -17,
+"sfx": "mint__paper_fabric_crumple_36",
+"max": 0.8
+},
+{
+"f": 621,
+"db": -22,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 626,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 0.8
+},
+{
+"f": 626,
+"db": -14,
+"file": "s/rip.wav"
+},
+{
+"f": 641,
+"db": -17,
+"sfx": "mint__paper_fabric_crumple_36",
+"max": 0.8
+},
+{
+"f": 646,
+"db": -22,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 651,
+"db": -17,
+"sfx": "foley__foley_paper_touch",
+"rate": 0.8
+},
+{
+"f": 651,
+"db": -17,
+"sfx": "risers_and_fallers__riser_1s_soft"
+},
+{
+"f": 691,
+"db": -13,
+"sfx": "pops__pop_large_out"
+},
+{
+"f": 692,
+"db": -15,
+"sfx": "booms_and_bass__bass_rumble_short"
+},
+{
+"f": 707,
+"db": -17,
+"sfx": "time__time_clock_fast",
+"max": 1.6
+},
+{
+"f": 743,
+"db": -18,
+"sfx": "tones__tone_ding_low"
+},
+{
+"f": 756,
+"db": -12,
+"file": "s/rumble.wav"
+},
+{
+"f": 776,
+"db": -11,
+"file": "s/horn.wav"
+},
+{
+"f": 795,
+"db": -15,
+"file": "s/brake.wav"
+},
+{
+"f": 834,
+"db": -18,
+"file": "s/walla.wav"
+},
+{
+"f": 854,
+"db": -19,
+"file": "s/walla.wav",
+"rate": 0.95
+},
+{
+"f": 875,
+"db": -13,
+"sfx": "impacts__impact_light_firm"
+},
+{
+"f": 921,
+"db": -10,
+"file": "s/clank.wav"
+},
+{
+"f": 923,
+"db": -11,
+"file": "s/pour.wav",
+"max": 1.0
+},
+{
+"f": 931,
+"db": -11,
+"file": "s/splash.wav"
+},
+{
+"f": 944,
+"db": -11,
+"file": "s/rush.wav",
+"max": 2.6
+},
+{
+"f": 946,
+"db": -17,
+"sfx": "mint__crowd_ooh_01"
+},
+{
+"f": 968,
+"db": -15,
+"file": "s/splash2.wav",
+"rate": 0.85
+},
+{
+"f": 1011,
+"db": -17,
+"sfx": "whooshes__whoosh_fast_medium",
+"rate": 1.0
+},
+{
+"f": 1019,
+"db": -17,
+"sfx": "whooshes__whoosh_fast_medium",
+"rate": 1.08
+},
+{
+"f": 1023,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 1.1,
+"max": 0.6
+},
+{
+"f": 1027,
+"db": -17,
+"sfx": "whooshes__whoosh_fast_medium",
+"rate": 1.16
+},
+{
+"f": 1031,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 1.1600000000000001,
+"max": 0.6
+},
+{
+"f": 1035,
+"db": -17,
+"sfx": "whooshes__whoosh_fast_medium",
+"rate": 1.24
+},
+{
+"f": 1039,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 1.2200000000000002,
+"max": 0.6
+},
+{
+"f": 1043,
+"db": -17,
+"sfx": "whooshes__whoosh_fast_medium",
+"rate": 1.32
+},
+{
+"f": 1047,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 1.28,
+"max": 0.6
+},
+{
+"f": 1055,
+"db": -18,
+"file": "s/splash2.wav",
+"rate": 1.34,
+"max": 0.6
+},
+{
+"f": 1056,
+"db": -15,
+"sfx": "mint__mud_squelch_01"
+},
+{
+"f": 1076,
+"db": -15,
+"sfx": "mint__mud_squelch_01",
+"rate": 0.8
+},
+{
+"f": 1138,
+"db": -13,
+"sfx": "mint__mud_squelch_01",
+"rate": 1.1
+},
+{
+"f": 1139,
+"db": -17,
+"file": "s/rip.wav",
+"rate": 0.7,
+"max": 0.8
+},
+{
+"f": 1153,
+"db": -17,
+"sfx": "whooshes__whoosh_medium_medium"
+},
+{
+"f": 1195,
+"db": -17,
+"sfx": "pops__pop_small_in"
+},
+{
+"f": 1214,
+"db": -18,
+"sfx": "tones__tone_ding_mid"
+},
+{
+"f": 1240,
+"db": -20,
+"sfx": "mint__mud_squelch_01",
+"rate": 1.5
+},
+{
+"f": 1276,
+"db": -19,
+"sfx": "risers_and_fallers__riser_1s_soft"
+},
+{
+"f": 1327,
+"db": -16,
+"sfx": "pops__pop_medium_out"
+},
+{
+"f": 1334,
+"db": -17,
+"sfx": "pops__pop_small_out"
+},
+{
+"f": 1341,
+"db": -17,
+"sfx": "pops__pop_small_out",
+"rate": 0.9
+},
+{
+"f": 1383,
+"db": -18,
+"sfx": "risers_and_fallers__faller_1s_soft"
+},
+{
+"f": 1396,
+"db": -20,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 1426,
+"db": -18,
+"sfx": "risers_and_fallers__riser_1s_soft"
+},
+{
+"f": 1444,
+"db": -17,
+"sfx": "pops__pop_small_in"
+},
+{
+"f": 1463,
+"db": -17,
+"sfx": "tones__tone_ding_mid"
+},
+{
+"f": 1489,
+"db": -17,
+"sfx": "tones__tone_ding_high"
+},
+{
+"f": 1537,
+"db": -17,
+"sfx": "notifications__notification_success_ding_ding"
+},
+{
+"f": 1567,
+"db": -19,
+"sfx": "whooshes__whoosh_medium_soft"
+},
+{
+"f": 1585,
+"db": -13,
+"file": "s/splash.wav",
+"rate": 1.2,
+"max": 0.9
+},
+{
+"f": 1587,
+"db": -16,
+"sfx": "mint__mud_squelch_01"
+},
+{
+"f": 1624,
+"db": -13,
+"file": "s/pour2.wav"
+},
+{
+"f": 1648,
+"db": -14,
+"file": "s/splash.wav",
+"rate": 1.25,
+"max": 0.8
+},
+{
+"f": 1667,
+"db": -14,
+"file": "s/cheer.wav"
+},
+{
+"f": 1711,
+"db": -12,
+"file": "s/whistle.wav"
+},
+{
+"f": 1723,
+"db": -13,
+"file": "s/whistle.wav",
+"rate": 1.04
+},
+{
+"f": 1729,
+"db": -20,
+"sfx": "whooshes__whoosh_medium_soft"
+},
+{
+"f": 1735,
+"db": -22,
+"file": "s/farhorn.wav",
+"max": 1.4
+},
+{
+"f": 1764,
+"db": -15,
+"sfx": "foley__foley_plastic_touch"
+},
+{
+"f": 1773,
+"db": -17,
+"sfx": "mint__owner_backlog_20260922_sparkle_pop_pickup"
+},
+{
+"f": 1806,
+"db": -21,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 1816,
+"db": -17,
+"sfx": "foley__foley_fabric_slide"
+},
+{
+"f": 1826,
+"db": -17,
+"sfx": "everyday_props__props_drip"
+},
+{
+"f": 1838,
+"db": -18,
+"sfx": "everyday_props__props_drip",
+"rate": 1.1
+},
+{
+"f": 1846,
+"db": -19,
+"sfx": "mint__kettle_whistle_01",
+"max": 0.9
+},
+{
+"f": 1860,
+"db": -14,
+"sfx": "impacts__impact_light_firm"
+},
+{
+"f": 1868,
+"db": -19,
+"sfx": "whooshes__whoosh_fast_soft"
+},
+{
+"f": 1872,
+"db": -11,
+"file": "s/pour.wav",
+"max": 0.25
+}
+]
