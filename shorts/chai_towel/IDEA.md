@@ -45,8 +45,11 @@ paper and cotton, not about bamboo. Add a towel claim only if Kitchenova can bac
 ## The product (from the Kitchenova store, Shopify product "bamboo-kitchen-towels")
 "Bamboo kitchen towels, reusable roll of 20 sheets". "Wipe, wash, use again." Sheets 24 × 24 cm, roll 330 g, ₹299 (MRP ₹699).
 The page makes no claim about the number of washes, wet strength, absorbency or germs, so the video makes none either.
-In the picture: a roll of 20 square sheets on a holder by the kettle, with its pack. Product photos (cdn.shopify.com) are blocked
-in this session; the pack is modelled from them once that host is allowed, otherwise as a plain roll with a Kitchenova label.
+In the picture (from the store's product photos): a white roll of soft, textured square sheets, like a paper-towel roll, in a
+white sleeve with an orange band at the bottom, the orange round KITCHENOVA logo at the top and "Bamboo Kitchen Towels" in big
+dark-and-orange letters. It hangs on a holder by the kettle. Picture gag (no extra words): it looks like another paper roll, the
+boy's face drops, then the owner wipes, rinses and hangs a sheet to dry next to Grandpa. The store photos claim more ("strong
+and durable", "heat resistant"); the product description doesn't, so the video leaves those out.
 Post caption suggestion: "Wipe, wash, use again. Kitchenova Bamboo Kitchen Towels, a roll of 20 reusable sheets."
 
 ## For reach (honest)
