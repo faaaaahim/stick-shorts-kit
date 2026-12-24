@@ -88,7 +88,7 @@ export const SHOTS: ShotDef[] = [
   { id: "future", f0: B.s5, cam: drift([-0.95, 0.85, 0.55], [-1.05, 0.82, 0.42], [-1.45, 1.32, -0.8], [-1.45, 1.34, -0.8], 52) },
   { id: "grandpa", f0: B.s6, cam: (F, a, b) => shake(drift([-0.62, 1.45, 2.45], [-0.58, 1.42, 2.2], [-0.62, 1.2, -1.0], [-0.6, 1.2, -1.0], 64)(F, a, b), F, B.hello, 0.012) },
   { id: "night", f0: B.s7, cam: drift([0.85, 1.15, 2.1], [0.7, 1.12, 1.9], [-0.45, 0.85, -0.3], [-0.5, 0.95, -0.35], 62) },
-  { id: "sheets", f0: B.s8, cam: drift([-0.55, 1.48, 1.85], [-0.72, 1.4, 1.48], [-0.7, 1.05, -0.65], [-0.76, 1.05, -0.65], 62) },
+  { id: "sheets", f0: B.s8, cam: drift([-0.7, 1.48, 1.85], [-0.86, 1.4, 1.48], [-0.84, 1.05, -0.65], [-0.9, 1.05, -0.65], 62) },
   { id: "mountain", f0: B.s9, cam: keyed([[B.s9, [-0.85, 0.5, 1.3], [-1.6, 0.65, -0.3], 58], [B.mountain + 8, [-0.7, 0.62, 1.75], [-1.62, 1.6, -0.3], 64], [B.s10 + 6, [-0.4, 0.85, 2.6], [-1.2, 1.3, -0.5], 66], [B.s11, [0.2, 1.1, 3.4], [-0.9, 1.2, -0.7], 66]]) },
   { id: "express", f0: B.s11, cam: keyed([[B.s11, [-6.6, 1.0, 0.6], [12, 1.8, -3.2], 62], [B.passengers - 6, [-6.2, 1.05, 0.45], [-1.0, 1.4, -2.9], 62], [B.s12, [-6.0, 1.08, 0.4], [-0.2, 1.3, -2.6], 62]]) },
   { id: "spill", f0: B.s12, cam: keyed([[B.s12, [2.9, 1.45, 2.25], [0.45, 0.95, -0.9], 62], [B.tips + 6, [2.6, 1.4, 2.2], [0.4, 0.95, -0.85], 62], [B.rolls, [0.4, 1.15, 2.7], [-2.6, 0.3, -0.3], 66], [B.s13, [0.2, 1.15, 2.7], [-3.2, 0.3, -0.3], 66]]) },
@@ -100,7 +100,7 @@ export const SHOTS: ShotDef[] = [
     [v0, ex([0.05, 1.95, 1.4]), ex([0, 0.05, 0]), 60], [v1, ex([0.0, 0.75, 2.1]), ex([0, 0.5, 0]), 54], [B.s19, ex([0.0, 0.72, 1.7]), ex([0, 0.55, 0]), 52]]) },
   { id: "soak", f0: B.s19, cam: drift([-1.75, 0.95, 3.05], [-2.0, 0.84, 2.5], [-2.6, 0.38, 0.62], [-2.66, 0.38, 0.6], 58) },
   { id: "whistle", f0: B.s20, cam: (F, a, b) => shake(drift([-1.3, 1.5, 3.7], [-1.45, 1.48, 3.5], [-2.75, 1.05, -0.6], [-2.8, 1.05, -0.65], 62)(F, a, b), F, B.whistle, 0.01) },
-  { id: "roll", f0: B.s21, cam: keyed([[B.s21, [1.75, 1.42, 1.7], [1.05, 1.22, -0.5], 58], [B.hangs21 + 4, [1.55, 1.38, 1.25], [1.22, 1.28, -0.35], 54], [B.kitchenova - 2, [1.5, 1.37, 1.12], [1.24, 1.29, -0.32], 54]]) },
+  { id: "roll", f0: B.s21, cam: keyed([[B.s21, [1.75, 1.42, 1.7], [1.05, 1.22, -0.5], 58], [B.hangs21 + 4, [1.55, 1.38, 1.25], [1.22, 1.28, -0.35], 54], [B.kitchenova - 2, [1.53, 1.38, 1.2], [1.23, 1.28, -0.34], 54]]) },
   { id: "label", f0: B.kitchenova - 2, cam: drift([1.32, 1.33, 0.48], [1.31, 1.32, 0.36], [1.29, 1.31, -0.26], [1.29, 1.31, -0.26], 46) },
   { id: "wring", f0: B.reusable + 8, cam: drift([1.25, 1.38, 1.8], [1.25, 1.36, 1.6], [1.3, 1.18, -0.7], [1.3, 1.2, -0.7], 62) },
   { id: "end", f0: END0, cam: (F) => hookCam(F - (FRAMES - 1)) },   // the last frame's camera is frame 0's: the loop closes
@@ -293,7 +293,7 @@ export function boyPose(F: number): Pose3 | null {
     return stand(F, m, at, turn, W(mix3([-0.45, 0.95, -0.05], [-0.42, LINE_Y + 0.02, STALL.z1 + 0.04], reach)), W(mix3([-0.62, 0.95, -0.05], [-0.68, LINE_Y + 0.02, STALL.z1 + 0.04], reach)), B_TIRED, { head: { turn: turn, tilt: 0.2 * reach } }); }
   // ---- S8: the long pour again; S9: watches the mountain; S10: pours, pours
   if (F >= B.s8 && F < B.s9) { const pp = pourPot(F); return behind([0.15, -1.38], W([0.43, 1.08 + 0.22 * pp.hi, -1.0]), W([0.18, 0.98, -0.92]), B_FOCUS); }
-  if (F >= B.s9 && F < B.s10) return behind([-0.55, -1.38], Rl([0.3, 0.5, 0.45]), Rl([-0.3, 0.5, 0.45]), B_DROP, { head: { turn: -0.7, tilt: -0.15 } });
+  if (F >= B.s9 && F < B.s10) return behind(BOY_HOME, Rl([0.3, 0.5, 0.45]), Rl([-0.3, 0.5, 0.45]), B_DROP, { head: { turn: -0.7, tilt: -0.15 } });
   if (F >= B.s10 && F < B.s11) { const pp = pourPot(F); return behind(BOY_HOME, W([0.63, 1.08 + 0.22 * pp.hi, -1.0]), W([0.38, 0.98, -0.95]), B_FOCUS); }
   // ---- S11-S13: serving; shoved into the kettle; horrified
   if (F >= B.s11 && F < B.s14) { const shove = pulse(F, B.shoves - 2, B.tips + 6), at: XZ = BOY_KET;
@@ -340,8 +340,8 @@ export function ownerPose(F: number): Pose3 | null {
     const tt = towerTop(), hand: V3 = q < 0 ? [-1.2, 1.1, -0.5] : q < 6 ? mix3([-1.2, 1.1, -0.5], add(tt, [0.05, 0.05, 0.08]), q / 6) : q < 16 ? mix3([-0.6, 0.92, -0.45], [-0.05, 0.92, -0.5], (q - 6) / 10) : q < 20 ? [-0.6, 1.1, -0.45] : mix3([-1.1, 1.35, -0.3], [-1.3, 1.1, -0.3], (q - 20) / 5);
     return st(W(hand), Rl([-0.4, 0.55, 0.25]), O_SMUG, { lean: lean2(turn, q > 5 && q < 18 ? 0.25 : 0.05) }); }
   // S9: proud beside his paper mountain (thumbs up over it)
-  if (F >= B.s9 && F < B.s10) return stand(F, m, [-1.05, 0.05], -0.3, Rl([0.35, 1.25, 0.3]), Rl([-0.35, 0.5, 0.25]), O_PROUD, { head: { turn: -0.6, tilt: -0.12 } });
-  if (F >= B.s10 && F < B.s11) return st(Rl([0.35, 0.6, 0.35]), Rl([-0.35, 0.6, 0.35]), O_SMUG);
+  if (F >= B.s9 && F < B.s10) return stand(F, m, [-0.95, 0.3], 0.2, Rl([0.35, 1.25, 0.3]), Rl([-0.35, 0.5, 0.25]), O_PROUD, { head: { turn: -0.6, tilt: -0.12 } });
+  if (F >= B.s10 && F < B.s11) return stand(F, m, [-0.95, 0.3], 0.2, Rl([0.05, 0.62, 0.42]), Rl([-0.05, 0.66, 0.42]), O_SMUG);
   // S11-S12: counting the crowd, then panic
   if (F >= B.s11 && F < B.s13) return st(Rl([0.5, F > B.tips ? 1.0 : 0.55, 0.3]), Rl([-0.5, F > B.tips ? 1.0 : 0.55, 0.3]), F > B.tips ? O_PANIC : O_PROUD);
   // S13: throws his tower at the wave, roll after roll
@@ -388,7 +388,6 @@ export function extrasAt(F: number): Extra[] {
     return out; }
   if (F >= B.s2 && F < B.s3) { put(P[0], walkPose(F, P[0], WALKS.s2a, P[0].face)); put(P[1], walkPose(F, P[1], WALKS.s2b, P[1].face)); put(P[3], walkPose(F, P[3], WALKS.s2c, P[3].face));
     idle(GUARD, [-4.4, -1.65], 0.4, GUARD.face); idle(P[4], [1.75, -0.6], -0.6, { ...P[4].face, eyes: "arc", mouth: "smile" }, { hR: Rl([0.15, 0.75, 0.45]) }); return out; }
-  if (F >= B.s10 && F < B.s11) { idle(P[4], [1.7, -0.6], -0.6, P[4].face, { hR: Rl([0.15, 0.75, 0.45]) }); idle(P[1], [-2.6, 0.2], 0.5, P[1].face); return out; }
   if (F >= 836 && F < B.s13) { // they pour out of the coach door and press round the stall
     { put(P[5], F < B.shoves - 2 ? walkPose(F, P[5], WALKS.out0, P[5].face) : arrive(F, P[5], WALKS.out0, Rl([0.4, 0.8, 0.45]), Rl([-0.25, 0.85, 0.5]), P_SHOCK(P[5].face), { lean: [-0.35 * pulse(F, B.shoves - 2, B.tips + 4), 0] }));
       put(P[2], F < B.shoves + 4 ? walkPose(F, P[2], WALKS.out1, P[2].face) : arrive(F, P[2], WALKS.out1, Rl([0.4, 1.0, 0.3]), Rl([-0.4, 1.0, 0.3]), F > B.tips ? P_SHOCK(P[2].face) : P[2].face));
