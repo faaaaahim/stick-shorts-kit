@@ -9,7 +9,7 @@ A chai boy at a packed railway station wipes every glass with his grandpa's old 
 hangs it on the lamp to dry. The stall owner thinks that's embarrassing: he stacks paper towels as tall as the kettle, calls
 paper "the future", and nicknames the vest "Grandpa". One morning the express pulls in, the giant kettle tips, and a wave of
 chai rolls down the platform. The paper tower turns to porridge. Grandpa soaks up the wave, gets wrung out and soaks it up again.
-Next morning the owner hangs a Kitchenova bamboo towel on the stall, and that line runs back into the hook.
+Next morning the owner hangs a Kitchenova bamboo towel roll by the kettle, and that line runs back into the hook.
 
 **Real mechanism (checked):**
 - Paper is a mat of plant (cellulose) fibres held together mainly by hydrogen bonds. Water forms its own bonds with the
@@ -35,12 +35,19 @@ All required items pass:
   "...and remembers how / He beat a tower of a thousand paper towels...".
 
 ## Kitchenova line = the loop (the brand rule from the germiest short)
-"Next morning, the owner hangs Kitchenova's new reusable bamboo towel on the stall and remembers how" (sentence 21).
-Picture: the towel and its pack hang on the stall's rail where the paper tower stood; the camera pushes in and lands on the f0
+"Next morning, the owner hangs Kitchenova's new reusable bamboo towels by the kettle and remembers how" (sentence 21).
+Picture: the Kitchenova roll and its pack hang by the kettle where the paper tower stood; the camera pushes in and lands on the f0
 framing (the boy, the vest, the paper tower), so the cut back to the start is seamless. The brand appears as a pack and a sign
 in the world, never as text over the picture.
 The line makes no claims about the towel (no "stronger", "antibacterial" or "replaces N rolls"). The mechanism is said about
 paper and cotton, not about bamboo. Add a towel claim only if Kitchenova can back it up.
+
+## The product (from the Kitchenova store, Shopify product "bamboo-kitchen-towels")
+"Bamboo kitchen towels, reusable roll of 20 sheets". "Wipe, wash, use again." Sheets 24 × 24 cm, roll 330 g, ₹299 (MRP ₹699).
+The page makes no claim about the number of washes, wet strength, absorbency or germs, so the video makes none either.
+In the picture: a roll of 20 square sheets on a holder by the kettle, with its pack. Product photos (cdn.shopify.com) are blocked
+in this session; the pack is modelled from them once that host is allowed, otherwise as a plain roll with a Kitchenova label.
+Post caption suggestion: "Wipe, wash, use again. Kitchenova Bamboo Kitchen Towels, a roll of 20 reusable sheets."
 
 ## For reach (honest)
 No video can be guaranteed 100k views. What this one does to give it the best chance:
