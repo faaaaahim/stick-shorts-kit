@@ -116,24 +116,26 @@ export const bin = (r = 0.24, h = 0.62) => { const g = new THREE.Group(), A = ne
   A.put(new THREE.CylinderGeometry(r, r * 0.9, h, 24, 1, true), tin, [0, h / 2, 0]); A.cyl(r * 0.9, 0.01, mt("#5a6462", 0.4, 0.4), 0, 0.005, 0, [0, 0, 0], 24);
   for (const y of [0.12, h * 0.55, h - 0.02]) A.put(new THREE.TorusGeometry(r * (1 - 0.1 * (1 - y / h)) + 0.004, 0.01, 6, 24), band, [0, y, 0], [Math.PI / 2, 0, 0]);
   const bm = A.done(); bm.children.forEach((m) => ((m as THREE.Mesh).material as THREE.Material).side = THREE.DoubleSide); g.add(bm);
-  // the balls: first the inside of the bin (bottom-up), then a heap over it that spills round it (bottom-up)
-  const N = 340, NI = 70, R = rnd(91), pts: { p: V3; s: number; key: number }[] = [], Hm = 1.55, Rm = 1.05;
+  // the balls: first the inside of the bin (bottom-up), then a skirt on the floor round it, then the MOUNTAIN bursting out of the top (a cone of balls on a white core)
+  const NI = 70, NS = 110, NC = 520, N = NI + NS + NC, R = rnd(91), pts: { p: V3; s: number; key: number }[] = [], Hm = 1.5, Rc = 0.5;
   for (let i = 0; i < NI; i++) { const rr = Math.sqrt(R()) * r * 0.8, a = R() * Math.PI * 2, y = (i + R()) / NI * h; pts.push({ p: [Math.cos(a) * rr, y, Math.sin(a) * rr], s: 0.045 + 0.02 * R(), key: y }); }
-  for (let i = 0; pts.length < N && i < 40000; i++) { const rr = Math.sqrt(R()) * Rm, a = R() * Math.PI * 2, top = (rr < r ? h : 0) + Hm * Math.max(0, 1 - rr / Rm) * (rr < r ? 1 : Math.min(1, 0.35 + (rr - r) * 0.0 + 0.65)) - (rr < r ? 0 : h * 0.6 * (1 - rr / Rm));
-    const y0 = rr < r ? h : 0; if (top <= y0 + 0.02) continue; const y = y0 + R() * (top - y0), s = 0.04 + 0.025 * R(); pts.push({ p: [Math.cos(a) * rr, Math.max(s * 0.8, y), Math.sin(a) * rr], s, key: h + y + rr * 0.25 }); }
+  for (let i = 0; i < NS; i++) { const u = R(), rr = r + 0.02 + u * 0.36, a = R() * Math.PI * 2, s = 0.04 + 0.02 * R(); pts.push({ p: [Math.cos(a) * rr, s * 0.8 + R() * 0.16 * (1 - u), Math.sin(a) * rr], s, key: h + 0.01 * R() }); }
+  for (let i = 0; i < NC; i++) { const rr = Math.sqrt(R()) * Rc, a = R() * Math.PI * 2, top = h + Hm * (1 - rr / Rc), y = Math.max(h - 0.02, top - R() * 0.1), s = 0.042 + 0.024 * R();
+    pts.push({ p: [Math.cos(a) * rr, y, Math.sin(a) * rr], s, key: h + 0.05 + (y - h) }); }
   pts.sort((a, b) => a.key - b.key);
   const geo = new THREE.IcosahedronGeometry(1, 1), im = new THREE.InstancedMesh(geo, mt("#f4f2ec"), N), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
   pts.forEach((b, i) => { e.set(R() * 3, R() * 3, R() * 3); q.setFromEuler(e); M.compose(new THREE.Vector3(...b.p), q, new THREE.Vector3(b.s, b.s * (0.8 + 0.3 * R()), b.s)); im.setMatrixAt(i, M);
     im.setColorAt(i, new THREE.Color().setHSL(0.1, 0.12 * R(), 0.88 + 0.1 * R())); });
   im.castShadow = true; im.receiveShadow = true; im.userData.noInk = true; g.add(im);
-  const set = (fill: number) => { im.count = Math.round(N * Math.max(0, Math.min(1, fill))); im.visible = im.count > 0; };
+  const cg = new THREE.ConeGeometry(Rc - 0.06, Hm - 0.08, 20, 1, true); cg.translate(0, (Hm - 0.08) / 2, 0); const core = new THREE.Mesh(cg, mt("#e9e5da")); core.position.y = h; core.userData.noInk = true; g.add(core);
+  const set = (fill: number) => { im.count = Math.round(N * Math.max(0, Math.min(1, fill))); im.visible = im.count > 0; const k = Math.max(0, Math.min(1, (im.count - NI - NS) / NC)); core.visible = k > 0.05; core.scale.setScalar(Math.max(0.01, k)); };
   set(0); return Object.assign(g, { set }); };
 
 // ---------------- CLOTH: Grandpa (the old vest) and the Kitchenova bamboo sheet ----------------
 const vestShape = (c: CanvasRenderingContext2D, W: number, H: number) => {   // a ribbed sleeveless vest, seen flat (neck scoop, deep armholes, thin straps)
   c.beginPath(); c.moveTo(W * 0.3, 0); c.lineTo(W * 0.4, 0); c.quadraticCurveTo(W * 0.5, H * 0.2, W * 0.6, 0); c.lineTo(W * 0.7, 0);
   c.quadraticCurveTo(W * 0.72, H * 0.25, W * 0.96, H * 0.34); c.lineTo(W, H); c.lineTo(0, H); c.lineTo(W * 0.04, H * 0.34); c.quadraticCurveTo(W * 0.28, H * 0.25, W * 0.3, 0); c.closePath(); };
-const clothTex = (kind: "vest" | "bamboo") => canvasTex(512, 640, (c, W, H) => { const R = rnd(kind === "vest" ? 3 : 8);
+const clothTex = (kind: "vest" | "bamboo" | "rag") => canvasTex(512, 640, (c, W, H) => { const R = rnd(kind === "vest" ? 3 : 8);
   if (kind === "vest") { c.fillStyle = "#f1ead6"; c.fillRect(0, 0, W, H);
     for (let x = 0; x < W; x += 7) { c.fillStyle = x % 14 ? "rgba(200,190,160,0.35)" : "rgba(255,255,250,0.4)"; c.fillRect(x, 0, 3, H); }     // ribs
     for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(${170 + 30 * R()},${130 + 20 * R()},70,${0.12 + 0.12 * R()})`; c.beginPath(); c.ellipse(R() * W, H * 0.3 + R() * H * 0.7, 20 + 40 * R(), 14 + 30 * R(), R() * 3, 0, 7); c.fill(); }   // old tea stains
@@ -143,20 +145,23 @@ const clothTex = (kind: "vest" | "bamboo") => canvasTex(512, 640, (c, W, H) => {
     c.strokeStyle = "#2b2522"; c.lineWidth = 4; for (let k = -46; k <= 46; k += 14) { c.beginPath(); c.moveTo(k, -48); c.lineTo(k + 6, -34); c.stroke(); c.beginPath(); c.moveTo(k, 48); c.lineTo(k + 6, 34); c.stroke(); } c.restore();
     c.fillStyle = "#3a3030"; c.beginPath(); c.ellipse(W * 0.3, H * 0.83, 13, 9, 0.3, 0, 7); c.fill();
     c.strokeStyle = "#e3d9bf"; c.lineWidth = 10; c.stroke(); vestShape(c, W, H); c.strokeStyle = "rgba(150,135,100,0.9)"; c.lineWidth = 8; c.stroke(); }
+  else if (kind === "rag") { c.fillStyle = "#8d8376"; c.fillRect(0, 0, W, H);   // a filthy old rag: grey-brown, stains, frayed holes
+    for (let i = 0; i < 30; i++) { c.fillStyle = `rgba(${60 + 40 * R()},${50 + 30 * R()},30,${0.3 + 0.3 * R()})`; c.beginPath(); c.ellipse(R() * W, R() * H, 20 + 50 * R(), 14 + 30 * R(), R() * 3, 0, 7); c.fill(); }
+    c.fillStyle = "#2b2420"; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(60 + R() * (W - 120), 60 + R() * (H - 120), 12 + 14 * R(), 9 + 10 * R(), R() * 3, 0, 7); c.fill(); } }
   else { c.fillStyle = "#f7f6f1"; c.fillRect(0, 0, W, H);   // the bamboo sheet: a soft white non-woven cloth with a fine dotted emboss and stitched edges
     for (let y = 8; y < H; y += 16) for (let x = (y / 16) % 2 ? 8 : 0; x < W; x += 16) { c.fillStyle = "rgba(200,200,190,0.55)"; c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); }
     for (let i = 0; i < 2500; i++) { c.strokeStyle = `rgba(210,208,198,${0.3 * R()})`; c.lineWidth = 1; const x = R() * W, y = R() * H, a = R() * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8); c.stroke(); }
     c.strokeStyle = "rgba(160,160,150,0.8)"; c.setLineDash([10, 8]); c.lineWidth = 4; c.strokeRect(14, 14, W - 28, H - 28); } });
-const clothAlpha = (kind: "vest" | "bamboo") => canvasTex(256, 320, (c, W, H) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; if (kind === "vest") { vestShape(c, W, H); c.fill(); } else c.fillRect(0, 0, W, H); }, false);
+const clothAlpha = (kind: "vest" | "bamboo" | "rag") => canvasTex(256, 320, (c, W, H) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.fillStyle = "#fff"; if (kind === "vest") { vestShape(c, W, H); c.fill(); } else c.fillRect(0, 0, W, H); }, false);
 
 /** a CLOTH that bends: origin = the middle of its top edge (where it hangs or is held).
  *  set({ fold, twist, squeeze, wave, ball, t, soak, drip }): fold = the top half bends back over a shoulder (rad); twist = turns of wringing (the cloth becomes a rope);
  *  squeeze 0-1 narrows it; wave = flutter; ball 0-1 = balled up in a fist; soak 0-1 = soaked with chai (darker, heavier). */
-export const cloth = (kind: "vest" | "bamboo") => { const w = kind === "vest" ? 0.44 : 0.3, h = kind === "vest" ? 0.56 : 0.3;
+export const cloth = (kind: "vest" | "bamboo" | "rag") => { const w = kind === "vest" ? 0.44 : 0.3, h = kind === "vest" ? 0.56 : 0.3;
   const geo = new THREE.PlaneGeometry(w, h, 12, 16); geo.translate(0, -h / 2, 0); const base = Float32Array.from(geo.attributes.position.array as Float32Array);
   const mat = new THREE.MeshStandardMaterial({ map: clothTex(kind), alphaMap: clothAlpha(kind), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.95 });
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.userData.noInk = true; const g = new THREE.Group(); g.add(m);
-  const dry = new THREE.Color("#ffffff"), wet = new THREE.Color(kind === "vest" ? "#b9844a" : "#c99a64"), clean = new THREE.Color(kind === "vest" ? "#e9e4d8" : "#f2f2ee");
+  const dry = new THREE.Color("#ffffff"), wet = new THREE.Color(kind === "bamboo" ? "#c99a64" : "#b9844a"), clean = new THREE.Color(kind === "bamboo" ? "#f2f2ee" : "#e9e4d8");
   const set = (o: { fold?: number; twist?: number; squeeze?: number; wave?: number; ball?: number; t?: number; soak?: number; wash?: number } = {}) => {
     const p = geo.attributes.position as THREE.BufferAttribute, t = o.t ?? 0, tw = o.twist ?? 0, sq = o.squeeze ?? Math.min(1, Math.abs(tw) * 0.8), fold = o.fold ?? 0, wv = o.wave ?? 0, bl = o.ball ?? 0;
     for (let i = 0; i < p.count; i++) { let x = base[i * 3], y = base[i * 3 + 1], z = 0; const v = -y / h;   // v: 0 top → 1 bottom
@@ -179,15 +184,15 @@ export const wave = (x0 = -9, x1 = 2.5, z0 = -2.45, z1 = 1.6) => { const nx = 15
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.16, metalness: 0, emissive: new THREE.Color("#4a2206"), emissiveIntensity: 0.1 });
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; m.userData.noInk = true; const g = new THREE.Group(); g.add(m);
   const cBody = new THREE.Color(CHAI), cDeep = new THREE.Color("#a25f28"), cFoam = new THREE.Color(CHAI_FOAM);
-  const set = (o: { front: number; h: number; tail: number; t: number; za?: number; zb?: number; puddle?: number; absorb?: number; edge?: number }) => {
-    const p = geo.attributes.position as THREE.BufferAttribute, za = o.za ?? z0, zb = o.zb ?? z1, ab = o.absorb ?? 0, pud = (o.puddle ?? 0.025) * (1 - ab), hh = o.h * (1 - ab);
-    g.visible = o.front > o.tail + 0.01 && (hh > 0.003 || pud > 0.003); if (!g.visible) return;
+  const set = (o: { front: number; h: number; tail: number; t: number; za?: number; zb?: number; puddle?: number; absorb?: number; edge?: number; dir?: number }) => {
+    const p = geo.attributes.position as THREE.BufferAttribute, za = o.za ?? z0, zb = o.zb ?? z1, ab = o.absorb ?? 0, pud = (o.puddle ?? 0.025) * (1 - ab), hh = o.h * (1 - ab), sg = o.dir ?? 1;   // dir −1: it rolls along −x
+    g.visible = (o.front - o.tail) * sg > 0.01 && (hh > 0.003 || pud > 0.003); if (!g.visible) return;
     for (let i = 0; i < p.count; i++) { const x = base[i * 3], z = base[i * 3 + 2];
       const zc = (za + zb) / 2, zh = (zb - za) / 2, ez = 1 - Math.min(1, Math.abs(z - zc) / zh), wob = 0.08 * Math.sin(z * 3.1 + o.t * 2.2) + 0.05 * Math.sin(z * 7.3 - o.t * 3);
-      const fr = o.front + wob * (0.4 + 0.6 * ez), u = fr - x;   // u > 0 behind the front
+      const fr = o.front + wob * (0.4 + 0.6 * ez), u = (fr - x) * sg;   // u > 0 behind the front
       let y = -0.02, foam = 0;
-      if (u > 0 && x > o.tail && ez > 0) { const crest = hh * (u < 0.18 ? Math.sin((u / 0.18) * Math.PI / 2) : Math.exp(-(((u - 0.18) / 0.9) ** 2))) * Math.pow(ez, 0.35);
-        const edgeT = Math.min(1, (x - o.tail) / 0.3), puddle = pud * Math.min(1, ez * 4) * edgeT; y = Math.max(puddle, crest) + 0.006 * Math.sin(x * 9 + o.t * 4) * Math.min(1, u);
+      if (u > 0 && (x - o.tail) * sg > 0 && ez > 0) { const crest = hh * (u < 0.18 ? Math.sin((u / 0.18) * Math.PI / 2) : Math.exp(-(((u - 0.18) / 0.9) ** 2))) * Math.pow(ez, 0.35);
+        const edgeT = Math.min(1, (x - o.tail) * sg / 0.3), puddle = pud * Math.min(1, ez * 4) * edgeT; y = Math.max(puddle, crest) + 0.006 * Math.sin(x * 9 + o.t * 4) * Math.min(1, u);
         foam = hh > 0.02 ? Math.max(0, Math.min(1, (crest / hh - 0.55) * 2.5)) * (u < 0.6 ? 1 : 0.3) : 0; }
       p.setY(i, y); const c = cBody.clone().lerp(cDeep, Math.min(1, y * 3)).lerp(cFoam, foam); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b; }
     p.needsUpdate = true; (geo.attributes.color as THREE.BufferAttribute).needsUpdate = true; geo.computeVertexNormals(); };
@@ -207,10 +212,11 @@ export const bucket = () => { const g = new THREE.Group(), A = new Builder(), st
   return Object.assign(g, { set: (level: number, tint = 0) => { water.visible = level > 0.02; water.position.y = 0.012 + 0.27 * level; water.scale.setScalar(0.8 + 0.2 * level); (water.material as THREE.MeshStandardMaterial).color.set(tint > 0.5 ? "#a8743e" : "#8fb4c4"); } }); };
 
 // ---------------- the KITCHENOVA roll in its sleeve (the pack photo, wrapped) ----------------
-export const KN = { r: 0.046, h: 0.31 };
+/** the holder: a bracket on the outer face of the stall's front-right pole, an arm out along +x, a short arm forward, the roll hanging below */
+export const KN = { r: 0.046, h: 0.31 }, KN_ARM = 0.15, KN_FWD = 0.07;
 let WRAP: THREE.Texture | null = null; let WRAP_READY: Promise<void> | null = null;
 /** start loading the wrap texture (call inside delayRender; resolves when it can be drawn) */
-export const loadWrap = (url: string) => (WRAP_READY ??= new Promise<void>((res) => { new THREE.TextureLoader().load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; WRAP = t; res(); }, undefined, () => res()); }));
+export const loadWrap = (url: string) => (WRAP_READY ??= new Promise<void>((res) => { new THREE.TextureLoader().load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; WRAP = t; res(); }, undefined, (e) => { console.log("wrap FAILED", url, String(e)); res(); }); }));
 export const knRoll = () => { const g = new THREE.Group(), { r, h } = KN;
   const sideM = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6, map: WRAP }); const side = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40, 1, true), sideM); side.position.y = h / 2; side.rotation.y = Math.PI; side.castShadow = true; g.add(side);
   for (const y of [0, h]) { const cap = new THREE.Mesh(new THREE.RingGeometry(r * 0.36, r, 32), new THREE.MeshStandardMaterial({ map: paperTex(), roughness: 0.9, side: THREE.DoubleSide })); cap.rotation.x = -Math.PI / 2; cap.position.y = y + (y ? 0.001 : -0.001); g.add(cap); }
@@ -218,5 +224,19 @@ export const knRoll = () => { const g = new THREE.Group(), { r, h } = KN;
   return Object.assign(g, { refresh: () => { if (WRAP && sideM.map !== WRAP) { sideM.map = WRAP; sideM.needsUpdate = true; } } }); };
 /** the roll hanging upright from a steel hook (origin = where the bracket meets the pole; the arm reaches +z, the roll hangs below it) */
 export const knHolder = () => { const g = new THREE.Group(), A = new Builder(), st = mt("#c9cdd2", 0.85, 0.7);
-  A.box(0.03, 0.05, 0.02, st, 0, 0, 0, 0.005); A.cyl(0.007, 0.09, st, 0, 0, 0.045, [Math.PI / 2, 0, 0], 8); A.cyl(0.006, KN.h + 0.03, st, 0, -KN.h / 2 - 0.01, 0.09, [0, 0, 0], 8);
-  g.add(A.done()); const roll = knRoll(); roll.position.set(0, -0.03 - KN.h, 0.09); g.add(roll); return Object.assign(g, { roll }); };
+  A.box(0.02, 0.05, 0.03, st, 0, 0, 0, 0.005); A.cyl(0.007, KN_ARM, st, KN_ARM / 2, 0, 0, [0, 0, Math.PI / 2], 8); A.cyl(0.007, KN_FWD, st, KN_ARM, 0, KN_FWD / 2, [Math.PI / 2, 0, 0], 8);
+  A.cyl(0.006, KN.h + 0.03, st, KN_ARM, -KN.h / 2 - 0.01, KN_FWD, [0, 0, 0], 8);
+  g.add(A.done()); const roll = knRoll(); roll.position.set(KN_ARM, -0.03 - KN.h, KN_FWD); g.add(roll); return Object.assign(g, { roll }); };
+
+/** the boy's small steel POT for the long pour (origin = where the hand holds the handle; the pot sits ahead along +x, its lip spout at the far side) */
+export const smallPot = () => { const g = new THREE.Group(), A = new Builder(), st = mt("#d4d9de", 0.8, 0.5);
+  A.box(0.12, 0.016, 0.022, mt("#3a2c24", 0.3), 0.06, 0, 0, 0.006); A.put(new THREE.CylinderGeometry(0.075, 0.065, 0.1, 22, 1, true), st, [0.19, 0, 0]); A.cyl(0.065, 0.006, st, 0.19, -0.05, 0, [0, 0, 0], 22);
+  A.put(new THREE.TorusGeometry(0.075, 0.005, 6, 22), st, [0.19, 0.05, 0], [Math.PI / 2, 0, 0]);
+  const pm = A.done(); pm.children.forEach((m) => ((m as THREE.Mesh).material as THREE.Material).side = THREE.DoubleSide); g.add(pm);
+  const tea = new THREE.Mesh(new THREE.CircleGeometry(0.07, 18), chaiMat()); tea.rotation.x = -Math.PI / 2; tea.position.set(0.19, 0.03, 0); tea.userData.noInk = true; g.add(tea);
+  return Object.assign(g, { lip: new THREE.Vector3(0.265, 0.05, 0) }); };
+/** the guard's whistle (origin = its mouthpiece) and green flag on a stick (origin = the grip) */
+export const whistle = () => { const g = new THREE.Group(), A = new Builder(), st = mt("#d4d9de", 0.9, 0.7); A.cyl(0.012, 0.05, st, 0, 0, 0.025, [Math.PI / 2, 0, 0], 10); A.ball(0.02, st, 0, -0.005, 0.055); g.add(A.done()); return g; };
+export const flag = () => { const g = new THREE.Group(), A = new Builder(); A.cyl(0.008, 0.5, mt("#6b4a30"), 0, 0.2, 0, [0, 0, 0], 8); g.add(A.done());
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.18, 6, 1), new THREE.MeshStandardMaterial({ color: "#1f9a4a", side: THREE.DoubleSide, roughness: 0.8 })); f.position.set(0.13, 0.36, 0); f.userData.noInk = true; g.add(f);
+  return Object.assign(g, { set: (t: number) => { const p = f.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 0.13; p.setZ(i, 0.03 * Math.sin(t * 9 - x * 18) * (x / 0.26)); } p.needsUpdate = true; } }); };

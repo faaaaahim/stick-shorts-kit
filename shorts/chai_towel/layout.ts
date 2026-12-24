@@ -20,19 +20,23 @@ export const STALL = { x0: -1.15, x1: 1.15, z0: -1.05, z1: -0.35, top: 0.86, roo
 /** the giant KETTLE on its stove (right of the counter); it tips forward (+z) about the front of its base */
 export const KETTLE = { at: [0.55, STALL.top + 0.12, -0.72] as V3, r: 0.23, h: 0.5 };
 /** the PAPER TOWER (left of the counter): rolls stacked up to the kettle's top */
-export const TOWER = { at: [-0.62, STALL.top, -0.72] as V3, r: 0.065, h: 0.17, rows: 4 };
+export const TOWER = { at: [-0.88, STALL.top, -0.72] as V3, r: 0.065, h: 0.17, rows: 4 };
 /** the glass tray in the middle of the counter */
 export const TRAY = { at: [-0.05, STALL.top, -0.6] as V3 };
 /** the Kitchenova roll's hook on the stall's front right pole, by the kettle (the last shot): the roll hangs below it */
-export const ROLL = { at: [1.08, 1.5, -0.33] as V3 };
+export const ROLL = { at: [1.14, 1.5, -0.33] as V3 };   // the bracket on the front-right pole's outer face; the roll hangs at x +0.15, z +0.07
 /** the stall's BULB (front left) where Grandpa hangs to dry at night */
 export const BULB = { at: [-0.95, 1.95, -0.32] as V3 };
 /** the CLOTHESLINE height along the stall's front (between the front poles, z = STALL.z1 + 0.02) */
-export const LINE_Y = 1.86;
+export const LINE_Y = 1.42;
 /** the tin BIN left of the stall (it swells into a paper mountain) */
 export const BIN = { at: [-1.62, 0, -0.25] as V3, r: 0.24, h: 0.62 };
 /** marks: the boy behind the counter, the owner at the left end, the wave's path along the platform */
-export const MARK = { boy: [0.35, -1.38] as [number, number], owner: [-1.55, -0.85] as [number, number] };
+export const MARK = { boy: [0.35, -1.38] as [number, number], owner: [-1.38, -0.78] as [number, number] };
+/** the raised DUCKBOARD behind the counter the boy stands on (top height, metres) */
+export const BOARD = { x0: -0.95, x1: 1.05, z0: -1.62, z1: -1.12, top: 0.22 };
+/** the explainer's macro stage (its own dome far from the station) */
+export const EXS: V3 = [60, 0, 30];
 /** canopy pillars (cast iron) along the platform; the roof height */
 export const CANOPY = { z: [6.0, 8.0], xs: [-15, -9, -3.2, 3.2, 9, 15], roof: 3.6 };
 

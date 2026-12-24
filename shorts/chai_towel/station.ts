@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { Builder } from "../../kit/builder";
 import { paintedWood } from "../../kit/painted_wood";
 import { mt, glow } from "../germiest_kitchen/props";
-import { PLAT, TRACK, FAR, STALL, CANOPY, BULB, LINE_Y, type V3 } from "./layout";
+import { PLAT, TRACK, FAR, STALL, CANOPY, BULB, LINE_Y, BOARD, type V3 } from "./layout";
 
 const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 export const canvasTex = (W: number, H: number, draw: (g: CanvasRenderingContext2D, W: number, H: number) => void, srgb = true) => {
@@ -163,7 +163,10 @@ export const buildStation = (): Station => {
     for (let k = 0; k < 6; k++) { const x = x0 + 0.3 + k * 0.32, z = back + 0.18; A.cyl(0.1, 0.12, mt(bisc[k % 4], 0.1), x, 1.26, z, [0, 0, 0], 14); A.cyl(0.075, 0.04, mt("#d33a2c", 0.4), x, 1.42, z, [0, 0, 0], 14);
       const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.2, 18), glass); jar.position.set(x, 1.3, z); jar.userData.noInk = true; g.add(jar); }
     A.cyl(0.13, 0.42, mt("#c7ccd1", 0.75, 0.6), x1 - 0.25, 0.21, back + 0.25, [0, 0, 0], 18); A.cyl(0.07, 0.1, mt("#c7ccd1", 0.75, 0.6), x1 - 0.25, 0.47, back + 0.25, [0, 0, 0], 14);
-    A.cyl(0.16, 0.42, mt("#8a5a34"), x0 + 0.35, 0.21, back + 0.35, [0, 0, 0], 12); A.cyl(0.17, 0.04, wood, x0 + 0.35, 0.44, back + 0.35, [0, 0, 0], 14); }
+    A.cyl(0.16, 0.42, mt("#8a5a34"), x0 + 0.35, 0.21, back + 0.35, [0, 0, 0], 12); A.cyl(0.17, 0.04, wood, x0 + 0.35, 0.44, back + 0.35, [0, 0, 0], 14);
+    // the duckboard behind the counter (slats on two beams): the boy stands on it to reach the counter
+    for (const bz of [BOARD.z0 + 0.06, BOARD.z1 - 0.06]) A.box(BOARD.x1 - BOARD.x0, BOARD.top - 0.04, 0.08, mt("#6b4a30"), (BOARD.x0 + BOARD.x1) / 2, (BOARD.top - 0.04) / 2, bz, 0.01);
+    for (let k = 0; k < 6; k++) A.box(BOARD.x1 - BOARD.x0, 0.035, 0.07, mt(k % 2 ? "#a77a4c" : "#9b6f43"), (BOARD.x0 + BOARD.x1) / 2, BOARD.top - 0.018, BOARD.z0 + 0.04 + k * (BOARD.z1 - BOARD.z0 - 0.08) / 5, 0.008); }
 
   // ---------------- D. THE STATION BUILDING across the tracks: cream walls, maroon bands, arched doors, a clock gable; the footbridge ----------------
   { const z = FAR.z0 + 1.5, H = 5.2, x0 = -14, x1 = 16;
